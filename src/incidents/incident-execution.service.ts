@@ -3,6 +3,7 @@ import { AgentRunTrigger } from '@prisma/client';
 import { createHash } from 'node:crypto';
 import { AgentService } from '../agent/agent.service';
 import { AGENT_ID } from '../agent/agent.prompt';
+import { DomainError } from '../domain/domain-error';
 import {
   MessagingService,
   SendMessageInput,
@@ -20,7 +21,13 @@ export class IncidentExecutionService {
   ) {}
 
   async run(id: string, trigger: AgentRunTrigger, message?: SendMessageInput) {
-    const initial = await this.incidents.getIncident(id);
+    const initial = await this.prisma.incident.findUnique({
+      where: { id },
+      select: { status: true, updatedAt: true },
+    });
+    if (!initial) {
+      throw new DomainError('INCIDENT_NOT_FOUND', 'Incident was not found.');
+    }
     if (initial.status === 'RESOLVED' || initial.status === 'ESCALATED') {
       throw new ConflictException('The incident is already closed.');
     }
@@ -64,7 +71,7 @@ export class IncidentExecutionService {
     }
 
     try {
-      const incident = await this.incidents.getIncident(id);
+      const incident = await this.incidents.getAgentContext(id);
       const result = await this.agent.execute(run.id, incident, run.model);
       await this.prisma.$transaction(async (tx) => {
         const actions = await tx.actionRequest.findMany({

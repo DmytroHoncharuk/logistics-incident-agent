@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { tool } from 'ai';
 import { ZodError } from 'zod';
 import { toolInputSchemas } from '../domain/action.schemas';
@@ -151,6 +152,18 @@ export class LogisticsToolsService {
           code: 'INVALID_TOOL_ARGUMENTS',
           message: 'Tool arguments failed validation.',
           details: { issues: error.issues },
+        },
+      };
+    }
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      ['P2024', 'P2034'].includes(error.code)
+    ) {
+      return {
+        ok: false,
+        error: {
+          code: 'TRANSIENT_TOOL_ERROR',
+          message: 'The database operation could not complete. It can be retried.',
         },
       };
     }

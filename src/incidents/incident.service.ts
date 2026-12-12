@@ -66,7 +66,65 @@ export class IncidentService {
         driverOrder: true,
         messages: { orderBy: { createdAt: 'asc' } },
         actionRequests: { orderBy: { createdAt: 'asc' } },
-        runs: { orderBy: { startedAt: 'desc' }, take: 10 },
+        runs: {
+          orderBy: { startedAt: 'desc' },
+          take: 10,
+          include: { toolExecutions: { orderBy: { createdAt: 'asc' } } },
+        },
+      },
+    });
+    if (!incident) {
+      throw new DomainError('INCIDENT_NOT_FOUND', 'Incident was not found.');
+    }
+    return incident;
+  }
+
+  async getAgentContext(id: string) {
+    const incident = await this.prisma.incident.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        createdAt: true,
+        reporterId: true,
+        reporterRole: true,
+        description: true,
+        driverOrderId: true,
+        categories: true,
+        context: true,
+        messages: {
+          orderBy: { createdAt: 'asc' },
+          select: {
+            id: true,
+            createdAt: true,
+            driverOrderId: true,
+            actionRequestId: true,
+            senderId: true,
+            senderRole: true,
+            recipientId: true,
+            recipientRole: true,
+            content: true,
+            kind: true,
+            confirmation: true,
+          },
+        },
+        actionRequests: {
+          orderBy: { createdAt: 'asc' },
+          select: {
+            id: true,
+            type: true,
+            status: true,
+            payload: true,
+            requiredRecipients: true,
+            confirmations: true,
+            expiresAt: true,
+          },
+        },
+        runs: {
+          where: { status: 'COMPLETED', result: { not: Prisma.AnyNull } },
+          orderBy: [{ startedAt: 'desc' }, { id: 'desc' }],
+          take: 1,
+          select: { result: true },
+        },
       },
     });
     if (!incident) {

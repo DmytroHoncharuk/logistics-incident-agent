@@ -5,11 +5,12 @@ import { generateText, Output, stepCountIs, Tool } from 'ai';
 import { Prisma } from '@prisma/client';
 import { createHash } from 'node:crypto';
 import { LogisticsToolsService } from '../ai-tools/logistics-tools.service';
+import { tripActionEnvelopeSchema } from '../domain/action.schemas';
 import { IncidentService } from '../incidents/incident.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { AGENT_ID, agentResultSchema, systemPrompt } from './agent.prompt';
 
-type IncidentContext = Awaited<ReturnType<IncidentService['getIncident']>>;
+type IncidentContext = Awaited<ReturnType<IncidentService['getAgentContext']>>;
 type ToolResult =
   { ok: true } | { ok: false; error: { code: string; message: string } };
 type ToolName = keyof LogisticsToolsService['tools'];
@@ -138,9 +139,21 @@ export class AgentService {
         categories: incident.categories,
         context: incident.context,
         messages: incident.messages,
-        actionRequests: incident.actionRequests,
-        previousResult: incident.runs.find((run) => run.result !== null)
-          ?.result,
+        actionRequests: incident.actionRequests.map(
+          ({ payload, ...request }) => {
+            const envelope = tripActionEnvelopeSchema.safeParse(payload);
+            return {
+              ...request,
+              payload: envelope.success
+                ? {
+                    action: envelope.data.action,
+                    constraints: envelope.data.constraints,
+                  }
+                : payload,
+            };
+          },
+        ),
+        previousResult: incident.runs[0]?.result,
       }),
       tools: {
         get_trip_context: wrap('get_trip_context', tools.get_trip_context),

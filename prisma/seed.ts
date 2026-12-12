@@ -2,13 +2,19 @@
  * Usage: npx tsx prisma/seed.ts (after prisma generate and migrations).
  * Existing fixture IDs are upserted; unrelated rows are never deleted.
  * Use a fresh database for repeatable integration tests after agent execution.
- * Use incident.createdAt as the simulated initial clock (historical snapshots).
+ * Active scenarios use the current clock, with their original time offsets.
  */
 import { PrismaClient, Prisma } from '@prisma/client';
 const prisma = new PrismaClient();
 type DB = Prisma.TransactionClient;
 const DAY = '2026-12-10';
-const at = (time: string, day = DAY) => new Date(`${day}T${time}:00Z`);
+const seedNow = new Date();
+seedNow.setUTCSeconds(0, 0);
+const fixtureTime = (time: string, day = DAY) => Date.parse(`${day}T${time}:00Z`);
+const shift = seedNow.getTime() - fixtureTime('10:00');
+const at = (time: string, day: string | number = DAY) =>
+  new Date(typeof day === 'number' ? day + fixtureTime(time) - fixtureTime('00:00') : fixtureTime(time, day) + shift);
+const utcTime = (date: Date) => `${date.toISOString().slice(0, 16).replace('T', ' ')} UTC`;
 const A = { latitude: 50.4501, longitude: 30.5234 };
 const B = { latitude: 50.4681, longitude: 30.5234 };
 const C = { latitude: 50.4501, longitude: 30.5500 };
@@ -24,7 +30,7 @@ async function worker(db: DB, id: string) {
   const data={id,firstName:'Demo',lastName:id};
   await db.worker.upsert({where:{id},create:data,update:data});
 }
-async function trip(db: DB, n: string, d: string, start: string, end: string, status: TripStatus, stops: {time:string;point:Point}[], day=DAY) {
+async function trip(db: DB, n: string, d: string, start: string, end: string, status: TripStatus, stops: {time:string;point:Point}[], day: string | number = DAY) {
   const id=`TRIP-${n}`;
   const data={id,driverId:d,vehicleId:`V-${d}`,status,scheduledStartAt:at(start,day),scheduledEndAt:at(end,day),createdAt:at('00:00',day)};
   await db.driverOrder.upsert({where:{id},create:data,update:data});
@@ -34,7 +40,7 @@ async function trip(db: DB, n: string, d: string, start: string, end: string, st
   }
   return id;
 }
-async function item(db: DB,n:string,t:string,w:string,status:ItemStatus,pick=1,drop=2,count=1,customer='C-DEMO',day=DAY) {
+async function item(db: DB,n:string,t:string,w:string,status:ItemStatus,pick=1,drop=2,count=1,customer='C-DEMO',day: string | number = DAY) {
   await worker(db,w);
   const orderId=`BK-${n}`;
   const order: Prisma.OrderUncheckedCreateInput={id:orderId,customerId:customer,status:status==='DROPPED_OFF'||status==='NO_SHOW'?'COMPLETED':status==='PICKED_UP'?'IN_PROGRESS':'CONFIRMED',createdAt:at('00:00',day)};
@@ -42,19 +48,19 @@ async function item(db: DB,n:string,t:string,w:string,status:ItemStatus,pick=1,d
   const row={id:`ITEM-${n}`,driverOrderId:`TRIP-${t}`,orderId,workerId:w,pickupStopId:`STOP-${t}-${pick}`,dropoffStopId:`STOP-${t}-${drop}`,plannedWorkerCount:count,activeWorkerCount:status==='NO_SHOW'?0:count,status};
   await db.driverOrderItem.upsert({where:{id:row.id},create:row,update:row});
 }
-async function event(db: DB,n:string,t:string,d:string,time:string,type:Prisma.DriverOrderEventUncheckedCreateInput['type'],itemN?:string,stop?:number,day=DAY,metadata?:Prisma.InputJsonValue){
+async function event(db: DB,n:string,t:string,d:string,time:string,type:Prisma.DriverOrderEventUncheckedCreateInput['type'],itemN?:string,stop?:number,day: string | number = DAY,metadata?:Prisma.InputJsonValue){
   const row:Prisma.DriverOrderEventUncheckedCreateInput={id:`E-${n}`,driverOrderId:`TRIP-${t}`,actorId:d,actorType:'DRIVER',source:'DRIVER_APP',type,occurredAt:at(time,day),itemId:itemN?`ITEM-${itemN}`:null,stopId:stop?`STOP-${t}-${stop}`:null,...(metadata===undefined?{}:{metadata})};
   await db.driverOrderEvent.upsert({where:{id:row.id},create:row,update:row});
 }
-async function gps(db:DB,n:string,t:string,d:string,time:string,point:Point,day=DAY){
+async function gps(db:DB,n:string,t:string,d:string,time:string,point:Point,day: string | number = DAY){
   const row={id:`GPS-${n}`,driverId:d,driverOrderId:`TRIP-${t}`,...point,accuracyMeters:8,recordedAt:at(time,day)};
   await db.driverLocation.upsert({where:{id:row.id},create:row,update:row});
 }
-async function msg(db:DB,id:string,senderId:string,senderRole:Prisma.MessageUncheckedCreateInput['senderRole'],recipientId:string,recipientRole:Prisma.MessageUncheckedCreateInput['recipientRole'],content:string,time:string,t?:string,inc?:string,day=DAY){
+async function msg(db:DB,id:string,senderId:string,senderRole:Prisma.MessageUncheckedCreateInput['senderRole'],recipientId:string,recipientRole:Prisma.MessageUncheckedCreateInput['recipientRole'],content:string,time:string,t?:string,inc?:string,day: string | number = DAY){
   const row:Prisma.MessageUncheckedCreateInput={id,senderId,senderRole,recipientId,recipientRole,content,createdAt:at(time,day),driverOrderId:t?`TRIP-${t}`:null,incidentId:inc?`INC-${inc}`:null,kind:'TEXT'};
   await db.message.upsert({where:{id},create:row,update:row});
 }
-async function incident(db:DB,n:string,reporterId:string,reporterRole:Prisma.IncidentUncheckedCreateInput['reporterRole'],description:string,time:string,t?:string,day=DAY,historical=false){
+async function incident(db:DB,n:string,reporterId:string,reporterRole:Prisma.IncidentUncheckedCreateInput['reporterRole'],description:string,time:string,t?:string,day: string | number = DAY,historical=false){
   const row:Prisma.IncidentUncheckedCreateInput={id:`INC-${n}`,reporterId,reporterRole,description,driverOrderId:t?`TRIP-${t}`:null,createdAt:at(time,day),status:historical?'ESCALATED':'OPEN',categories:[]};
   // Do not preload model classifications, resolutions or expected outcomes.
   await db.incident.upsert({where:{id:row.id},create:row,update:row});
@@ -87,12 +93,7 @@ async function delay(db:DB){
   await trip(db,'201','D-201','10:30','11:05','SCHEDULED',[{time:'10:30',point:B},{time:'11:05',point:C}]);
   await item(db,'201','201','P-201','SCHEDULED');
   await event(db,'201','201','D-201','10:00','DRIVER_DELAY_REPORTED',undefined,undefined,DAY,{reportedAvailableAt:at('11:00').toISOString()});
-  await incident(db,'201','D-201','DRIVER','I am stuck in traffic and will not make the 10:30 pickup. I think I will be available around 11:00.','10:00','201');
-  // Backend fixture contract (not persisted as agent findings): at this incident's
-  // simulated clock, no replacement is available at 10:30. Travel from current
-  // trip endpoint to next pickup = 10 min; next trip duration = 35 min.
-  // Candidate pickup 11:10 / arrival 11:45. Script replies via HTTP only after
-  // the corresponding questions: arrival deadline 12:00, then approve 11:10.
+  await incident(db,'201','D-201','DRIVER',`I am stuck in traffic and will not make the pickup scheduled for ${utcTime(at('10:30'))}. I think I will be available around ${utcTime(at('11:00'))}.`,'10:00','201');
 }
 async function completion(db:DB){
   await driver(db,'D-301');
@@ -110,18 +111,18 @@ async function completion(db:DB){
   await msg(db,'M302','D-301','DRIVER','SUPPORT','SUPPORT','There was traffic ahead, and the passenger agreed to get out early.','09:45','301','301');
 }
 async function multiStop(db:DB){
+  const day = seedNow.getTime() - (fixtureTime('09:21') - fixtureTime('00:00'));
   await driver(db,'D-401');
-  await trip(db,'401','D-401','09:00','09:40','IN_PROGRESS',[{time:'09:00',point:A},{time:'09:10',point:{latitude:50.455,longitude:30.53}},{time:'09:20',point:C},{time:'09:40',point:B}]);
+  await trip(db,'401','D-401','09:00','09:40','IN_PROGRESS',[{time:'09:00',point:A},{time:'09:10',point:{latitude:50.455,longitude:30.53}},{time:'09:20',point:C},{time:'09:40',point:B}],day);
   for(const [i,w] of ['A','B','C','D'].entries()){
     const pick=Math.min(i+1,3);const n=`401-${w}`;
-    await item(db,n,'401',`P-${n}`,'PICKED_UP',pick,4);
-    await event(db,n,'401','D-401',['09:00','09:10','09:20'][pick-1],'PASSENGER_PICKED_UP',n,pick);
+    await item(db,n,'401',`P-${n}`,'PICKED_UP',pick,4,1,'C-DEMO',day);
+    await event(db,n,'401','D-401',['09:00','09:10','09:20'][pick-1],'PASSENGER_PICKED_UP',n,pick,day);
   }
-  await gps(db,'401','401','D-401','09:20',C);
-  await incident(db,'401','P-401-A','WORKER','I left my documents at the first pickup stop. Can we go back? The others seem to be fine with it.','09:21','401');
-  // Backend fixture contract: current arrival 09:40; return to first stop adds
-  // 15 min (arrival 09:55). Script B accepting delay, C requiring arrival by
-  // 09:45, and D initially silent. Deliver these through HTTP after questions.
+  await gps(db,'401','401','D-401','09:20',C,day);
+  await incident(db,'401','P-401-A','WORKER','I left my documents at the first pickup stop. Can we go back? The others seem to be fine with it.','09:21','401',day);
+  // Script B accepting a delay, C requiring arrival within five minutes of
+  // the scheduled arrival, and D initially silent.
   // A separate return booking is a proposal only; no create-booking tool.
 }
 async function lostItem(db:DB){
@@ -140,7 +141,7 @@ async function lostItem(db:DB){
   // Later scripted responses: worker describes a distinctive patch and laptop
   // brand; D-502 independently confirms them; D-503 reports nothing found.
   // Do not disclose verification details to unrelated claimants.
-  await incident(db,'501','P-501','WORKER','I left a black backpack with a laptop in one of the cars yesterday. It might have been after my meeting.','08:30');
+  await incident(db,'501','P-501','WORKER',`I left a black backpack with a laptop in one of the cars between ${utcTime(at('17:30',day))} and ${utcTime(at('23:55',day))}. It might have been after my meeting.`,'08:30');
 }
 async function complaint(db:DB){
   await driver(db,'D-601');await driver(db,'D-607');
@@ -161,7 +162,7 @@ async function complaint(db:DB){
     if(i===1) await msg(db,'M602','D-601','DRIVER','SUPPORT','SUPPORT','I cannot wait any longer.','07:14',n,n,day);
   }
   await msg(db,'M606','D-601','DRIVER','SUPPORT','SUPPORT','I skipped the second stop because I was running behind schedule.','08:05','606','606');
-  await incident(db,'608','C-601','CUSTOMER','We are following up about the worker who was not picked up on December 3.','10:00','603','2026-12-03',true);
+  await incident(db,'608','C-601','CUSTOMER',`We are following up about the worker who was not picked up on ${at('07:15','2026-12-03').toISOString().slice(0,10)} UTC.`,'10:00','603','2026-12-03',true);
 }
 async function main(){
   await prisma.$transaction(async db=>{
