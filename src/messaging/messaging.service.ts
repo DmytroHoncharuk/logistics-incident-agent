@@ -278,6 +278,7 @@ export class MessagingService {
     const action = await transaction.actionRequest.findUnique({
       where: { id: input.actionRequestId },
       include: {
+        incident: { select: { driverOrderId: true } },
         messages: {
           where: { kind: MessageKind.CONFIRMATION_RESPONSE },
           orderBy: { createdAt: 'asc' },
@@ -294,6 +295,15 @@ export class MessagingService {
       throw new DomainError(
         'INCIDENT_MISMATCH',
         'Confirmation must belong to the action request incident.',
+      );
+    }
+    if (
+      input.driverOrderId &&
+      input.driverOrderId !== action.incident.driverOrderId
+    ) {
+      throw new DomainError(
+        'TRIP_MISMATCH',
+        'The confirmation trip must match the action request incident.',
       );
     }
     const required = this.parseRequiredRecipients(action.requiredRecipients);
@@ -498,6 +508,61 @@ export class MessagingService {
     if (!trip) throw denied();
   }
 
+  async assertIncidentMessageSender(
+    incidentId: string,
+    input: SendMessageInput,
+  ) {
+    if (input.senderRole === 'AGENT' || input.senderRole === 'SYSTEM') {
+      throw new DomainError(
+        'MESSAGE_NOT_AUTHORIZED',
+        'An inbound message must come from a participant.',
+      );
+    }
+    await this.assertParticipant(input.senderId, input.senderRole);
+    const sender = {
+      ...input,
+      incidentId,
+      recipientId: input.senderId,
+      recipientRole: input.senderRole,
+      kind: MessageKind.TEXT,
+    };
+    try {
+      await this.assertAgentRecipient(sender, this.prisma);
+    } catch (error) {
+      if (
+        !(error instanceof DomainError) ||
+        error.code !== 'TOOL_SCOPE_VIOLATION'
+      )
+        throw error;
+      const contacted = await this.prisma.message.findFirst({
+        where: {
+          incidentId,
+          senderRole: ParticipantRole.AGENT,
+          recipientId: input.senderId,
+          recipientRole: input.senderRole,
+          driverOrderId: input.driverOrderId,
+        },
+        select: { id: true },
+      });
+      if (contacted) return;
+      if (!input.driverOrderId) {
+        const required = await this.prisma.actionRequest.findFirst({
+          where: {
+            incidentId,
+            status: { in: ['PENDING_CONFIRMATION', 'APPROVED'] },
+            OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
+            requiredRecipients: {
+              array_contains: [{ id: input.senderId, role: input.senderRole }],
+            },
+          },
+          select: { id: true },
+        });
+        if (required) return;
+      }
+      throw error;
+    }
+  }
+
   private parseRequiredRecipients(
     value: Prisma.JsonValue,
   ): RequiredConfirmation[] {
@@ -538,7 +603,9 @@ export class MessagingService {
     } else if (role === ParticipantRole.CUSTOMER) {
       exists = Boolean(
         (await client.order.findFirst({ where: { customerId: id } })) ??
-        (await client.incident.findFirst({ where: { reporterId: id } })),
+        (await client.incident.findFirst({
+          where: { reporterId: id, reporterRole: ParticipantRole.CUSTOMER },
+        })),
       );
     }
     if (!exists) {

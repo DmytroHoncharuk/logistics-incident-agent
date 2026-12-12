@@ -40,6 +40,7 @@ export class IncidentExecutionService {
       throw new DomainError('INCIDENT_NOT_FOUND', 'Incident was not found.');
     }
     this.assertRunnable(initial.status);
+    if (message) await this.messaging.assertIncidentMessageSender(id, message);
 
     const run = await this.prisma.$transaction(async (tx) => {
       const claim = await tx.incident.updateMany({
@@ -212,7 +213,13 @@ export class IncidentExecutionService {
           !pending.some((action) => action.status === 'PENDING_CONFIRMATION')
         ) {
           const latest = await tx.message.findFirst({
-            where: { incidentId: id },
+            where: {
+              incidentId: id,
+              OR: [
+                { idempotencyKey: null },
+                { idempotencyKey: { not: { startsWith: 'trip-update:' } } },
+              ],
+            },
             orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
           });
           if (
