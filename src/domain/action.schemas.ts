@@ -73,11 +73,37 @@ export const dateRangeFields = {
   to: isoDateTime.optional(),
 };
 
+export const tripContextSectionSchema = z.enum([
+  'schedule',
+  'driver',
+  'vehicle',
+  'items',
+  'stops',
+  'events',
+  'gps',
+  'payments',
+]);
+
+const sendMessageSchema = z.object({
+  incidentId: z.string().min(1).optional(),
+  driverOrderId: z.string().min(1).optional(),
+  actionRequestId: z.string().min(1).optional(),
+  senderId: z.string().min(1),
+  senderRole: z.nativeEnum(ParticipantRole),
+  recipientId: z.string().min(1),
+  recipientRole: z.nativeEnum(ParticipantRole),
+  content: z.string().min(1).max(4000),
+  kind: z.nativeEnum(MessageKind).default(MessageKind.TEXT),
+  confirmation: z.nativeEnum(ConfirmationDecision).optional(),
+  idempotencyKey: z.string().min(8).max(200).optional(),
+});
+
 export const toolInputSchemas = {
   getTripContext: z
     .object({
       driverOrderId: z.string().min(1).optional(),
       orderId: z.string().min(1).optional(),
+      include: z.array(tripContextSectionSchema).max(8).optional(),
     })
     .refine(
       (value) => Boolean(value.driverOrderId) !== Boolean(value.orderId),
@@ -95,6 +121,7 @@ export const toolInputSchemas = {
   }),
   searchMessages: z.object({
     participantId: z.string().min(1).optional(),
+    participantIds: z.array(z.string().min(1)).min(1).max(50).optional(),
     driverOrderId: z.string().min(1).optional(),
     incidentId: z.string().min(1).optional(),
     text: z.string().min(1).optional(),
@@ -127,19 +154,50 @@ export const toolInputSchemas = {
         message: 'idempotencyKey is required when selecting an option',
       },
     ),
-  sendMessage: z.object({
-    incidentId: z.string().min(1).optional(),
-    driverOrderId: z.string().min(1).optional(),
-    actionRequestId: z.string().min(1).optional(),
-    senderId: z.string().min(1),
-    senderRole: z.nativeEnum(ParticipantRole),
-    recipientId: z.string().min(1),
-    recipientRole: z.nativeEnum(ParticipantRole),
-    content: z.string().min(1).max(4000),
-    kind: z.nativeEnum(MessageKind).default(MessageKind.TEXT),
-    confirmation: z.nativeEnum(ConfirmationDecision).optional(),
-    idempotencyKey: z.string().min(8).max(200).optional(),
-  }),
+  sendMessage: sendMessageSchema,
+  sendMessages: sendMessageSchema
+    .partial()
+    .required({ senderId: true, senderRole: true })
+    .extend({
+      kind: z.nativeEnum(MessageKind).optional(),
+      messages: z
+        .array(
+          sendMessageSchema
+            .omit({ incidentId: true, senderId: true, senderRole: true })
+            .strict(),
+        )
+        .min(1)
+        .max(10)
+        .optional(),
+    })
+    .superRefine((input, ctx) => {
+      if (!input.messages) {
+        const single = sendMessageSchema.safeParse(input);
+        if (!single.success) {
+          for (const issue of single.error.issues) {
+            ctx.addIssue({
+              code: 'custom',
+              path: issue.path,
+              message: issue.message,
+            });
+          }
+        }
+      } else if (
+        input.recipientId !== undefined ||
+        input.recipientRole !== undefined ||
+        input.content !== undefined ||
+        input.actionRequestId !== undefined ||
+        input.driverOrderId !== undefined ||
+        input.kind !== undefined ||
+        input.confirmation !== undefined ||
+        input.idempotencyKey !== undefined
+      ) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'Supply per-message fields inside messages for a batch.',
+        });
+      }
+    }),
   executeTripAction: z.object({
     actionRequestId: z.string().min(1),
   }),

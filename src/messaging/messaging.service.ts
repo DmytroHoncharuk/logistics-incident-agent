@@ -16,6 +16,7 @@ import { PrismaService } from '../prisma/prisma.service';
 
 export interface MessageSearchFilters {
   participantId?: string;
+  participantIds?: string[];
   driverOrderId?: string;
   incidentId?: string;
   text?: string;
@@ -43,13 +44,20 @@ export class MessagingService {
   constructor(private readonly prisma: PrismaService) {}
 
   async searchMessages(filters: MessageSearchFilters) {
+    const participantIds = [
+      ...new Set([
+        ...(filters.participantIds ?? []),
+        ...(filters.participantId ? [filters.participantId] : []),
+      ]),
+    ];
+    const limit = Math.min(100, Math.max(1, filters.limit));
     const messages = await this.prisma.message.findMany({
       where: {
-        ...(filters.participantId
+        ...(participantIds.length
           ? {
               OR: [
-                { senderId: filters.participantId },
-                { recipientId: filters.participantId },
+                { senderId: { in: participantIds } },
+                { recipientId: { in: participantIds } },
               ],
             }
           : {}),
@@ -62,17 +70,21 @@ export class MessagingService {
           : {}),
         ...this.dateFilter(filters.from, filters.to),
       },
-      orderBy: { createdAt: 'desc' },
-      take: filters.limit,
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      take: limit + 1,
+      omit: { idempotencyKey: true },
     });
-    return messages.map((message) => ({
-      ...message,
-      evidenceClassification: 'PARTICIPANT_STATEMENT' as const,
-      verification: 'UNVERIFIED_UNLESS_CORROBORATED' as const,
-    }));
+    return {
+      messages: messages.slice(0, limit).map((message) => ({
+        ...message,
+        evidenceClassification: 'PARTICIPANT_STATEMENT' as const,
+        verification: 'UNVERIFIED_UNLESS_CORROBORATED' as const,
+      })),
+      truncated: messages.length > limit,
+    };
   }
 
-  async sendMessage(input: SendMessageInput) {
+  async sendMessage(input: SendMessageInput, checkActionScope = false) {
     const kind = input.kind ?? MessageKind.TEXT;
     if (kind === MessageKind.CONFIRMATION_RESPONSE) {
       return this.prisma.$transaction(
@@ -85,6 +97,19 @@ export class MessagingService {
       this.assertParticipant(input.senderId, input.senderRole),
       this.assertParticipant(input.recipientId, input.recipientRole),
     ]);
+
+    if (checkActionScope && input.actionRequestId && input.incidentId) {
+      const action = await this.prisma.actionRequest.findFirst({
+        where: { id: input.actionRequestId, incidentId: input.incidentId },
+        select: { id: true },
+      });
+      if (!action) {
+        throw new DomainError(
+          'TOOL_SCOPE_VIOLATION',
+          'This operation is outside the current incident scope.',
+        );
+      }
+    }
 
     if (input.idempotencyKey) {
       const existing = await this.prisma.message.findUnique({
@@ -109,8 +134,22 @@ export class MessagingService {
       );
     }
 
-    const message = await this.prisma.message.create({ data: input });
-    return { message, idempotentReplay: false };
+    try {
+      const message = await this.prisma.message.create({ data: input });
+      return { message, idempotentReplay: false };
+    } catch (error) {
+      if (
+        input.idempotencyKey &&
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        const message = await this.prisma.message.findUnique({
+          where: { idempotencyKey: input.idempotencyKey },
+        });
+        if (message) return { message, idempotentReplay: true };
+      }
+      throw error;
+    }
   }
 
   async validateActionConfirmations(

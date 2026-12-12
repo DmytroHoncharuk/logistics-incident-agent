@@ -6,8 +6,8 @@ import {
   ParticipantRole,
   Prisma,
 } from '@prisma/client';
-import { ZodError } from 'zod';
-import { tripActionEnvelopeSchema } from '../domain/action.schemas';
+import { z, ZodError } from 'zod';
+import { tripActionEnvelopeSchema, tripContextSectionSchema } from '../domain/action.schemas';
 import { DomainError } from '../domain/domain-error';
 import {
   GpsAnalysis,
@@ -84,37 +84,89 @@ export class LogisticsService {
     private readonly messaging: MessagingService,
   ) {}
 
-  async getTripContext(reference: { driverOrderId?: string; orderId?: string }) {
+  async getTripContext(reference: {
+    driverOrderId?: string;
+    orderId?: string;
+    include?: z.infer<typeof tripContextSectionSchema>[];
+  }) {
     if (Boolean(reference.driverOrderId?.trim()) === Boolean(reference.orderId?.trim())) {
       throw new DomainError('INVALID_TRIP_REFERENCE', 'Provide exactly one non-empty trip or order ID.');
     }
+    const { include } = reference;
+    const full = include === undefined;
+    const wants = (section: z.infer<typeof tripContextSectionSchema>) =>
+      full || include.includes(section);
+    const gps = wants('gps');
+    const schedule = wants('schedule') || gps;
+    const items = wants('items');
+    const payments = wants('payments');
     const trips = await this.prisma.driverOrder.findMany({
       where: reference.driverOrderId?.trim()
         ? { id: reference.driverOrderId.trim() }
         : { items: { some: { orderId: reference.orderId!.trim() } } },
-      include: {
-        driver: { select: { id: true, status: true } },
-        vehicle: { select: { id: true, plateNumber: true, capacity: true } },
-        stops: { orderBy: { sequence: 'asc' } },
-        items: { include: { order: { include: { payments: { orderBy: { createdAt: 'asc' } } } } } },
-        events: { orderBy: { occurredAt: 'asc' } },
-        locations: { orderBy: { recordedAt: 'asc' } },
+      select: {
+        id: true,
+        status: true,
+        scheduledStartAt: schedule,
+        scheduledEndAt: schedule,
+        driver: wants('driver') && { select: { id: true, status: true } },
+        vehicle: wants('vehicle') && { select: { id: true, plateNumber: true, capacity: true } },
+        stops: wants('stops') || gps ? { orderBy: { sequence: 'asc' } } : false,
+        items: items || payments ? {
+          include: { order: { select: {
+            status: items,
+            customerId: items,
+            payments: payments && { orderBy: { createdAt: 'asc' } },
+          } } },
+        } : undefined,
+        events: wants('events') || gps ? { orderBy: { occurredAt: 'asc' } } : false,
+        locations: gps && { orderBy: { recordedAt: 'asc' } },
       },
       take: 2,
     });
     if (!trips.length) throw new DomainError('TRIP_NOT_FOUND', 'Trip was not found.');
     if (trips.length > 1) throw new DomainError('AMBIGUOUS_TRIP_REFERENCE', 'Use driverOrderId.');
     const trip = trips[0];
-    const period = {
-      startAt: new Date(Math.min(trip.scheduledStartAt.getTime(), trip.events[0]?.occurredAt.getTime() ?? Infinity)),
-      endAt: new Date(Math.max(trip.scheduledEndAt.getTime(), trip.events.at(-1)?.occurredAt.getTime() ?? -Infinity)),
-    };
+    // Prisma's inferred item type drops the nested order for conditional selects.
+    const tripItems = trip.items as Prisma.DriverOrderItemGetPayload<{
+      include: { order: { select: { status: true; customerId: true; payments: true } } };
+    }>[];
     return {
       id: trip.id, status: trip.status,
-      schedule: { startAt: trip.scheduledStartAt, endAt: trip.scheduledEndAt },
-      driver: trip.driver, vehicle: trip.vehicle, stops: trip.stops,
-      items: trip.items.map(({ order, ...item }) => ({ ...item, order: { id: item.orderId, status: order.status, customerId: order.customerId, payments: order.payments } })), events: trip.events,
-      gps: this.analyzeGps(trip.locations, trip.stops, trip.events, period),
+      ...(wants('schedule') && {
+        schedule: { startAt: trip.scheduledStartAt, endAt: trip.scheduledEndAt },
+      }),
+      ...(wants('driver') && { driver: trip.driver }),
+      ...(wants('vehicle') && { vehicle: trip.vehicle }),
+      ...(wants('stops') && { stops: trip.stops }),
+      ...(items && {
+        items: tripItems.map(({ order, ...item }) => ({
+          ...item,
+          order: {
+            id: item.orderId,
+            status: order.status,
+            customerId: order.customerId,
+            ...(full && { payments: order.payments }),
+          },
+        })),
+      }),
+      ...(payments && !full && {
+        payments: [...new Map(tripItems.flatMap(({ order }) =>
+          order.payments.map((payment) => [payment.id, payment] as const),
+        )).values()],
+      }),
+      ...(wants('events') && { events: trip.events }),
+      ...(gps && {
+        gps: trip.locations.length ? this.analyzeGps(trip.locations, trip.stops, trip.events, {
+          startAt: new Date(Math.min(trip.scheduledStartAt.getTime(), trip.events[0]?.occurredAt.getTime() ?? Infinity)),
+          endAt: new Date(Math.max(trip.scheduledEndAt.getTime(), trip.events.at(-1)?.occurredAt.getTime() ?? -Infinity)),
+        }) : {
+          sampleCount: 0,
+          usableSampleCount: 0,
+          coverage: 'NONE' as const,
+          limitations: ['No GPS samples were recorded for this trip.'],
+        },
+      }),
     };
   }
 

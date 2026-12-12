@@ -222,6 +222,14 @@ export class AgentService {
     }
 
     if (name === 'send_message') {
+      if ('messages' in input && Array.isArray(input.messages)) {
+        return {
+          ...input,
+          incidentId: incident.id,
+          senderId: AGENT_ID,
+          senderRole: 'AGENT',
+        };
+      }
       if (
         ('confirmation' in input && input.confirmation) ||
         ('kind' in input && input.kind === 'CONFIRMATION_RESPONSE')
