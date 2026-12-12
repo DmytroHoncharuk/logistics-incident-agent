@@ -1,5 +1,11 @@
 import { ConflictException, Injectable } from '@nestjs/common';
-import { AgentRunTrigger } from '@prisma/client';
+import {
+  AgentRun,
+  AgentRunTrigger,
+  IncidentStatus,
+  MessageKind,
+  Prisma,
+} from '@prisma/client';
 import { createHash } from 'node:crypto';
 import { AgentService } from '../agent/agent.service';
 import { AGENT_ID } from '../agent/agent.prompt';
@@ -21,6 +27,11 @@ export class IncidentExecutionService {
   ) {}
 
   async run(id: string, trigger: AgentRunTrigger, message?: SendMessageInput) {
+    if (message?.kind === MessageKind.CONFIRMATION_RESPONSE) {
+      const run = await this.confirmAndClaim(id, trigger, message);
+      return run ? this.executeRun(id, run) : this.incidents.getIncident(id);
+    }
+
     const initial = await this.prisma.incident.findUnique({
       where: { id },
       select: { status: true, updatedAt: true },
@@ -28,12 +39,7 @@ export class IncidentExecutionService {
     if (!initial) {
       throw new DomainError('INCIDENT_NOT_FOUND', 'Incident was not found.');
     }
-    if (initial.status === 'RESOLVED' || initial.status === 'ESCALATED') {
-      throw new ConflictException('The incident is already closed.');
-    }
-    if (initial.status === 'IN_PROGRESS') {
-      throw new ConflictException('The incident already has an active run.');
-    }
+    this.assertRunnable(initial.status);
 
     const run = await this.prisma.$transaction(async (tx) => {
       const claim = await tx.incident.updateMany({
@@ -70,6 +76,93 @@ export class IncidentExecutionService {
       }
     }
 
+    return this.executeRun(id, run);
+  }
+
+  private async confirmAndClaim(
+    id: string,
+    trigger: AgentRunTrigger,
+    message: SendMessageInput,
+  ) {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await this.prisma.$transaction(
+          async (tx) => {
+            const incident = await tx.incident.findUnique({
+              where: { id },
+              select: { status: true },
+            });
+            if (!incident) {
+              throw new DomainError(
+                'INCIDENT_NOT_FOUND',
+                'Incident was not found.',
+              );
+            }
+
+            const received = await this.messaging.recordConfirmation(
+              {
+                ...message,
+                incidentId: id,
+                idempotencyKey: message.idempotencyKey
+                  ? `confirmation:${createHash('sha256')
+                      .update(
+                        JSON.stringify([
+                          id,
+                          message.actionRequestId,
+                          message.senderId,
+                          message.senderRole,
+                          message.idempotencyKey,
+                        ]),
+                      )
+                      .digest('hex')}`
+                  : undefined,
+              },
+              tx,
+            );
+            if (received.idempotentReplay) return null;
+
+            this.assertRunnable(incident.status);
+            if (received.confirmationState.status === 'PENDING_CONFIRMATION') {
+              if (incident.status !== 'WAITING_FOR_RESPONSE') {
+                await tx.incident.update({
+                  where: { id },
+                  data: { status: 'WAITING_FOR_RESPONSE' },
+                });
+              }
+              return null;
+            }
+
+            await tx.incident.update({
+              where: { id },
+              data: { status: 'IN_PROGRESS' },
+            });
+            return tx.agentRun.create({
+              data: { incidentId: id, trigger, model: this.agent.model },
+            });
+          },
+          { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
+        );
+      } catch (error) {
+        if (
+          attempt >= 3 ||
+          !(error instanceof Prisma.PrismaClientKnownRequestError) ||
+          !['P2034', 'P2002'].includes(error.code)
+        )
+          throw error;
+      }
+    }
+  }
+
+  private assertRunnable(status: IncidentStatus) {
+    if (status === 'RESOLVED' || status === 'ESCALATED') {
+      throw new ConflictException('The incident is already closed.');
+    }
+    if (status === 'IN_PROGRESS') {
+      throw new ConflictException('The incident already has an active run.');
+    }
+  }
+
+  private async executeRun(id: string, run: AgentRun) {
     try {
       const incident = await this.incidents.getAgentContext(id);
       const result = await this.agent.execute(run.id, incident, run.model);
@@ -166,7 +259,7 @@ export class IncidentExecutionService {
   private async releaseClaim(
     id: string,
     runId: string,
-    status: 'OPEN' | 'WAITING_FOR_RESPONSE' | 'FAILED',
+    status: IncidentStatus,
   ) {
     await this.prisma.$transaction([
       this.prisma.agentRun.delete({ where: { id: runId } }),

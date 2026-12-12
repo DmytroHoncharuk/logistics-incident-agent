@@ -117,7 +117,7 @@ export class IncidentsController {
 
   @Post(':id/messages')
   @ApiOperation({
-    summary: 'Record an inbound message or confirmation and resume execution',
+    summary: 'Record an inbound message or confirmation and resume when needed',
   })
   @ApiBody({ schema: swaggerBody(messageSchema) })
   message(@Param('id') id: string, @Body() body: unknown) {
@@ -134,7 +134,10 @@ export class IncidentsController {
       if (error instanceof DomainError) {
         if (error.code.endsWith('_NOT_FOUND'))
           throw new NotFoundException(error.message);
-        if (error.code === 'ACTION_NOT_CONFIRMABLE')
+        if (
+          error.code === 'ACTION_NOT_CONFIRMABLE' ||
+          error.code === 'ACTION_EXPIRED'
+        )
           throw new ConflictException(error.message);
         throw new BadRequestException(error.message);
       }

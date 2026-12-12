@@ -73,6 +73,14 @@ export class MessagingService {
   }
 
   async sendMessage(input: SendMessageInput) {
+    const kind = input.kind ?? MessageKind.TEXT;
+    if (kind === MessageKind.CONFIRMATION_RESPONSE) {
+      return this.prisma.$transaction(
+        (transaction) => this.recordConfirmation(input, transaction),
+        { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
+      );
+    }
+
     await Promise.all([
       this.assertParticipant(input.senderId, input.senderRole),
       this.assertParticipant(input.recipientId, input.recipientRole),
@@ -85,10 +93,6 @@ export class MessagingService {
       if (existing) return { message: existing, idempotentReplay: true };
     }
 
-    const kind = input.kind ?? MessageKind.TEXT;
-    if (kind === MessageKind.CONFIRMATION_RESPONSE) {
-      return this.recordConfirmation(input);
-    }
     if (kind === MessageKind.CONFIRMATION_REQUEST && !input.actionRequestId) {
       throw new DomainError(
         'ACTION_REQUEST_REQUIRED',
@@ -188,100 +192,124 @@ export class MessagingService {
     };
   }
 
-  private async recordConfirmation(input: SendMessageInput) {
-    if (!input.actionRequestId || !input.confirmation) {
+  async recordConfirmation(
+    input: SendMessageInput,
+    transaction: Prisma.TransactionClient,
+  ) {
+    const confirmation = input.confirmation;
+    if (
+      !input.actionRequestId ||
+      (confirmation !== ConfirmationDecision.APPROVE &&
+        confirmation !== ConfirmationDecision.REJECT)
+    ) {
       throw new DomainError(
         'INVALID_CONFIRMATION',
         'Confirmation responses require an action request and explicit decision.',
       );
     }
-    const confirmation = input.confirmation;
-    return this.prisma.$transaction(
-      async (transaction) => {
-        const action = await transaction.actionRequest.findUnique({
-          where: { id: input.actionRequestId },
-          include: {
-            messages: {
-              where: { kind: MessageKind.CONFIRMATION_RESPONSE },
-              orderBy: { createdAt: 'asc' },
-            },
-          },
-        });
-        if (!action) {
-          throw new DomainError(
-            'ACTION_NOT_FOUND',
-            'Action request was not found.',
-          );
-        }
-        if (input.incidentId && input.incidentId !== action.incidentId) {
-          throw new DomainError(
-            'INCIDENT_MISMATCH',
-            'Confirmation must belong to the action request incident.',
-          );
-        }
-        if (action.status !== ActionStatus.PENDING_CONFIRMATION) {
-          throw new DomainError(
-            'ACTION_NOT_CONFIRMABLE',
-            `Action request is already ${action.status}.`,
-          );
-        }
-        const required = this.parseRequiredRecipients(
-          action.requiredRecipients,
-        );
-        const sender = { id: input.senderId, role: input.senderRole };
-        if (
-          !required.some(
-            (participant) =>
-              this.participantKey(participant) === this.participantKey(sender),
-          )
-        ) {
-          throw new DomainError(
-            'CONFIRMATION_NOT_AUTHORIZED',
-            'The sender is not a required confirmer for this action.',
-          );
-        }
-        const message = await transaction.message.create({
-          data: {
-            ...input,
-            incidentId: action.incidentId,
-            kind: MessageKind.CONFIRMATION_RESPONSE,
-          },
-        });
-        const confirmations: RecordedConfirmation[] = [
-          ...action.messages
-            .filter((item) => item.confirmation !== null)
-            .map((item) => ({
-              id: item.senderId,
-              role: item.senderRole,
-              decision: item.confirmation!,
-              messageId: item.id,
-              confirmedAt: item.createdAt.toISOString(),
-            })),
-          {
-            ...sender,
-            decision: confirmation,
-            messageId: message.id,
-            confirmedAt: message.createdAt.toISOString(),
-          },
-        ];
-        const state = this.evaluateConfirmations(
-          required,
-          confirmations,
-          action.expiresAt,
-          new Date(),
-        );
-        await transaction.actionRequest.update({
-          where: { id: action.id },
-          data: {
-            status: state.status,
-            confirmations:
-              state.confirmations as unknown as Prisma.InputJsonValue,
-          },
-        });
-        return { message, confirmationState: state, idempotentReplay: false };
+    await Promise.all([
+      this.assertParticipant(input.senderId, input.senderRole, transaction),
+      this.assertParticipant(
+        input.recipientId,
+        input.recipientRole,
+        transaction,
+      ),
+    ]);
+    const action = await transaction.actionRequest.findUnique({
+      where: { id: input.actionRequestId },
+      include: {
+        messages: {
+          where: { kind: MessageKind.CONFIRMATION_RESPONSE },
+          orderBy: { createdAt: 'asc' },
+        },
       },
-      { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
+    });
+    if (!action) {
+      throw new DomainError(
+        'ACTION_NOT_FOUND',
+        'Action request was not found.',
+      );
+    }
+    if (input.incidentId && input.incidentId !== action.incidentId) {
+      throw new DomainError(
+        'INCIDENT_MISMATCH',
+        'Confirmation must belong to the action request incident.',
+      );
+    }
+    const required = this.parseRequiredRecipients(action.requiredRecipients);
+    const sender = { id: input.senderId, role: input.senderRole };
+    if (
+      !required.some(
+        (participant) =>
+          this.participantKey(participant) === this.participantKey(sender),
+      )
+    ) {
+      throw new DomainError(
+        'CONFIRMATION_NOT_AUTHORIZED',
+        'The sender is not a required confirmer for this action.',
+      );
+    }
+    const replay = action.messages.find(
+      (message) =>
+        message.senderId === sender.id &&
+        message.senderRole === sender.role &&
+        message.confirmation === confirmation,
     );
+    if (replay) return { message: replay, idempotentReplay: true } as const;
+
+    const now = new Date();
+    if (action.expiresAt && action.expiresAt <= now) {
+      throw new DomainError('ACTION_EXPIRED', 'Action request expired.');
+    }
+    if (action.status !== ActionStatus.PENDING_CONFIRMATION) {
+      throw new DomainError(
+        'ACTION_NOT_CONFIRMABLE',
+        `Action request is already ${action.status}.`,
+      );
+    }
+    const message = await transaction.message.create({
+      data: {
+        ...input,
+        incidentId: action.incidentId,
+        kind: MessageKind.CONFIRMATION_RESPONSE,
+        createdAt: now,
+      },
+    });
+    const confirmations: RecordedConfirmation[] = [
+      ...action.messages
+        .filter((item) => item.confirmation !== null)
+        .map((item) => ({
+          id: item.senderId,
+          role: item.senderRole,
+          decision: item.confirmation!,
+          messageId: item.id,
+          confirmedAt: item.createdAt.toISOString(),
+        })),
+      {
+        ...sender,
+        decision: confirmation,
+        messageId: message.id,
+        confirmedAt: message.createdAt.toISOString(),
+      },
+    ];
+    const state = this.evaluateConfirmations(
+      required,
+      confirmations,
+      action.expiresAt,
+      now,
+    );
+    await transaction.actionRequest.update({
+      where: { id: action.id },
+      data: {
+        status: state.status,
+        confirmations: state.confirmations as unknown as Prisma.InputJsonValue,
+      },
+    });
+    return {
+      message,
+      confirmationState: state,
+      idempotentReplay: false,
+    } as const;
   }
 
   private async assertConfirmationRequest(
@@ -353,16 +381,17 @@ export class MessagingService {
   private async assertParticipant(
     id: string,
     role: ParticipantRole,
+    client: Prisma.TransactionClient = this.prisma,
   ): Promise<void> {
     let exists = true;
     if (role === ParticipantRole.DRIVER) {
-      exists = Boolean(await this.prisma.driver.findUnique({ where: { id } }));
+      exists = Boolean(await client.driver.findUnique({ where: { id } }));
     } else if (role === ParticipantRole.WORKER) {
-      exists = Boolean(await this.prisma.worker.findUnique({ where: { id } }));
+      exists = Boolean(await client.worker.findUnique({ where: { id } }));
     } else if (role === ParticipantRole.CUSTOMER) {
       exists = Boolean(
-        (await this.prisma.order.findFirst({ where: { customerId: id } })) ??
-        (await this.prisma.incident.findFirst({ where: { reporterId: id } })),
+        (await client.order.findFirst({ where: { customerId: id } })) ??
+        (await client.incident.findFirst({ where: { reporterId: id } })),
       );
     }
     if (!exists) {
