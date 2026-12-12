@@ -1,0 +1,469 @@
+// Logistics AI Agent MVP — PostgreSQL, Prisma ORM.
+// Datasource syntax targets Prisma 6.x; Prisma 7 requires prisma.config.ts
+// and the newer client setup. All fixture data must be synthetic.
+// Customer management, queues, live GPS ingestion and real payments are out of scope.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------- Logistics platform (11 models) ----------------
+
+model Order {
+  id         String      @id @default(uuid())
+  // External customer reference, intentionally no Customer table or FK.
+  customerId String
+  status     OrderStatus @default(PENDING)
+  createdAt  DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime    @updatedAt @db.Timestamptz(3)
+
+  items    DriverOrderItem[]
+  payments Payment[]
+
+  @@index([customerId, createdAt])
+  @@map("orders")
+}
+
+model DriverOrder {
+  id               String            @id @default(uuid())
+  driverId         String?
+  vehicleId        String?
+  status           DriverOrderStatus @default(SCHEDULED)
+  scheduledStartAt DateTime          @db.Timestamptz(3)
+  scheduledEndAt   DateTime          @db.Timestamptz(3)
+  createdAt        DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime          @updatedAt @db.Timestamptz(3)
+
+  driver    Driver?            @relation(fields: [driverId], references: [id], onDelete: Restrict)
+  vehicle   Vehicle?           @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+  items     DriverOrderItem[]
+  stops     DriverOrderStop[]
+  events    DriverOrderEvent[]
+  locations DriverLocation[]
+  messages  Message[]
+  incidents Incident[]
+
+  @@index([driverId, scheduledStartAt])
+  @@index([vehicleId, scheduledStartAt])
+  @@index([status, scheduledStartAt])
+  @@map("driver_orders")
+}
+
+// Single trip: one item. Grouped trip: multiple independent items.
+// Every item links to its customer Order; no redundant Order FK on DriverOrder.
+model DriverOrderItem {
+  id                 String                @id @default(uuid())
+  driverOrderId      String
+  orderId            String
+  workerId           String
+  pickupStopId       String
+  dropoffStopId      String
+  plannedWorkerCount Int                   @default(1)
+  activeWorkerCount  Int                   @default(1)
+  status             DriverOrderItemStatus @default(SCHEDULED)
+
+  driverOrder DriverOrder     @relation(fields: [driverOrderId], references: [id], onDelete: Restrict)
+  order       Order           @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  worker      Worker          @relation(fields: [workerId], references: [id], onDelete: Restrict)
+  pickupStop  DriverOrderStop @relation("PickupStop", fields: [pickupStopId, driverOrderId], references: [id, driverOrderId], onDelete: Restrict)
+  dropoffStop DriverOrderStop @relation("DropoffStop", fields: [dropoffStopId, driverOrderId], references: [id, driverOrderId], onDelete: Restrict)
+  events      DriverOrderEvent[]
+
+  @@unique([id, driverOrderId])
+  @@index([driverOrderId])
+  @@index([orderId])
+  @@index([workerId, driverOrderId])
+  @@index([pickupStopId])
+  @@index([dropoffStopId])
+  @@map("driver_order_items")
+}
+
+model DriverOrderStop {
+  id            String   @id @default(uuid())
+  driverOrderId String
+  sequence      Int
+  latitude      Float
+  longitude     Float
+  scheduledAt   DateTime @db.Timestamptz(3)
+  // Optional display label; not used as GPS evidence.
+  address       String?
+
+  driverOrder  DriverOrder       @relation(fields: [driverOrderId], references: [id], onDelete: Restrict)
+  pickupItems  DriverOrderItem[] @relation("PickupStop")
+  dropoffItems DriverOrderItem[] @relation("DropoffStop")
+  events       DriverOrderEvent[]
+
+  @@unique([id, driverOrderId])
+  @@unique([driverOrderId, sequence])
+  @@map("driver_order_stops")
+}
+
+model Worker {
+  id        String @id @default(uuid())
+  firstName String
+  lastName  String
+
+  items DriverOrderItem[]
+
+  @@map("workers")
+}
+
+model Driver {
+  id        String       @id @default(uuid())
+  firstName String
+  lastName  String
+  status    DriverStatus @default(ACTIVE)
+
+  driverOrders DriverOrder[]
+  locations    DriverLocation[]
+
+  @@index([status])
+  @@map("drivers")
+}
+
+model Vehicle {
+  id          String @id @default(uuid())
+  plateNumber String @unique
+  capacity    Int
+
+  driverOrders DriverOrder[]
+
+  @@map("vehicles")
+}
+
+model DriverOrderEvent {
+  id            String          @id @default(uuid())
+  driverOrderId String
+  itemId        String?
+  stopId        String?
+  type          DriverEventType
+  actorId       String?
+  actorType     ParticipantRole
+  source        EventSource
+  occurredAt    DateTime        @db.Timestamptz(3)
+  metadata      Json?           @db.JsonB
+
+  driverOrder DriverOrder      @relation(fields: [driverOrderId], references: [id], onDelete: Restrict)
+  item        DriverOrderItem? @relation(fields: [itemId, driverOrderId], references: [id, driverOrderId], onDelete: Restrict)
+  stop        DriverOrderStop? @relation(fields: [stopId, driverOrderId], references: [id, driverOrderId], onDelete: Restrict)
+
+  @@index([driverOrderId, occurredAt])
+  @@index([itemId, occurredAt])
+  @@index([stopId, occurredAt])
+  @@map("driver_order_events")
+}
+
+// Historical GPS samples only. Distance and coverage are calculated by backend.
+model DriverLocation {
+  id             String   @id @default(uuid())
+  driverId       String
+  driverOrderId  String
+  latitude       Float
+  longitude      Float
+  accuracyMeters Float
+  recordedAt     DateTime @db.Timestamptz(3)
+
+  driver      Driver      @relation(fields: [driverId], references: [id], onDelete: Restrict)
+  driverOrder DriverOrder @relation(fields: [driverOrderId], references: [id], onDelete: Restrict)
+
+  @@index([driverOrderId, recordedAt])
+  @@index([driverId, recordedAt])
+  @@map("driver_locations")
+}
+
+model Payment {
+  id             String        @id @default(uuid())
+  orderId        String
+  // Integer minor currency units, e.g. 1500 = USD 15.00. Positive amount.
+  amount         Int
+  currency       String        @db.VarChar(3)
+  type           PaymentType
+  status         PaymentStatus
+  // Optional link from historical refund to its original charge.
+  originalPaymentId String?
+  idempotencyKey String?       @unique
+  createdAt      DateTime      @default(now()) @db.Timestamptz(3)
+
+  order           Order     @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  originalPayment Payment?  @relation("PaymentRefunds", fields: [originalPaymentId], references: [id], onDelete: Restrict)
+  refunds         Payment[] @relation("PaymentRefunds")
+
+  @@index([orderId, createdAt])
+  @@index([originalPaymentId])
+  @@map("payments")
+}
+
+// Shared messages: chat history, support, agent questions and lost-item reports.
+// Sender/recipient are polymorphic references; backend validates role + ID.
+model Message {
+  id              String          @id @default(uuid())
+  incidentId      String?
+  driverOrderId   String?
+  actionRequestId String?
+  senderId        String
+  senderRole      ParticipantRole
+  recipientId     String
+  recipientRole   ParticipantRole
+  content         String
+  kind            MessageKind     @default(TEXT)
+  // Explicit structured approval/rejection; never inferred from casual text alone.
+  confirmation    ConfirmationDecision?
+  idempotencyKey  String?         @unique
+  createdAt       DateTime        @default(now()) @db.Timestamptz(3)
+
+  incident      Incident?      @relation(fields: [incidentId], references: [id], onDelete: Restrict)
+  driverOrder   DriverOrder?   @relation(fields: [driverOrderId], references: [id], onDelete: Restrict)
+  actionRequest ActionRequest? @relation(fields: [actionRequestId], references: [id], onDelete: Restrict)
+
+  @@index([driverOrderId, createdAt])
+  @@index([incidentId, createdAt])
+  @@index([senderId, createdAt])
+  @@index([recipientId, createdAt])
+  @@index([actionRequestId, createdAt])
+  @@map("messages")
+}
+
+// ---------------- Incident management (4 models) ----------------
+
+model Incident {
+  id            String          @id @default(uuid())
+  reporterId    String
+  reporterRole  ParticipantRole
+  driverOrderId String?
+  description   String
+  status        IncidentStatus  @default(OPEN)
+  categories    IncidentCategory[] @default([])
+  context       Json?           @db.JsonB
+  resolution    Json?           @db.JsonB
+  createdAt     DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime        @updatedAt @db.Timestamptz(3)
+  resolvedAt    DateTime?       @db.Timestamptz(3)
+
+  driverOrder    DriverOrder?    @relation(fields: [driverOrderId], references: [id], onDelete: Restrict)
+  runs           AgentRun[]
+  messages       Message[]
+  actionRequests ActionRequest[]
+
+  @@index([driverOrderId, createdAt])
+  @@index([reporterId, createdAt])
+  @@index([status, createdAt])
+  @@map("incidents")
+}
+
+model AgentRun {
+  id           String         @id @default(uuid())
+  incidentId   String
+  status       AgentRunStatus @default(RUNNING)
+  trigger      AgentRunTrigger
+  model        String
+  inputTokens  Int?
+  outputTokens Int?
+  result       Json?          @db.JsonB
+  error        String?
+  startedAt    DateTime       @default(now()) @db.Timestamptz(3)
+  completedAt  DateTime?      @db.Timestamptz(3)
+
+  incident       Incident        @relation(fields: [incidentId], references: [id], onDelete: Restrict)
+  toolExecutions ToolExecution[]
+
+  @@index([incidentId, startedAt])
+  @@map("agent_runs")
+}
+
+model ToolExecution {
+  id         String              @id @default(uuid())
+  agentRunId String
+  toolCallId String
+  toolName   String
+  input      Json                @db.JsonB
+  output     Json?               @db.JsonB
+  durationMs Int?
+  status     ToolExecutionStatus @default(RUNNING)
+  error      String?
+  createdAt  DateTime            @default(now()) @db.Timestamptz(3)
+
+  agentRun AgentRun @relation(fields: [agentRunId], references: [id], onDelete: Restrict)
+
+  @@unique([agentRunId, toolCallId])
+  @@map("tool_executions")
+}
+
+model ActionRequest {
+  id                String       @id @default(uuid())
+  incidentId        String
+  type              ActionType
+  status            ActionStatus @default(PENDING_CONFIRMATION)
+  // Immutable typed payload; changing it requires a new request and approvals.
+  payload           Json         @db.JsonB
+  requiredRecipients Json        @db.JsonB
+  confirmations     Json?        @db.JsonB
+  result            Json?        @db.JsonB
+  idempotencyKey    String       @unique
+  createdAt         DateTime     @default(now()) @db.Timestamptz(3)
+  expiresAt         DateTime?    @db.Timestamptz(3)
+  executedAt        DateTime?    @db.Timestamptz(3)
+
+  incident Incident  @relation(fields: [incidentId], references: [id], onDelete: Restrict)
+  messages Message[]
+
+  @@index([incidentId, status])
+  @@map("action_requests")
+}
+
+// ---------------- Enums ----------------
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum DriverOrderStatus {
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum DriverOrderItemStatus {
+  SCHEDULED
+  PICKED_UP
+  DROPPED_OFF
+  NO_SHOW
+  CANCELLED
+}
+
+enum DriverStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum DriverEventType {
+  DRIVER_ASSIGNED
+  DRIVER_ARRIVED
+  WAITING_STARTED
+  PASSENGER_PICKED_UP
+  PASSENGER_NO_SHOW
+  PASSENGER_DROPPED_OFF
+  STOP_SKIPPED
+  TRIP_STARTED
+  TRIP_COMPLETED
+  DRIVER_DELAY_REPORTED
+  BOOKING_RESCHEDULED
+  BOOKING_CANCELLED
+  ROUTE_UPDATED
+}
+
+enum EventSource {
+  DRIVER_APP
+  WORKER_APP
+  SUPPORT
+  BACKEND
+  AI_AGENT
+}
+
+enum ParticipantRole {
+  DRIVER
+  WORKER
+  CUSTOMER
+  SUPPORT
+  MANAGER
+  AGENT
+  SYSTEM
+}
+
+enum PaymentType {
+  CHARGE
+  NO_SHOW_FEE
+  REFUND
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+}
+
+enum MessageKind {
+  TEXT
+  CONFIRMATION_REQUEST
+  CONFIRMATION_RESPONSE
+}
+
+enum ConfirmationDecision {
+  APPROVE
+  REJECT
+}
+
+enum IncidentCategory {
+  PASSENGER_NO_SHOW
+  DRIVER_DELAY
+  INCORRECT_TRIP_COMPLETION
+  MULTI_STOP_CONFLICT
+  LOST_ITEM_RECOVERY
+  SERVICE_COMPLAINT
+}
+
+enum IncidentStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING_FOR_RESPONSE
+  RESOLVED
+  ESCALATED
+  FAILED
+}
+
+enum AgentRunStatus {
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+enum AgentRunTrigger {
+  INCIDENT_CREATED
+  MESSAGE_RECEIVED
+  MANUAL_RETRY
+}
+
+enum ToolExecutionStatus {
+  RUNNING
+  SUCCEEDED
+  FAILED
+}
+
+enum ActionType {
+  RESCHEDULE_TRIP
+  REASSIGN_DRIVER
+  UPDATE_ROUTE
+  REQUEST_REFUND
+  ESCALATE_INCIDENT
+}
+
+enum ActionStatus {
+  PENDING_CONFIRMATION
+  APPROVED
+  REJECTED
+  EXECUTED
+  EXPIRED
+  FAILED
+}
+
+// Backend invariants (not enforced by Prisma field declarations alone):
+// - Positive capacity/planned counts; active count in [0, planned count].
+// - Pickup sequence < dropoff sequence; valid coordinates, accuracy >= 0;
+//   scheduledStartAt <= scheduledEndAt; positive payment amount.
+// - Validate polymorphic participant IDs, same-incident confirmation references,
+//   payment/refund linkage and authorization; verify historical GPS assignment.
+// - Backend computes required recipients; approvals match immutable action payload,
+//   actor identity and expiry. Use transactions and stable idempotency keys.
+// - Serialize runs per incident (atomic status claim); no background workers.
+// - REQUEST_REFUND records a proposal/request only; no real money movement.
+// - No invented compensation rates or automatic driver sanctions.
