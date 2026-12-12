@@ -101,6 +101,7 @@ export class LogisticsToolsService {
           return this.safely(() =>
             this.messaging.sendMessage(
               toolInputSchemas.sendMessage.parse(input),
+              true,
             ),
           );
         }
@@ -194,7 +195,7 @@ export class LogisticsToolsService {
     }),
     execute_trip_action: tool({
       description:
-        'Execute one previously proposed RESCHEDULE_TRIP, REASSIGN_DRIVER, or UPDATE_ROUTE action. The backend requires all explicit confirmations, revalidates current availability, and applies the mutation idempotently.',
+        'Execute one approved trip action. The backend revalidates feasibility and applies the change idempotently. A saved route update or reschedule includes persisted participant notices. A route update is a plan change; verify trip completion separately.',
       inputSchema: toolInputSchemas.executeTripAction,
       execute: async ({ actionRequestId }) =>
         this.safely(() => this.logistics.executeTripAction(actionRequestId)),

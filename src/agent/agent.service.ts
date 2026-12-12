@@ -52,6 +52,8 @@ export class AgentService {
     let inputTokens = 0;
     let outputTokens = 0;
     let auditFailed = false;
+    let selectedOption: { token: unknown; key: unknown } | undefined;
+    let obsoleteAction = false;
     const wrap = <I extends object, O extends ToolResult>(
       name: ToolName,
       original: Tool<I, O>,
@@ -89,11 +91,46 @@ export class AgentService {
             },
           };
           if (scopedInput) {
-            for (let attempt = 0; attempt < 3; attempt++) {
-              signal.throwIfAborted();
-              result = (await original.execute!(scopedInput, options)) as O;
-              if (result.ok || result.error.code !== 'TRANSIENT_TOOL_ERROR')
-                break;
+            const option =
+              name === 'get_resolution_options' &&
+              'selectedOptionToken' in scopedInput &&
+              scopedInput.selectedOptionToken;
+            const key =
+              'idempotencyKey' in scopedInput && scopedInput.idempotencyKey;
+            if (
+              option &&
+              (obsoleteAction ||
+                (selectedOption &&
+                  (selectedOption.token !== option ||
+                    selectedOption.key !== key)))
+            ) {
+              result = {
+                ok: false,
+                error: {
+                  code: 'REPROPOSAL_LIMIT',
+                  message:
+                    'A different proposal requires a later agent run and fresh confirmations.',
+                },
+              };
+            } else {
+              for (let attempt = 0; attempt < 3; attempt++) {
+                signal.throwIfAborted();
+                result = (await original.execute!(scopedInput, options)) as O;
+                if (result.ok || result.error.code !== 'TRANSIENT_TOOL_ERROR')
+                  break;
+              }
+              if (option && result.ok) selectedOption = { token: option, key };
+              if (
+                name === 'execute_trip_action' &&
+                !result.ok &&
+                [
+                  'ACTION_EXPIRED',
+                  'ACTION_NO_LONGER_FEASIBLE',
+                  'INCIDENT_NOT_ACTIVE',
+                  'APPROVERS_CHANGED',
+                ].includes(result.error.code)
+              )
+                obsoleteAction = true;
             }
           }
 
@@ -207,6 +244,110 @@ export class AgentService {
     incident: IncidentContext,
   ): Promise<I | null> {
     if (
+      [
+        'search_trips',
+        'get_trip_context',
+        'search_incidents',
+        'search_messages',
+      ].includes(name)
+    ) {
+      const { reporterId, reporterRole, driverOrderId } = incident;
+      const driverId =
+        incident.driverOrder?.driverId ??
+        (reporterRole === 'DRIVER' ? reporterId : undefined);
+      const worker =
+        reporterRole === 'WORKER' ? { workerId: reporterId } : undefined;
+      const customer =
+        reporterRole === 'CUSTOMER' ? { customerId: reporterId } : undefined;
+      const trip: Prisma.DriverOrderWhereInput = {
+        OR: [
+          ...(driverOrderId ? [{ id: driverOrderId }] : []),
+          ...(driverId ? [{ driverId }] : []),
+          ...(worker ? [{ items: { some: worker } }] : []),
+          ...(customer ? [{ items: { some: { order: customer } } }] : []),
+        ],
+      };
+      if (name === 'search_trips') return { ...input, scope: trip };
+      if (name === 'get_trip_context') {
+        const paymentScope: Prisma.PaymentWhereInput =
+          driverOrderId || worker || customer
+            ? {
+                order: {
+                  ...customer,
+                  ...((driverOrderId || worker) && {
+                    items: {
+                      some: {
+                        ...worker,
+                        driverOrderId: driverOrderId ?? undefined,
+                      },
+                    },
+                  }),
+                },
+              }
+            : { id: { in: [] } };
+        return { ...input, scope: trip, paymentScope };
+      }
+      if (name === 'search_incidents') {
+        const scope: Prisma.IncidentWhereInput = {
+          OR: [
+            { id: incident.id },
+            { driverOrder: { is: trip } },
+            ...(['DRIVER', 'WORKER', 'CUSTOMER'].includes(reporterRole)
+              ? [{ reporterId, reporterRole }]
+              : []),
+          ],
+        };
+        return { ...input, scope };
+      }
+      const { participantId, participantIds } = input as {
+        participantId?: string;
+        participantIds?: string[];
+      };
+      const requested = [
+        ...(participantIds ?? []),
+        ...(participantId ? [participantId] : []),
+      ];
+      const candidates = requested.length
+        ? await this.prisma.driver.findMany({
+            where: { id: { in: requested }, driverOrders: { some: trip } },
+            select: { id: true },
+          })
+        : [];
+      const drivers = [
+        ...candidates.map((candidate) => candidate.id),
+        ...(driverId ? [driverId] : []),
+      ];
+      const scope: Prisma.MessageWhereInput = {
+        OR: [
+          { incidentId: incident.id },
+          { driverOrder: { is: trip } },
+          {
+            incidentId: null,
+            driverOrderId: null,
+            OR: [
+              ...(['DRIVER', 'WORKER', 'CUSTOMER'].includes(reporterRole)
+                ? [
+                    { senderId: reporterId, senderRole: reporterRole },
+                    { recipientId: reporterId, recipientRole: reporterRole },
+                  ]
+                : []),
+              {
+                senderRole: 'DRIVER',
+                senderId: { in: drivers },
+                recipientRole: { in: ['SUPPORT', 'AGENT', 'SYSTEM'] },
+              },
+              {
+                recipientRole: 'DRIVER',
+                recipientId: { in: drivers },
+                senderRole: { in: ['SUPPORT', 'AGENT', 'SYSTEM'] },
+              },
+            ],
+          },
+        ],
+      };
+      return { ...input, scope };
+    }
+    if (
       name === 'execute_trip_action' ||
       (name === 'send_message' &&
         'actionRequestId' in input &&
@@ -280,23 +421,6 @@ export class AgentService {
         input.driverOrderId !== incident.driverOrderId
       )
         return null;
-      if (name === 'request_refund' && incident.driverOrderId) {
-        const { paymentId, orderId } = input as {
-          paymentId?: string;
-          orderId?: string;
-        };
-        const match = await this.prisma.driverOrderItem.findFirst({
-          where: {
-            driverOrderId: incident.driverOrderId,
-            orderId,
-            ...(paymentId
-              ? { order: { payments: { some: { id: paymentId } } } }
-              : {}),
-          },
-          select: { id: true },
-        });
-        if (!match) return null;
-      }
       const key = 'idempotencyKey' in input && input.idempotencyKey;
       return {
         ...input,

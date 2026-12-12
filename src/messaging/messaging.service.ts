@@ -15,6 +15,7 @@ import {
 import { PrismaService } from '../prisma/prisma.service';
 
 export interface MessageSearchFilters {
+  scope?: Prisma.MessageWhereInput;
   participantId?: string;
   participantIds?: string[];
   driverOrderId?: string;
@@ -53,6 +54,7 @@ export class MessagingService {
     const limit = Math.min(100, Math.max(1, filters.limit));
     const messages = await this.prisma.message.findMany({
       where: {
+        AND: filters.scope,
         ...(participantIds.length
           ? {
               OR: [
@@ -84,7 +86,11 @@ export class MessagingService {
     };
   }
 
-  async sendMessage(input: SendMessageInput, checkActionScope = false) {
+  async sendMessage(
+    input: SendMessageInput,
+    checkActionScope = false,
+    client: Prisma.TransactionClient = this.prisma,
+  ) {
     const kind = input.kind ?? MessageKind.TEXT;
     if (kind === MessageKind.CONFIRMATION_RESPONSE) {
       return this.prisma.$transaction(
@@ -94,12 +100,12 @@ export class MessagingService {
     }
 
     await Promise.all([
-      this.assertParticipant(input.senderId, input.senderRole),
-      this.assertParticipant(input.recipientId, input.recipientRole),
+      this.assertParticipant(input.senderId, input.senderRole, client),
+      this.assertParticipant(input.recipientId, input.recipientRole, client),
     ]);
 
-    if (checkActionScope && input.actionRequestId && input.incidentId) {
-      const action = await this.prisma.actionRequest.findFirst({
+    if (input.actionRequestId && input.incidentId) {
+      const action = await client.actionRequest.findFirst({
         where: { id: input.actionRequestId, incidentId: input.incidentId },
         select: { id: true },
       });
@@ -111,8 +117,12 @@ export class MessagingService {
       }
     }
 
+    if (checkActionScope && input.senderRole === ParticipantRole.AGENT) {
+      await this.assertAgentRecipient(input, client);
+    }
+
     if (input.idempotencyKey) {
-      const existing = await this.prisma.message.findUnique({
+      const existing = await client.message.findUnique({
         where: { idempotencyKey: input.idempotencyKey },
       });
       if (existing) return { message: existing, idempotentReplay: true };
@@ -125,7 +135,7 @@ export class MessagingService {
       );
     }
     if (kind === MessageKind.CONFIRMATION_REQUEST) {
-      await this.assertConfirmationRequest(input);
+      await this.assertConfirmationRequest(input, client);
     }
     if (input.confirmation) {
       throw new DomainError(
@@ -135,15 +145,16 @@ export class MessagingService {
     }
 
     try {
-      const message = await this.prisma.message.create({ data: input });
+      const message = await client.message.create({ data: input });
       return { message, idempotentReplay: false };
     } catch (error) {
       if (
+        client === this.prisma &&
         input.idempotencyKey &&
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === 'P2002'
       ) {
-        const message = await this.prisma.message.findUnique({
+        const message = await client.message.findUnique({
           where: { idempotencyKey: input.idempotencyKey },
         });
         if (message) return { message, idempotentReplay: true };
@@ -155,8 +166,9 @@ export class MessagingService {
   async validateActionConfirmations(
     actionRequestId: string,
     now = new Date(),
+    client: Prisma.TransactionClient = this.prisma,
   ): Promise<ConfirmationState> {
-    const action = await this.prisma.actionRequest.findUnique({
+    const action = await client.actionRequest.findUnique({
       where: { id: actionRequestId },
       include: {
         messages: {
@@ -235,6 +247,15 @@ export class MessagingService {
     input: SendMessageInput,
     transaction: Prisma.TransactionClient,
   ) {
+    if (
+      input.senderRole === ParticipantRole.AGENT ||
+      input.senderRole === ParticipantRole.SYSTEM
+    ) {
+      throw new DomainError(
+        'CONFIRMATION_NOT_AUTHORIZED',
+        'Only eligible participants can confirm an action.',
+      );
+    }
     const confirmation = input.confirmation;
     if (
       !input.actionRequestId ||
@@ -353,8 +374,9 @@ export class MessagingService {
 
   private async assertConfirmationRequest(
     input: SendMessageInput,
+    client: Prisma.TransactionClient,
   ): Promise<void> {
-    const action = await this.prisma.actionRequest.findUnique({
+    const action = await client.actionRequest.findUnique({
       where: { id: input.actionRequestId! },
     });
     if (!action) {
@@ -368,6 +390,9 @@ export class MessagingService {
         'ACTION_NOT_CONFIRMABLE',
         `Action request is already ${action.status}.`,
       );
+    }
+    if (action.expiresAt && action.expiresAt <= new Date()) {
+      throw new DomainError('ACTION_EXPIRED', 'Action request expired.');
     }
     if (input.incidentId && input.incidentId !== action.incidentId) {
       throw new DomainError(
@@ -388,6 +413,89 @@ export class MessagingService {
         'The message recipient is not a required confirmer for this action.',
       );
     }
+  }
+
+  private async assertAgentRecipient(
+    input: SendMessageInput,
+    client: Prisma.TransactionClient,
+  ) {
+    const denied = () =>
+      new DomainError(
+        'TOOL_SCOPE_VIOLATION',
+        'The recipient or trip is outside the current incident scope.',
+      );
+    if (
+      !input.incidentId ||
+      input.recipientRole === 'AGENT' ||
+      input.recipientRole === 'SYSTEM'
+    )
+      throw denied();
+    const incident = await client.incident.findUnique({
+      where: { id: input.incidentId },
+      select: { reporterId: true, reporterRole: true, driverOrderId: true },
+    });
+    if (
+      !incident ||
+      (input.driverOrderId &&
+        incident.driverOrderId &&
+        input.driverOrderId !== incident.driverOrderId)
+    )
+      throw denied();
+    const reporter =
+      incident.reporterId === input.recipientId &&
+      incident.reporterRole === input.recipientRole;
+    const tripScope: Prisma.DriverOrderWhereInput = incident.driverOrderId
+      ? { id: incident.driverOrderId }
+      : {
+          id: input.driverOrderId,
+          OR: [
+            ...(incident.reporterRole === 'DRIVER'
+              ? [{ driverId: incident.reporterId }]
+              : []),
+            ...(incident.reporterRole === 'WORKER'
+              ? [{ items: { some: { workerId: incident.reporterId } } }]
+              : []),
+            ...(incident.reporterRole === 'CUSTOMER'
+              ? [
+                  {
+                    items: {
+                      some: { order: { customerId: incident.reporterId } },
+                    },
+                  },
+                ]
+              : []),
+          ],
+        };
+    if (reporter && !input.driverOrderId) return;
+    if (
+      input.kind === 'CONFIRMATION_REQUEST' &&
+      input.actionRequestId &&
+      !input.driverOrderId
+    ) {
+      return; // The action association and required recipient are checked in sendMessage.
+    }
+    const recipient =
+      input.recipientRole === 'DRIVER'
+        ? { driverId: input.recipientId }
+        : input.recipientRole === 'WORKER'
+          ? { items: { some: { workerId: input.recipientId } } }
+          : input.recipientRole === 'CUSTOMER'
+            ? { items: { some: { order: { customerId: input.recipientId } } } }
+            : undefined;
+    if (
+      input.kind === 'CONFIRMATION_REQUEST' &&
+      input.actionRequestId &&
+      incident.driverOrderId &&
+      input.driverOrderId === incident.driverOrderId
+    ) {
+      return;
+    }
+    if (!reporter && !recipient) throw denied();
+    const trip = await client.driverOrder.findFirst({
+      where: { AND: reporter ? [tripScope] : [tripScope, recipient!] },
+      select: { id: true },
+    });
+    if (!trip) throw denied();
   }
 
   private parseRequiredRecipients(

@@ -66,6 +66,7 @@ export const tripActionEnvelopeSchema = z.object({
   constraints: resolutionConstraintsSchema,
   requiredRecipients: z.array(participantSchema),
   selectedAt: isoDateTime,
+  tripBaseline: z.string().optional(),
 });
 
 export const dateRangeFields = {

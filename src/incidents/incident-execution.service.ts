@@ -124,17 +124,24 @@ export class IncidentExecutionService {
             this.assertRunnable(incident.status);
             if (received.confirmationState.status === 'PENDING_CONFIRMATION') {
               if (incident.status !== 'WAITING_FOR_RESPONSE') {
-                await tx.incident.update({
-                  where: { id },
-                  data: { status: 'WAITING_FOR_RESPONSE' },
-                });
+                await this.incidents.transitionState(
+                  id,
+                  'IN_PROGRESS',
+                  undefined,
+                  { client: tx },
+                );
+                await this.incidents.transitionState(
+                  id,
+                  'WAITING_FOR_RESPONSE',
+                  undefined,
+                  { client: tx },
+                );
               }
               return null;
             }
 
-            await tx.incident.update({
-              where: { id },
-              data: { status: 'IN_PROGRESS' },
+            await this.incidents.transitionState(id, 'IN_PROGRESS', undefined, {
+              client: tx,
             });
             return tx.agentRun.create({
               data: { incidentId: id, trigger, model: this.agent.model },
@@ -218,14 +225,9 @@ export class IncidentExecutionService {
         }
 
         const completedAt = new Date();
-        await tx.incident.update({
-          where: { id },
-          data: {
-            status: result.nextStatus,
-            categories: [...new Set(result.categories)],
-            resolution: result,
-            resolvedAt: result.nextStatus === 'RESOLVED' ? completedAt : null,
-          },
+        await this.incidents.transitionState(id, result.nextStatus, result, {
+          client: tx,
+          categories: [...new Set(result.categories)],
         });
         await tx.agentRun.update({
           where: { id: run.id },

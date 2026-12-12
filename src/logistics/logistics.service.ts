@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
 import {
   ActionStatus,
@@ -9,7 +9,9 @@ import {
 import { z, ZodError } from 'zod';
 import { tripActionEnvelopeSchema, tripContextSectionSchema } from '../domain/action.schemas';
 import { DomainError } from '../domain/domain-error';
+import { AGENT_ID } from '../agent/agent.prompt';
 import {
+  GeoPoint,
   GpsAnalysis,
   GpsRelevantEvent,
   GpsSample,
@@ -34,6 +36,8 @@ const DEFAULT_TRANSFER_MINUTES = 10;
 const ROUTE_METERS_PER_MINUTE = 500;
 const OPTION_TTL_MINUTES = 15;
 const REPLACEMENT_GPS_MAX_AGE_MINUTES = 15;
+const ROUTE_GPS_MAX_AGE_MINUTES = 5;
+const ROUTE_APPROVAL_MINUTES = 5;
 const OPERATIONS_MANAGER: RequiredConfirmation = {
   id: 'OPERATIONS_MANAGER',
   role: ParticipantRole.MANAGER,
@@ -62,6 +66,7 @@ interface PendingOption {
   constraints: StoredConstraints;
   requiredRecipients: RequiredConfirmation[];
   summary: string;
+  tripBaseline: string;
 }
 
 interface ActionEnvelope {
@@ -72,6 +77,7 @@ interface ActionEnvelope {
   constraints: StoredConstraints;
   requiredRecipients: RequiredConfirmation[];
   selectedAt: string;
+  tripBaseline?: string;
 }
 
 @Injectable()
@@ -88,6 +94,8 @@ export class LogisticsService {
     driverOrderId?: string;
     orderId?: string;
     include?: z.infer<typeof tripContextSectionSchema>[];
+    scope?: Prisma.DriverOrderWhereInput;
+    paymentScope?: Prisma.PaymentWhereInput;
   }) {
     if (Boolean(reference.driverOrderId?.trim()) === Boolean(reference.orderId?.trim())) {
       throw new DomainError('INVALID_TRIP_REFERENCE', 'Provide exactly one non-empty trip or order ID.');
@@ -101,9 +109,12 @@ export class LogisticsService {
     const items = wants('items');
     const payments = wants('payments');
     const trips = await this.prisma.driverOrder.findMany({
-      where: reference.driverOrderId?.trim()
-        ? { id: reference.driverOrderId.trim() }
-        : { items: { some: { orderId: reference.orderId!.trim() } } },
+      where: { AND: [
+        ...(reference.scope ? [reference.scope] : []),
+        reference.driverOrderId?.trim()
+          ? { id: reference.driverOrderId.trim() }
+          : { items: { some: { orderId: reference.orderId!.trim() } } },
+      ] },
       select: {
         id: true,
         status: true,
@@ -116,7 +127,7 @@ export class LogisticsService {
           include: { order: { select: {
             status: items,
             customerId: items,
-            payments: payments && { orderBy: { createdAt: 'asc' } },
+            payments: payments && { where: reference.paymentScope, orderBy: { createdAt: 'asc' } },
           } } },
         } : undefined,
         events: wants('events') || gps ? { orderBy: { occurredAt: 'asc' } } : false,
@@ -170,9 +181,10 @@ export class LogisticsService {
     };
   }
 
-  async searchTrips(filters: TripSearchFilters) {
+  async searchTrips(filters: TripSearchFilters & { scope?: Prisma.DriverOrderWhereInput }) {
     return this.prisma.driverOrder.findMany({
       where: {
+        AND: filters.scope,
         ...(filters.driverId ? { driverId: filters.driverId } : {}),
         ...(filters.workerId || filters.customerId ? {
           items: { some: {
@@ -264,39 +276,96 @@ export class LogisticsService {
     };
   }
 
-  async executeTripAction(actionRequestId: string, now = new Date()) {
-    const initial = await this.prisma.actionRequest.findUnique({ where: { id: actionRequestId } });
-    if (!initial) throw new DomainError('ACTION_NOT_FOUND', 'Action request was not found.');
-    if (initial.status === ActionStatus.EXECUTED) return { actionRequestId, status: initial.status, result: initial.result, idempotentReplay: true };
-    if (initial.expiresAt && initial.expiresAt <= now) throw new DomainError('ACTION_EXPIRED', 'Action request expired.');
-    const approval = await this.messaging.validateActionConfirmations(actionRequestId, now);
-    return this.prisma.$transaction(async tx => {
+  async executeTripAction(actionRequestId: string, now?: Date) {
+    const outcome = await this.prisma.$transaction(async tx => {
       const request = await tx.actionRequest.findUnique({ where: { id: actionRequestId }, include: { incident: true } });
       if (!request) throw new DomainError('ACTION_NOT_FOUND', 'Action request was not found.');
+      if (!['RESCHEDULE_TRIP', 'REASSIGN_DRIVER', 'UPDATE_ROUTE'].includes(request.type)) {
+        throw new DomainError('INVALID_ACTION_TYPE', 'Only trip actions can be executed by this tool.');
+      }
       const response = (result: Prisma.JsonValue | Prisma.InputJsonObject | null, idempotentReplay: boolean) => ({
         actionRequestId, status: ActionStatus.EXECUTED, result, idempotentReplay,
       });
       if (request.status === ActionStatus.EXECUTED) return response(request.result, true);
-      if (request.expiresAt && request.expiresAt <= now) throw new DomainError('ACTION_EXPIRED', 'Action request expired.');
+
+      const obsolete = async (status: 'FAILED' | 'EXPIRED', error: DomainError) => {
+        await tx.actionRequest.update({ where: { id: request.id }, data: { status, result: { code: error.code, message: error.message } } });
+        return { error };
+      };
+      const executionTime = now ?? new Date();
+      if (
+        request.status === ActionStatus.EXPIRED ||
+        (request.expiresAt && request.expiresAt <= executionTime &&
+          (request.status === ActionStatus.APPROVED || request.status === ActionStatus.PENDING_CONFIRMATION))
+      ) {
+        const error = new DomainError('ACTION_EXPIRED', 'Action request expired.');
+        return request.status === ActionStatus.EXPIRED ? { error } : obsolete(ActionStatus.EXPIRED, error);
+      }
+      if (request.status === ActionStatus.FAILED) throw new DomainError('ACTION_NO_LONGER_FEASIBLE', 'Action is no longer feasible. A new proposal and confirmations are required.');
       if (request.status !== ActionStatus.APPROVED) throw new DomainError('CONFIRMATION_REQUIRED', 'Action is not approved.');
-      if (['RESOLVED', 'ESCALATED', 'FAILED'].includes(request.incident.status)) throw new DomainError('INCIDENT_NOT_ACTIVE', 'Incident is not active.');
+      if (['RESOLVED', 'ESCALATED', 'FAILED'].includes(request.incident.status)) {
+        return obsolete(ActionStatus.FAILED, new DomainError('INCIDENT_NOT_ACTIVE', 'Incident is not active.'));
+      }
       const envelope = this.parseActionEnvelope(request.payload);
       if (envelope.incidentId !== request.incidentId || envelope.action.type !== request.type ||
           (request.incident.driverOrderId && request.incident.driverOrderId !== envelope.action.driverOrderId)) {
         throw new DomainError('INVALID_ACTION_PAYLOAD', 'Action context mismatch.');
       }
       const trip = await this.loadResolutionTrip(envelope.action.driverOrderId, tx);
-      this.assertRequiredRecipients(request.requiredRecipients, this.requiredApprovers(envelope.action, trip.items), envelope.requiredRecipients);
-      const confirmation = approval;
+      try {
+        this.assertRequiredRecipients(request.requiredRecipients, this.requiredApprovers(envelope.action, trip.items), envelope.requiredRecipients);
+      } catch (error) {
+        if (!(error instanceof DomainError)) throw error;
+        return obsolete(ActionStatus.FAILED, error);
+      }
+      if (envelope.tripBaseline !== this.tripBaseline(trip)) {
+        return obsolete(ActionStatus.FAILED, new DomainError('ACTION_NO_LONGER_FEASIBLE', 'The approved trip baseline is unavailable or changed. A new proposal and confirmations are required.'));
+      }
+      const confirmation = await this.messaging.validateActionConfirmations(actionRequestId, executionTime, tx);
       if (!confirmation.valid) throw new DomainError('CONFIRMATION_REQUIRED', 'Explicit approvals are missing or invalid.', {
         missing: confirmation.missing, rejectedBy: confirmation.rejectedBy,
       });
-      const assessment = await this.assessAction(envelope.action, trip, this.deserializeConstraints(envelope.constraints), now, tx);
-      if (!assessment.feasible) throw new DomainError('ACTION_NO_LONGER_FEASIBLE', 'Rediscover resolution options.', { reasons: assessment.reasons });
-      const result = await this.applyAction(tx, envelope.action, trip, now);
-      await tx.actionRequest.update({ where: { id: request.id }, data: { status: ActionStatus.EXECUTED, result, executedAt: now } });
+      const checkedAt = now ?? new Date();
+      if (request.expiresAt && request.expiresAt <= checkedAt) {
+        return obsolete(ActionStatus.EXPIRED, new DomainError('ACTION_EXPIRED', 'Action request expired.'));
+      }
+      const assessment = await this.assessAction(envelope.action, trip, this.deserializeConstraints(envelope.constraints), checkedAt, tx);
+      if (!assessment.feasible) {
+        return obsolete(ActionStatus.FAILED, new DomainError('ACTION_NO_LONGER_FEASIBLE', 'A new proposal and confirmations are required.', { reasons: assessment.reasons }));
+      }
+      if (request.expiresAt && request.expiresAt <= (now ?? new Date())) {
+        return obsolete(ActionStatus.EXPIRED, new DomainError('ACTION_EXPIRED', 'Action request expired.'));
+      }
+      let result = await this.applyAction(tx, envelope.action, trip, checkedAt);
+      if (envelope.action.type !== 'REASSIGN_DRIVER') {
+        const content = envelope.action.type === 'UPDATE_ROUTE'
+          ? `The route update for trip ${trip.id} was saved. Estimated destination arrival is ${assessment.proposedSchedule.endAt}. The trip is still in progress.`
+          : `Trip ${trip.id} was rescheduled. The new scheduled trip start is ${assessment.proposedSchedule.startAt} and estimated destination arrival is ${assessment.proposedSchedule.endAt}.`;
+        const recipients = [
+          ...(trip.driverId ? [{ id: trip.driverId, role: ParticipantRole.DRIVER }] : []),
+          ...envelope.requiredRecipients,
+        ];
+        const notices = await Promise.all(recipients.map(async recipient => {
+          const { message } = await this.messaging.sendMessage({
+            incidentId: request.incidentId,
+            driverOrderId: trip.id,
+            actionRequestId: request.id,
+            senderId: AGENT_ID,
+            senderRole: ParticipantRole.AGENT,
+            recipientId: recipient.id,
+            recipientRole: recipient.role,
+            content,
+            idempotencyKey: `trip-update:${request.id}:${recipient.role}:${recipient.id}`,
+          }, false, tx);
+          return { messageId: message.id, recipientId: recipient.id, recipientRole: recipient.role };
+        }));
+        result = { ...result, notices };
+      }
+      await tx.actionRequest.update({ where: { id: request.id }, data: { status: ActionStatus.EXECUTED, result, executedAt: checkedAt } });
       return response(result, false);
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+    if ('error' in outcome) throw outcome.error;
+    return outcome;
   }
 
   async findScheduleConflicts(input: {
@@ -381,7 +450,7 @@ export class LogisticsService {
       if (!assessment.feasible) continue;
       const summary = action.type === 'RESCHEDULE_TRIP' ? `Reschedule to ${action.newStartAt}.`
         : action.type === 'REASSIGN_DRIVER' ? `Reassign to driver ${action.newDriverId} using simulated availability checks.` : 'Update remaining route.';
-      options.push(this.buildOption(input, action, constraints, this.requiredApprovers(action, trip.items), summary, assessment, now));
+      options.push(this.buildOption(input, trip, action, constraints, this.requiredApprovers(action, trip.items), summary, assessment, now));
     }
     return options;
   }
@@ -396,6 +465,8 @@ export class LogisticsService {
     const current = past.at(-1);
     const target = past.find(stop => stop.id === input.routeRequest?.returnToStopId);
     if (!current || !target || !future.length || future.some(stop => stop.sequence < current.sequence)) return null;
+    const location = await this.latestRouteLocation(trip, now);
+    if (!location) return null;
     const toPayload = (stop: ResolutionTrip['stops'][number]) => ({
       id: stop.id, sequence: stop.sequence, latitude: stop.latitude, longitude: stop.longitude,
       scheduledAt: stop.scheduledAt.toISOString(), ...(stop.address ? { address: stop.address } : {}),
@@ -404,10 +475,11 @@ export class LogisticsService {
       type: 'UPDATE_ROUTE', driverOrderId: trip.id, completedStopIds: [...completed].sort(),
       stops: past.map(toPayload),
     };
-    let cursor = Math.max(now.getTime(), current.scheduledAt.getTime());
-    let previous = current;
+    let cursor = now.getTime() + ROUTE_APPROVAL_MINUTES * 60_000;
+    let previous = location;
     for (const [index, stop] of [target, ...future].entries()) {
       cursor += Math.max(1, Math.ceil(distanceMeters(previous, stop) / ROUTE_METERS_PER_MINUTE)) * 60_000;
+      if (index > 0) cursor = Math.max(cursor, stop.scheduledAt.getTime());
       const data = { ...toPayload(stop), sequence: current.sequence + index + 1, scheduledAt: new Date(cursor).toISOString() };
       if (index === 0) {
         action.stops.push({ sequence: data.sequence, latitude: data.latitude, longitude: data.longitude, scheduledAt: data.scheduledAt, address: `Return waypoint for ${target.id}` });
@@ -416,7 +488,7 @@ export class LogisticsService {
     }
     const result = await this.assessAction(action, trip, constraints, now);
     if (!result.feasible) return null;
-    return this.buildOption(input, action, constraints, this.requiredApprovers(action, trip.items),
+    return this.buildOption(input, trip, action, constraints, this.requiredApprovers(action, trip.items),
       `Return through ${target.id}, then continue the remaining stops.`, result, now);
   }
 
@@ -425,6 +497,14 @@ export class LogisticsService {
     now: Date,
   ): Promise<ResolutionOptionsResult> {
     if (!input.idempotencyKey) throw new DomainError('INVALID_ACTION_PAYLOAD', 'An idempotency key is required.');
+    const existing = await this.prisma.actionRequest.findUnique({ where: { idempotencyKey: input.idempotencyKey } });
+    if (existing) {
+      const envelope = this.parseActionEnvelope(existing.payload);
+      if (existing.incidentId !== input.incidentId || envelope.optionId !== input.selectedOptionToken || envelope.action.driverOrderId !== input.driverOrderId) {
+        throw new DomainError('OPTION_CONTEXT_MISMATCH', 'The idempotency key belongs to a different proposal.');
+      }
+      return { options: [], missingInformation: [], selectedActionRequestId: existing.id };
+    }
     const token = this.getPendingOption(input.selectedOptionToken!);
     if (
       token.incidentId !== input.incidentId ||
@@ -440,6 +520,9 @@ export class LogisticsService {
       throw new DomainError('OPTION_EXPIRED', 'Selected option has expired.');
     }
     const trip = await this.loadResolutionTrip(input.driverOrderId);
+    if (token.tripBaseline !== this.tripBaseline(trip)) {
+      throw new DomainError('OPTION_NO_LONGER_FEASIBLE', 'The trip changed after option discovery.');
+    }
     const constraints = this.deserializeConstraints(token.constraints);
     const required = this.requiredApprovers(token.action, trip.items);
     this.assertSameRecipients(required, token.requiredRecipients);
@@ -464,6 +547,7 @@ export class LogisticsService {
       constraints: token.constraints,
       requiredRecipients: required,
       selectedAt: now.toISOString(),
+      tripBaseline: token.tripBaseline,
     };
     const created = await this.incidents.createActionRequest({
       incidentId: input.incidentId,
@@ -473,6 +557,12 @@ export class LogisticsService {
       idempotencyKey: input.idempotencyKey!,
       expiresAt,
     });
+    if (created.idempotentReplay && (
+      created.actionRequest.incidentId !== input.incidentId ||
+      this.parseActionEnvelope(created.actionRequest.payload).optionId !== token.optionId
+    )) {
+      throw new DomainError('OPTION_CONTEXT_MISMATCH', 'The idempotency key belongs to a different proposal.');
+    }
     return {
       options: [],
       missingInformation: [],
@@ -483,7 +573,7 @@ export class LogisticsService {
   private async assessAction(
     action: TripActionPayload, trip: ResolutionTrip, constraints: ResolutionConstraints,
     now: Date, client?: Prisma.TransactionClient,
-  ): Promise<{ feasible: boolean; reasons: string[]; proposedSchedule: ResolutionOption['proposedSchedule']; impact: ResolutionOption['impact'] }> {
+  ): Promise<{ feasible: boolean; reasons: string[]; proposedSchedule: NonNullable<ResolutionOption['proposedSchedule']>; impact: ResolutionOption['impact'] }> {
     const reasons: string[] = [];
     const bufferMinutes = Math.max(DEFAULT_TRANSFER_MINUTES, constraints.minimumTransferMinutes ?? 0);
     let startAt = trip.scheduledStartAt;
@@ -520,7 +610,8 @@ export class LogisticsService {
         }
       }
     } else {
-      const route = this.validateRoute(action, trip, now);
+      const location = await this.latestRouteLocation(trip, now, client);
+      const route = this.validateRoute(action, trip, now, location);
       reasons.push(...route.reasons);
       endAt = route.endAt;
       estimatedDistanceMeters = route.distanceMeters;
@@ -543,6 +634,7 @@ export class LogisticsService {
     action: Extract<TripActionPayload, { type: 'UPDATE_ROUTE' }>,
     trip: ResolutionTrip,
     now: Date,
+    location: GeoPoint | null,
   ): { reasons: string[]; endAt: Date; distanceMeters: number } {
     const reasons: string[] = [];
     if (trip.status !== DriverOrderStatus.IN_PROGRESS) {
@@ -577,9 +669,9 @@ export class LogisticsService {
         }
         continue;
       }
-      const original = existingById.get(stop.id)!;
+      const original = existingById.get(stop.id);
       if (
-        stop.sequence !== original.sequence ||
+        !original || stop.sequence !== original.sequence ||
         stop.latitude !== original.latitude ||
         stop.longitude !== original.longitude ||
         (stop.address ?? null) !== (original.address ?? null) ||
@@ -602,10 +694,19 @@ export class LogisticsService {
         );
       }
     }
+    const remaining = ordered.filter(stop => !stop.id || !currentCompleted.has(stop.id));
+    if (!location) reasons.push('A fresh GPS sample for the assigned driver and trip is required.');
+    if (!remaining.length) reasons.push('The proposal must contain a remaining stop.');
     let routeDistance = 0;
-    for (let index = 1; index < ordered.length; index += 1) {
-      const previous = ordered[index - 1];
-      const current = ordered[index];
+    let previous: GeoPoint | null = location;
+    let previousTime = now.getTime();
+    for (const current of remaining) {
+      const currentTime = new Date(current.scheduledAt).getTime();
+      if (!previous) {
+        previous = current;
+        previousTime = currentTime;
+        continue;
+      }
       const distance = distanceMeters(previous, current);
       routeDistance += distance;
       const minimumMinutes = Math.max(
@@ -613,14 +714,14 @@ export class LogisticsService {
         Math.ceil(distance / ROUTE_METERS_PER_MINUTE),
       );
       if (
-        new Date(current.scheduledAt).getTime() -
-          new Date(previous.scheduledAt).getTime() <
-        minimumMinutes * 60_000
+        currentTime - previousTime < minimumMinutes * 60_000
       ) {
         reasons.push(
           'Route timing is shorter than the deterministic travel estimate.',
         );
       }
+      previous = current;
+      previousTime = currentTime;
     }
     return {
       reasons,
@@ -739,27 +840,65 @@ export class LogisticsService {
 
   private buildOption(
     input: ResolutionOptionRequest,
+    trip: ResolutionTrip,
     action: TripActionPayload,
     constraints: ResolutionConstraints,
     requiredRecipients: RequiredConfirmation[],
     summary: string,
-    assessment: Pick<ResolutionOption, 'proposedSchedule' | 'impact'>,
+    assessment: Pick<ResolutionOption, 'impact'> & { proposedSchedule: NonNullable<ResolutionOption['proposedSchedule']> },
     now: Date,
   ): ResolutionOption {
     for (const [id, option] of this.options) {
       if (new Date(option.expiresAt) <= now) this.options.delete(id);
     }
     const optionId = randomUUID();
-    const expiresAt = new Date(now.getTime() + OPTION_TTL_MINUTES * 60_000).toISOString();
+    const completed = action.type === 'UPDATE_ROUTE' ? new Set(action.completedStopIds) : new Set<string>();
+    const originalCutoff = Math.min(...trip.stops
+      .filter(stop => !completed.has(stop.id) && stop.scheduledAt > now)
+      .map(stop => stop.scheduledAt.getTime()));
+    const proposedCutoff = action.type === 'UPDATE_ROUTE'
+      ? Math.min(
+        now.getTime() + ROUTE_APPROVAL_MINUTES * 60_000,
+        ...action.stops.filter(stop => !stop.id || !completed.has(stop.id)).map(stop => Date.parse(stop.scheduledAt)),
+      )
+      : Date.parse(assessment.proposedSchedule.startAt);
+    const expiresAt = new Date(Math.min(
+      now.getTime() + OPTION_TTL_MINUTES * 60_000,
+      originalCutoff,
+      proposedCutoff,
+      action.type === 'UPDATE_ROUTE' ? Infinity : trip.scheduledStartAt.getTime(),
+    )).toISOString();
     this.options.set(optionId, {
       incidentId: input.incidentId, driverOrderId: input.driverOrderId,
       optionId, expiresAt, action, constraints: this.serializeConstraints(constraints),
       requiredRecipients, summary,
+      tripBaseline: this.tripBaseline(trip),
     });
     return {
       optionId, optionToken: optionId, actionType: action.type, summary, action,
       ...assessment, requiresConfirmationFrom: requiredRecipients, validUntil: expiresAt,
     };
+  }
+
+  private tripBaseline(trip: ResolutionTrip): string {
+    return createHash('sha256').update(JSON.stringify([
+      trip.status, trip.driverId, trip.vehicleId, trip.scheduledStartAt, trip.scheduledEndAt,
+      trip.stops.map(stop => [stop.id, stop.sequence, stop.scheduledAt, stop.latitude, stop.longitude, stop.address]),
+    ])).digest('hex');
+  }
+
+  private async latestRouteLocation(trip: ResolutionTrip, now: Date, client: Prisma.TransactionClient = this.prisma) {
+    if (!trip.driverId) return null;
+    return client.driverLocation.findFirst({
+      where: {
+        driverOrderId: trip.id,
+        driverId: trip.driverId,
+        accuracyMeters: { gte: 0, lte: GPS_MAX_ACCURACY_METERS },
+        recordedAt: { gte: new Date(now.getTime() - ROUTE_GPS_MAX_AGE_MINUTES * 60_000), lte: now },
+      },
+      orderBy: { recordedAt: 'desc' },
+      select: { latitude: true, longitude: true },
+    });
   }
 
   private requiredApprovers(
