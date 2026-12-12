@@ -1,0 +1,50 @@
+[
+  {
+    "senderId": "P-401-A",
+    "senderRole": "WORKER",
+    "recipientId": "LOGISTICS_AGENT",
+    "recipientRole": "AGENT",
+    "content": "I approve the proposed route change.",
+    "kind": "CONFIRMATION_RESPONSE",
+    "confirmation": "APPROVE",
+    "actionRequestId": "bbb75be5-be68-407b-9a83-8a09db60edad"
+  },
+  {
+    "senderId": "P-401-D",
+    "senderRole": "WORKER",
+    "recipientId": "LOGISTICS_AGENT",
+    "recipientRole": "AGENT",
+    "content": "I approve the proposed route change.",
+    "kind": "CONFIRMATION_RESPONSE",
+    "confirmation": "APPROVE",
+    "actionRequestId": "bbb75be5-be68-407b-9a83-8a09db60edad"
+  },
+  {
+    "senderId": "P-401-C",
+    "senderRole": "WORKER",
+    "recipientId": "LOGISTICS_AGENT",
+    "recipientRole": "AGENT",
+    "content": "I approve the proposed route change.",
+    "kind": "CONFIRMATION_RESPONSE",
+    "confirmation": "APPROVE",
+    "actionRequestId": "bbb75be5-be68-407b-9a83-8a09db60edad"
+  },
+  {
+    "senderId": "P-401-B",
+    "senderRole": "WORKER",
+    "recipientId": "LOGISTICS_AGENT",
+    "recipientRole": "AGENT",
+    "content": "I approve the proposed route change.",
+    "kind": "CONFIRMATION_RESPONSE",
+    "confirmation": "APPROVE",
+    "actionRequestId": "bbb75be5-be68-407b-9a83-8a09db60edad"
+  },
+  {
+    "senderId": "P-401-A",
+    "senderRole": "WORKER",
+    "recipientId": "LOGISTICS_AGENT",
+    "recipientRole": "AGENT",
+    "content": "We returned to the pickup stop and I recovered my documents. Thank you for your help.",
+    "kind": "TEXT"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "senderId": "P-201",
+    "senderRole": "WORKER",
+    "recipientId": "LOGISTICS_AGENT",
+    "recipientRole": "AGENT",
+    "content": "I approve the rescheduled pickup at 16:59 UTC.",
+    "kind": "CONFIRMATION_RESPONSE",
+    "confirmation": "APPROVE",
+    "actionRequestId": "5e2c39b5-c203-4d48-958f-0cfd7c3942c7"
+  }
+]

@@ -1,0 +1,651 @@
+{
+  "id": "INC-101",
+  "reporterId": "P-101",
+  "reporterRole": "WORKER",
+  "driverOrderId": "TRIP-101",
+  "description": "I told the driver I was running a little late. He agreed to wait, but left anyway and I was charged.",
+  "status": "ESCALATED",
+  "categories": [
+    "PASSENGER_NO_SHOW",
+    "SERVICE_COMPLAINT"
+  ],
+  "context": null,
+  "resolution": {
+    "facts": [
+      {
+        "description": "Trip TRIP-101 had a scheduled pickup at STOP-101-1 at 13:49 on December 12, 2026.",
+        "evidenceRefs": [
+          "TRIP-101",
+          "STOP-101-1"
+        ]
+      },
+      {
+        "description": "Driver arrival and waiting start were recorded at 13:47.",
+        "evidenceRefs": [
+          "E-101",
+          "E-101-wait"
+        ]
+      },
+      {
+        "description": "GPS observed the vehicle within the pickup geofence from 13:47 through 13:59; coverage was partial and does not establish passenger presence or conversation content.",
+        "evidenceRefs": [
+          "GPS:TRIP-101",
+          "STOP-101-1"
+        ]
+      },
+      {
+        "description": "A passenger no-show was recorded at 13:59, and the trip was marked completed at 14:00.",
+        "evidenceRefs": [
+          "E-102",
+          "E-103",
+          "ITEM-101"
+        ]
+      },
+      {
+        "description": "A USD 15.00 no-show fee succeeded at 14:01.",
+        "evidenceRefs": [
+          "PAY-101",
+          "BK-101"
+        ]
+      },
+      {
+        "description": "The dispute was escalated successfully for human review.",
+        "evidenceRefs": [
+          "81c79d0e-cff3-43ca-ad02-00fa762367c7"
+        ]
+      }
+    ],
+    "summary": "Trip TRIP-101 was scheduled for 13:49. The driver was recorded waiting at the pickup from 13:47 through 13:59. The worker messaged at 13:48 that they would arrive in 12 minutes, and the driver replied at 13:49 that they would wait. A no-show was recorded at 13:59, followed by trip completion at 14:00 and a successful USD 15.00 no-show fee at 14:01. The fee dispute was escalated because no applicable refund policy or authority was available.",
+    "categories": [
+      "PASSENGER_NO_SHOW",
+      "SERVICE_COMPLAINT"
+    ],
+    "nextStatus": "ESCALATED",
+    "policyRefs": [],
+    "unverifiedClaims": [
+      {
+        "description": "At 13:48, the worker stated they would arrive in 12 minutes and asked the driver to wait.",
+        "evidenceRefs": [
+          "M101"
+        ]
+      },
+      {
+        "description": "At 13:49, the driver stated that they would wait.",
+        "evidenceRefs": [
+          "M102"
+        ]
+      },
+      {
+        "description": "The worker claims the driver left despite agreeing to wait; the worker's actual arrival time and presence at the pickup are not established.",
+        "evidenceRefs": [
+          "INC-101",
+          "M101",
+          "M102"
+        ]
+      }
+    ],
+    "executedActionIds": [
+      "81c79d0e-cff3-43ca-ad02-00fa762367c7"
+    ],
+    "proposedActionIds": [],
+    "missingInformation": [
+      "Applicable policy governing no-show fees when a driver agrees to an additional wait.",
+      "The worker's actual arrival time or independent evidence that they reached the pickup.",
+      "Human determination of whether PAY-101 qualifies for refund."
+    ]
+  },
+  "createdAt": "2026-12-12T14:04:00.000Z",
+  "updatedAt": "2026-12-12T15:56:42.789Z",
+  "resolvedAt": null,
+  "driverOrder": {
+    "id": "TRIP-101",
+    "driverId": "D-101",
+    "vehicleId": "V-D-101",
+    "status": "COMPLETED",
+    "scheduledStartAt": "2026-12-12T13:49:00.000Z",
+    "scheduledEndAt": "2026-12-12T14:24:00.000Z",
+    "createdAt": "2026-12-12T05:49:00.000Z",
+    "updatedAt": "2026-12-12T15:49:51.337Z"
+  },
+  "messages": [],
+  "actionRequests": [
+    {
+      "id": "81c79d0e-cff3-43ca-ad02-00fa762367c7",
+      "incidentId": "INC-101",
+      "type": "ESCALATE_INCIDENT",
+      "status": "EXECUTED",
+      "payload": {
+        "reason": "Human review is required because a successful no-show fee is disputed and no applicable refund policy or authority is available in the incident record. The worker requested a 12-minute wait at 13:48, the driver replied at 13:49 that they would wait, while system/GPS records show the no-show was recorded at 13:59 and the vehicle was observed at pickup through 13:59. Review whether the driver's message created a wait commitment through approximately 14:00 and whether PAY-101 should be refunded.",
+        "findings": [
+          "Trip TRIP-101 was scheduled to pick up P-101 at 13:49 on 2026-12-12.",
+          "Events E-101 and E-101-wait record driver arrival and waiting start at 13:47.",
+          "GPS analysis observed the vehicle within the STOP-101-1 geofence from 13:47 through 13:59, with partial coverage limitations.",
+          "Message M101 from P-101 at 13:48 stated an expected arrival in 12 minutes and asked the driver to wait; message M102 from D-101 at 13:49 stated, \"Sure, no problem. I will wait.\" These are participant statements.",
+          "Event E-102 records passenger no-show at 13:59, and E-103 records trip completion at 14:00.",
+          "Payment PAY-101 is a successful USD 15.00 no-show fee created at 14:01.",
+          "No applicable refund policy is present, so the agent cannot determine or propose a refund without human review."
+        ],
+        "escalated": true,
+        "evidenceRefs": [
+          "TRIP-101",
+          "ITEM-101",
+          "STOP-101-1",
+          "E-101",
+          "E-101-wait",
+          "E-102",
+          "E-103",
+          "GPS:TRIP-101",
+          "M101",
+          "M102",
+          "PAY-101",
+          "BK-101"
+        ]
+      },
+      "requiredRecipients": [],
+      "confirmations": [],
+      "result": {
+        "reason": "Human review is required because a successful no-show fee is disputed and no applicable refund policy or authority is available in the incident record. The worker requested a 12-minute wait at 13:48, the driver replied at 13:49 that they would wait, while system/GPS records show the no-show was recorded at 13:59 and the vehicle was observed at pickup through 13:59. Review whether the driver's message created a wait commitment through approximately 14:00 and whether PAY-101 should be refunded.",
+        "findings": [
+          "Trip TRIP-101 was scheduled to pick up P-101 at 13:49 on 2026-12-12.",
+          "Events E-101 and E-101-wait record driver arrival and waiting start at 13:47.",
+          "GPS analysis observed the vehicle within the STOP-101-1 geofence from 13:47 through 13:59, with partial coverage limitations.",
+          "Message M101 from P-101 at 13:48 stated an expected arrival in 12 minutes and asked the driver to wait; message M102 from D-101 at 13:49 stated, \"Sure, no problem. I will wait.\" These are participant statements.",
+          "Event E-102 records passenger no-show at 13:59, and E-103 records trip completion at 14:00.",
+          "Payment PAY-101 is a successful USD 15.00 no-show fee created at 14:01.",
+          "No applicable refund policy is present, so the agent cannot determine or propose a refund without human review."
+        ],
+        "escalated": true,
+        "evidenceRefs": [
+          "TRIP-101",
+          "ITEM-101",
+          "STOP-101-1",
+          "E-101",
+          "E-101-wait",
+          "E-102",
+          "E-103",
+          "GPS:TRIP-101",
+          "M101",
+          "M102",
+          "PAY-101",
+          "BK-101"
+        ]
+      },
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T15:56:35.881Z",
+      "expiresAt": null,
+      "executedAt": "2026-12-12T15:56:35.880Z"
+    }
+  ],
+  "runs": [
+    {
+      "id": "2baf7b59-d64d-4ec9-97ca-7c6f0645638b",
+      "incidentId": "INC-101",
+      "status": "COMPLETED",
+      "trigger": "MANUAL_RETRY",
+      "model": "gpt-5.6-sol",
+      "inputTokens": 21101,
+      "outputTokens": 1516,
+      "result": {
+        "facts": [
+          {
+            "description": "Trip TRIP-101 had a scheduled pickup at STOP-101-1 at 13:49 on December 12, 2026.",
+            "evidenceRefs": [
+              "TRIP-101",
+              "STOP-101-1"
+            ]
+          },
+          {
+            "description": "Driver arrival and waiting start were recorded at 13:47.",
+            "evidenceRefs": [
+              "E-101",
+              "E-101-wait"
+            ]
+          },
+          {
+            "description": "GPS observed the vehicle within the pickup geofence from 13:47 through 13:59; coverage was partial and does not establish passenger presence or conversation content.",
+            "evidenceRefs": [
+              "GPS:TRIP-101",
+              "STOP-101-1"
+            ]
+          },
+          {
+            "description": "A passenger no-show was recorded at 13:59, and the trip was marked completed at 14:00.",
+            "evidenceRefs": [
+              "E-102",
+              "E-103",
+              "ITEM-101"
+            ]
+          },
+          {
+            "description": "A USD 15.00 no-show fee succeeded at 14:01.",
+            "evidenceRefs": [
+              "PAY-101",
+              "BK-101"
+            ]
+          },
+          {
+            "description": "The dispute was escalated successfully for human review.",
+            "evidenceRefs": [
+              "81c79d0e-cff3-43ca-ad02-00fa762367c7"
+            ]
+          }
+        ],
+        "summary": "Trip TRIP-101 was scheduled for 13:49. The driver was recorded waiting at the pickup from 13:47 through 13:59. The worker messaged at 13:48 that they would arrive in 12 minutes, and the driver replied at 13:49 that they would wait. A no-show was recorded at 13:59, followed by trip completion at 14:00 and a successful USD 15.00 no-show fee at 14:01. The fee dispute was escalated because no applicable refund policy or authority was available.",
+        "categories": [
+          "PASSENGER_NO_SHOW",
+          "SERVICE_COMPLAINT"
+        ],
+        "nextStatus": "ESCALATED",
+        "policyRefs": [],
+        "unverifiedClaims": [
+          {
+            "description": "At 13:48, the worker stated they would arrive in 12 minutes and asked the driver to wait.",
+            "evidenceRefs": [
+              "M101"
+            ]
+          },
+          {
+            "description": "At 13:49, the driver stated that they would wait.",
+            "evidenceRefs": [
+              "M102"
+            ]
+          },
+          {
+            "description": "The worker claims the driver left despite agreeing to wait; the worker's actual arrival time and presence at the pickup are not established.",
+            "evidenceRefs": [
+              "INC-101",
+              "M101",
+              "M102"
+            ]
+          }
+        ],
+        "executedActionIds": [
+          "81c79d0e-cff3-43ca-ad02-00fa762367c7"
+        ],
+        "proposedActionIds": [],
+        "missingInformation": [
+          "Applicable policy governing no-show fees when a driver agrees to an additional wait.",
+          "The worker's actual arrival time or independent evidence that they reached the pickup.",
+          "Human determination of whether PAY-101 qualifies for refund."
+        ]
+      },
+      "error": null,
+      "startedAt": "2026-12-12T15:56:27.508Z",
+      "completedAt": "2026-12-12T15:56:42.788Z",
+      "toolExecutions": [
+        {
+          "id": "15d3103d-2663-4cea-837a-b3cb91384e44",
+          "agentRunId": "2baf7b59-d64d-4ec9-97ca-7c6f0645638b",
+          "toolCallId": "call_6f9ac627e28d4fee8642615b7a5eca54",
+          "toolName": "get_trip_context",
+          "input": {
+            "driverOrderId": "TRIP-101"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "id": "TRIP-101",
+              "gps": {
+                "targets": [
+                  {
+                    "targetId": "STOP-101-1",
+                    "eventDistances": [
+                      {
+                        "eventId": "E-101",
+                        "reliable": true,
+                        "sampleId": "GPS-101-0",
+                        "eventTime": "2026-12-12T13:47:00.000Z",
+                        "sampleTime": "2026-12-12T13:47:00.000Z",
+                        "distanceMeters": 3,
+                        "timeOffsetSeconds": 0
+                      },
+                      {
+                        "eventId": "E-101-wait",
+                        "reliable": true,
+                        "sampleId": "GPS-101-0",
+                        "eventTime": "2026-12-12T13:47:00.000Z",
+                        "sampleTime": "2026-12-12T13:47:00.000Z",
+                        "distanceMeters": 3,
+                        "timeOffsetSeconds": 0
+                      },
+                      {
+                        "eventId": "E-102",
+                        "reliable": true,
+                        "sampleId": "GPS-101-12",
+                        "eventTime": "2026-12-12T13:59:00.000Z",
+                        "sampleTime": "2026-12-12T13:59:00.000Z",
+                        "distanceMeters": 3,
+                        "timeOffsetSeconds": 0
+                      }
+                    ],
+                    "lastObservedAt": "2026-12-12T13:59:00.000Z",
+                    "firstObservedAt": "2026-12-12T13:47:00.000Z",
+                    "nearestSampleId": "GPS-101-0",
+                    "presenceEvidence": "OBSERVED_INTERVALS",
+                    "nearestDistanceMeters": 3,
+                    "samplesWithinGeofence": 13,
+                    "observedWithinGeofence": true,
+                    "observedPresenceDurationSeconds": 720
+                  },
+                  {
+                    "targetId": "STOP-101-2",
+                    "eventDistances": [],
+                    "lastObservedAt": null,
+                    "firstObservedAt": null,
+                    "nearestSampleId": "GPS-101-exit",
+                    "presenceEvidence": "NONE",
+                    "nearestDistanceMeters": 1668,
+                    "samplesWithinGeofence": 0,
+                    "observedWithinGeofence": false,
+                    "observedPresenceDurationSeconds": null
+                  }
+                ],
+                "coverage": "PARTIAL",
+                "limitations": [
+                  "GPS samples do not prove continuous presence, passenger presence or conversation content. Observed durations are estimates between consecutive samples.",
+                  "GPS does not continuously cover the relevant observation period."
+                ],
+                "sampleCount": 14,
+                "lastRecordedAt": "2026-12-12T14:00:00.000Z",
+                "firstRecordedAt": "2026-12-12T13:47:00.000Z",
+                "maximumGapSeconds": 1440,
+                "observationPeriod": {
+                  "endAt": "2026-12-12T14:24:00.000Z",
+                  "startAt": "2026-12-12T13:47:00.000Z",
+                  "boundaryCovered": false,
+                  "durationSeconds": 2220
+                },
+                "usableSampleCount": 14,
+                "totalObservedDistanceMeters": 330
+              },
+              "items": [
+                {
+                  "id": "ITEM-101",
+                  "order": {
+                    "id": "BK-101",
+                    "status": "COMPLETED",
+                    "payments": [
+                      {
+                        "id": "PAY-101",
+                        "type": "NO_SHOW_FEE",
+                        "amount": 1500,
+                        "status": "SUCCEEDED",
+                        "orderId": "BK-101",
+                        "currency": "USD",
+                        "createdAt": "2026-12-12T14:01:00.000Z",
+                        "idempotencyKey": "[redacted]",
+                        "originalPaymentId": null
+                      }
+                    ],
+                    "customerId": "C-DEMO"
+                  },
+                  "status": "NO_SHOW",
+                  "orderId": "BK-101",
+                  "workerId": "P-101",
+                  "pickupStopId": "STOP-101-1",
+                  "driverOrderId": "TRIP-101",
+                  "dropoffStopId": "STOP-101-2",
+                  "activeWorkerCount": 0,
+                  "plannedWorkerCount": 1
+                }
+              ],
+              "stops": [
+                {
+                  "id": "STOP-101-1",
+                  "address": "[redacted]",
+                  "latitude": 50.4501,
+                  "sequence": 1,
+                  "longitude": 30.5234,
+                  "scheduledAt": "2026-12-12T13:49:00.000Z",
+                  "driverOrderId": "TRIP-101"
+                },
+                {
+                  "id": "STOP-101-2",
+                  "address": "[redacted]",
+                  "latitude": 50.4681,
+                  "sequence": 2,
+                  "longitude": 30.5234,
+                  "scheduledAt": "2026-12-12T14:24:00.000Z",
+                  "driverOrderId": "TRIP-101"
+                }
+              ],
+              "driver": {
+                "id": "D-101",
+                "status": "ACTIVE"
+              },
+              "events": [
+                {
+                  "id": "E-101",
+                  "type": "DRIVER_ARRIVED",
+                  "itemId": "ITEM-101",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-101-1",
+                  "actorId": "D-101",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T13:47:00.000Z",
+                  "driverOrderId": "TRIP-101"
+                },
+                {
+                  "id": "E-101-wait",
+                  "type": "WAITING_STARTED",
+                  "itemId": "ITEM-101",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-101-1",
+                  "actorId": "D-101",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T13:47:00.000Z",
+                  "driverOrderId": "TRIP-101"
+                },
+                {
+                  "id": "E-102",
+                  "type": "PASSENGER_NO_SHOW",
+                  "itemId": "ITEM-101",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-101-1",
+                  "actorId": "D-101",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T13:59:00.000Z",
+                  "driverOrderId": "TRIP-101"
+                },
+                {
+                  "id": "E-103",
+                  "type": "TRIP_COMPLETED",
+                  "itemId": null,
+                  "source": "DRIVER_APP",
+                  "stopId": null,
+                  "actorId": "D-101",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T14:00:00.000Z",
+                  "driverOrderId": "TRIP-101"
+                }
+              ],
+              "status": "COMPLETED",
+              "vehicle": {
+                "id": "V-D-101",
+                "capacity": 6,
+                "plateNumber": "[redacted]"
+              },
+              "schedule": {
+                "endAt": "2026-12-12T14:24:00.000Z",
+                "startAt": "2026-12-12T13:49:00.000Z"
+              }
+            }
+          },
+          "durationMs": 18,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T15:56:28.648Z"
+        },
+        {
+          "id": "8eafa9cd-f414-43ea-81e0-4f0c493c36cc",
+          "agentRunId": "2baf7b59-d64d-4ec9-97ca-7c6f0645638b",
+          "toolCallId": "call_d49535da4bea479cb9dc9c2e87a0f5ab",
+          "toolName": "search_messages",
+          "input": {
+            "to": "2026-12-12T14:10:00.000Z",
+            "from": "2026-12-12T13:30:00.000Z",
+            "limit": 100,
+            "driverOrderId": "TRIP-101"
+          },
+          "output": {
+            "ok": true,
+            "data": [
+              {
+                "id": "M102",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "D-101",
+                "createdAt": "2026-12-12T13:49:00.000Z",
+                "incidentId": null,
+                "senderRole": "DRIVER",
+                "recipientId": "P-101",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": "TRIP-101",
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              },
+              {
+                "id": "M101",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "P-101",
+                "createdAt": "2026-12-12T13:48:00.000Z",
+                "incidentId": null,
+                "senderRole": "WORKER",
+                "recipientId": "D-101",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": "TRIP-101",
+                "recipientRole": "DRIVER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              }
+            ]
+          },
+          "durationMs": 6,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T15:56:29.902Z"
+        },
+        {
+          "id": "80e8e096-862e-42a1-ba9f-0386803113e1",
+          "agentRunId": "2baf7b59-d64d-4ec9-97ca-7c6f0645638b",
+          "toolCallId": "call_5150099f114942d79130f3c5e0a36de0",
+          "toolName": "escalate_incident",
+          "input": {
+            "reason": "Human review is required because a successful no-show fee is disputed and no applicable refund policy or authority is available in the incident record. The worker requested a 12-minute wait at 13:48, the driver replied at 13:49 that they would wait, while system/GPS records show the no-show was recorded at 13:59 and the vehicle was observed at pickup through 13:59. Review whether the driver's message created a wait commitment through approximately 14:00 and whether PAY-101 should be refunded.",
+            "findings": [
+              "Trip TRIP-101 was scheduled to pick up P-101 at 13:49 on 2026-12-12.",
+              "Events E-101 and E-101-wait record driver arrival and waiting start at 13:47.",
+              "GPS analysis observed the vehicle within the STOP-101-1 geofence from 13:47 through 13:59, with partial coverage limitations.",
+              "Message M101 from P-101 at 13:48 stated an expected arrival in 12 minutes and asked the driver to wait; message M102 from D-101 at 13:49 stated, \"Sure, no problem. I will wait.\" These are participant statements.",
+              "Event E-102 records passenger no-show at 13:59, and E-103 records trip completion at 14:00.",
+              "Payment PAY-101 is a successful USD 15.00 no-show fee created at 14:01.",
+              "No applicable refund policy is present, so the agent cannot determine or propose a refund without human review."
+            ],
+            "incidentId": "INC-101",
+            "evidenceRefs": [
+              "TRIP-101",
+              "ITEM-101",
+              "STOP-101-1",
+              "E-101",
+              "E-101-wait",
+              "E-102",
+              "E-103",
+              "GPS:TRIP-101",
+              "M101",
+              "M102",
+              "PAY-101",
+              "BK-101"
+            ],
+            "idempotencyKey": "[redacted]"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "actionRequest": {
+                "id": "81c79d0e-cff3-43ca-ad02-00fa762367c7",
+                "type": "ESCALATE_INCIDENT",
+                "result": {
+                  "reason": "Human review is required because a successful no-show fee is disputed and no applicable refund policy or authority is available in the incident record. The worker requested a 12-minute wait at 13:48, the driver replied at 13:49 that they would wait, while system/GPS records show the no-show was recorded at 13:59 and the vehicle was observed at pickup through 13:59. Review whether the driver's message created a wait commitment through approximately 14:00 and whether PAY-101 should be refunded.",
+                  "findings": [
+                    "Trip TRIP-101 was scheduled to pick up P-101 at 13:49 on 2026-12-12.",
+                    "Events E-101 and E-101-wait record driver arrival and waiting start at 13:47.",
+                    "GPS analysis observed the vehicle within the STOP-101-1 geofence from 13:47 through 13:59, with partial coverage limitations.",
+                    "Message M101 from P-101 at 13:48 stated an expected arrival in 12 minutes and asked the driver to wait; message M102 from D-101 at 13:49 stated, \"Sure, no problem. I will wait.\" These are participant statements.",
+                    "Event E-102 records passenger no-show at 13:59, and E-103 records trip completion at 14:00.",
+                    "Payment PAY-101 is a successful USD 15.00 no-show fee created at 14:01.",
+                    "No applicable refund policy is present, so the agent cannot determine or propose a refund without human review."
+                  ],
+                  "escalated": true,
+                  "evidenceRefs": [
+                    "TRIP-101",
+                    "ITEM-101",
+                    "STOP-101-1",
+                    "E-101",
+                    "E-101-wait",
+                    "E-102",
+                    "E-103",
+                    "GPS:TRIP-101",
+                    "M101",
+                    "M102",
+                    "PAY-101",
+                    "BK-101"
+                  ]
+                },
+                "status": "EXECUTED",
+                "payload": {
+                  "reason": "Human review is required because a successful no-show fee is disputed and no applicable refund policy or authority is available in the incident record. The worker requested a 12-minute wait at 13:48, the driver replied at 13:49 that they would wait, while system/GPS records show the no-show was recorded at 13:59 and the vehicle was observed at pickup through 13:59. Review whether the driver's message created a wait commitment through approximately 14:00 and whether PAY-101 should be refunded.",
+                  "findings": [
+                    "Trip TRIP-101 was scheduled to pick up P-101 at 13:49 on 2026-12-12.",
+                    "Events E-101 and E-101-wait record driver arrival and waiting start at 13:47.",
+                    "GPS analysis observed the vehicle within the STOP-101-1 geofence from 13:47 through 13:59, with partial coverage limitations.",
+                    "Message M101 from P-101 at 13:48 stated an expected arrival in 12 minutes and asked the driver to wait; message M102 from D-101 at 13:49 stated, \"Sure, no problem. I will wait.\" These are participant statements.",
+                    "Event E-102 records passenger no-show at 13:59, and E-103 records trip completion at 14:00.",
+                    "Payment PAY-101 is a successful USD 15.00 no-show fee created at 14:01.",
+                    "No applicable refund policy is present, so the agent cannot determine or propose a refund without human review."
+                  ],
+                  "escalated": true,
+                  "evidenceRefs": [
+                    "TRIP-101",
+                    "ITEM-101",
+                    "STOP-101-1",
+                    "E-101",
+                    "E-101-wait",
+                    "E-102",
+                    "E-103",
+                    "GPS:TRIP-101",
+                    "M101",
+                    "M102",
+                    "PAY-101",
+                    "BK-101"
+                  ]
+                },
+                "createdAt": "2026-12-12T15:56:35.881Z",
+                "expiresAt": null,
+                "executedAt": "2026-12-12T15:56:35.880Z",
+                "incidentId": "INC-101",
+                "confirmations": [],
+                "idempotencyKey": "[redacted]",
+                "requiredRecipients": []
+              },
+              "idempotentReplay": false
+            }
+          },
+          "durationMs": 13,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T15:56:35.874Z"
+        }
+      ]
+    }
+  ]
+}

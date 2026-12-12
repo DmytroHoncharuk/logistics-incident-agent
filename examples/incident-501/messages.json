@@ -1,0 +1,62 @@
+[
+  {
+    "senderId": "P-501",
+    "senderRole": "WORKER",
+    "recipientId": "LOGISTICS_AGENT",
+    "recipientRole": "AGENT",
+    "content": "It is a black Lenovo backpack with a small red tag on the zipper. Inside is a silver MacBook Pro and a blue notebook. I think I left it in the car during my second ride that morning.",
+    "kind": "TEXT"
+  },
+  {
+    "senderId": "D-502",
+    "senderRole": "DRIVER",
+    "recipientId": "LOGISTICS_AGENT",
+    "recipientRole": "AGENT",
+    "driverOrderId": "TRIP-502",
+    "content": "I still have the bag. It is a black Lenovo backpack with a small red tag on the zipper. There is a silver MacBook Pro and a blue notebook inside. I can leave the backpack at the company dispatch office tomorrow between 9 AM and 11 AM.",
+    "kind": "TEXT"
+  },
+  {
+    "senderId": "D-502",
+    "senderRole": "DRIVER",
+    "recipientId": "LOGISTICS_AGENT",
+    "recipientRole": "AGENT",
+    "driverOrderId": "TRIP-502",
+    "content": "I can deliver the backpack to the Central Dispatch Office on December 13 at 9:30 AM Kyiv time (UTC+2). The dispatch staff can accept the secured backpack, register it under incident INC-501, and release it to the verified owner. The office is open until 6 PM.",
+    "kind": "TEXT"
+  },
+  {
+    "senderId": "P-501",
+    "senderRole": "WORKER",
+    "recipientId": "LOGISTICS_AGENT",
+    "recipientRole": "AGENT",
+    "content": "Yes, I can collect the backpack on December 13 at 12 PM Kyiv time. Please send me the office address once the backpack is delivered.",
+    "kind": "TEXT"
+  },
+  {
+    "senderId": "D-502",
+    "senderRole": "DRIVER",
+    "recipientId": "LOGISTICS_AGENT",
+    "recipientRole": "AGENT",
+    "driverOrderId": "TRIP-502",
+    "content": "The Central Dispatch Office is located at 10 Logistics Street, Kyiv. I handed over the secured backpack to dispatch staff on December 13 at 9:30 AM Kyiv time. They registered it under INC-501 and confirmed that it is ready for collection.",
+    "kind": "TEXT"
+  },
+  {
+    "senderId": "D-502",
+    "senderRole": "DRIVER",
+    "recipientId": "LOGISTICS_AGENT",
+    "recipientRole": "AGENT",
+    "driverOrderId": "TRIP-502",
+    "content": "Sorry, I made a mistake in my previous message. I was able to deliver the backpack earlier than planned, today, December 12, at 7:10 PM Kyiv time. Dispatch staff accepted it and logged custody under INC-501. I confirm that 10 Logistics Street, Kyiv is the complete official pickup address. The backpack will remain available for collection tomorrow at noon.",
+    "kind": "TEXT"
+  },
+  {
+    "senderId": "P-501",
+    "senderRole": "WORKER",
+    "recipientId": "LOGISTICS_AGENT",
+    "recipientRole": "AGENT",
+    "content": "I managed to collect the backpack earlier than planned. I have just received it from the dispatch office. My MacBook Pro and blue notebook are inside, and everything is in good condition. Thank you for your help!",
+    "kind": "TEXT"
+  }
+]

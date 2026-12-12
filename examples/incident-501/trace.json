@@ -1,0 +1,2276 @@
+{
+  "id": "INC-501",
+  "reporterId": "P-501",
+  "reporterRole": "WORKER",
+  "driverOrderId": null,
+  "description": "I left a black backpack with a laptop in one of the cars between 2026-12-12 00:37 UTC and 2026-12-12 07:02 UTC. It might have been after my meeting.",
+  "status": "RESOLVED",
+  "categories": [
+    "LOST_ITEM_RECOVERY"
+  ],
+  "context": null,
+  "resolution": {
+    "facts": [
+      {
+        "description": "P-501 and D-502 independently provided matching descriptions of a black Lenovo backpack with a small red zipper tag containing a silver MacBook Pro and blue notebook.",
+        "evidenceRefs": [
+          "926b5ab6-9f34-450a-a8e9-d61686f3092c",
+          "519c2824-1373-4aa9-bd33-3c834d78fbb5"
+        ]
+      },
+      {
+        "description": "P-501 sent a recovery confirmation after receiving the pickup information.",
+        "evidenceRefs": [
+          "36698a1f-350b-422c-b178-210f03b44075",
+          "5e17ec1d-3c04-4ab0-8649-2776ab4592da"
+        ]
+      }
+    ],
+    "summary": "P-501 confirmed collecting the backpack from the dispatch office and reported that the MacBook Pro and blue notebook were present and in good condition. No further recovery action or reply is needed.",
+    "categories": [
+      "LOST_ITEM_RECOVERY"
+    ],
+    "nextStatus": "RESOLVED",
+    "policyRefs": [],
+    "unverifiedClaims": [
+      {
+        "description": "P-501 reports that they collected the backpack from the dispatch office, found the MacBook Pro and blue notebook inside, and found everything in good condition.",
+        "evidenceRefs": [
+          "5e17ec1d-3c04-4ab0-8649-2776ab4592da"
+        ]
+      }
+    ],
+    "executedActionIds": [],
+    "proposedActionIds": [],
+    "missingInformation": []
+  },
+  "createdAt": "2026-12-12T15:37:00.000Z",
+  "updatedAt": "2026-12-12T17:17:24.722Z",
+  "resolvedAt": "2026-12-12T17:17:24.721Z",
+  "driverOrder": null,
+  "messages": [
+    {
+      "id": "b4254c02-f17b-470e-bb35-4f1e00910370",
+      "incidentId": "INC-501",
+      "driverOrderId": null,
+      "actionRequestId": null,
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "P-501",
+      "recipientRole": "WORKER",
+      "content": "To verify ownership and identify the correct vehicle without sharing anyone else’s report, please provide: (1) the backpack’s brand, size, and any distinctive marks; (2) the laptop’s brand/model/color and any non-sensitive identifying feature such as a sticker or case; (3) other contents you can describe; and (4) the approximate time and location of the meeting or which ride you took immediately afterward. Please do not send passwords, serial numbers, private contact details, or other sensitive data.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:11:06.560Z"
+    },
+    {
+      "id": "926b5ab6-9f34-450a-a8e9-d61686f3092c",
+      "incidentId": "INC-501",
+      "driverOrderId": null,
+      "actionRequestId": null,
+      "senderId": "P-501",
+      "senderRole": "WORKER",
+      "recipientId": "LOGISTICS_AGENT",
+      "recipientRole": "AGENT",
+      "content": "It is a black Lenovo backpack with a small red tag on the zipper. Inside is a silver MacBook Pro and a blue notebook. I think I left it in the car during my second ride that morning.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": null,
+      "createdAt": "2026-12-12T17:11:50.058Z"
+    },
+    {
+      "id": "c3e3c142-4a91-4f57-ac4f-677dd995061f",
+      "incidentId": "INC-501",
+      "driverOrderId": "TRIP-502",
+      "actionRequestId": null,
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "D-502",
+      "recipientRole": "DRIVER",
+      "content": "Regarding the dark bag you reported after TRIP-502: please keep it secure and independently describe the bag’s brand/color, any distinctive exterior mark, and the general type/color of the electronic device and any other notable contents. Do not send serial numbers, passwords, personal documents, private contact details, or images containing sensitive information. Also confirm whether the item is still in your possession. We will verify ownership before arranging any handover.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:12:00.928Z"
+    },
+    {
+      "id": "519c2824-1373-4aa9-bd33-3c834d78fbb5",
+      "incidentId": "INC-501",
+      "driverOrderId": "TRIP-502",
+      "actionRequestId": null,
+      "senderId": "D-502",
+      "senderRole": "DRIVER",
+      "recipientId": "LOGISTICS_AGENT",
+      "recipientRole": "AGENT",
+      "content": "I still have the bag. It is a black Lenovo backpack with a small red tag on the zipper. There is a silver MacBook Pro and a blue notebook inside. I can leave the backpack at the company dispatch office tomorrow between 9 AM and 11 AM.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": null,
+      "createdAt": "2026-12-12T17:12:40.795Z"
+    },
+    {
+      "id": "b46fa2fb-029b-42cf-ba88-e6118fad0bb7",
+      "incidentId": "INC-501",
+      "driverOrderId": "TRIP-502",
+      "actionRequestId": null,
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "D-502",
+      "recipientRole": "DRIVER",
+      "content": "Your independent description matches the worker’s ownership description, so we can proceed with secure return coordination. Please specify which company dispatch office you mean, the time zone for the proposed 9:00–11:00 AM window on December 13, 2026, and whether you can hand the sealed/secured backpack directly to dispatch staff for logged custody. Please keep the backpack secure and do not share or inspect any additional personal information.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:12:45.610Z"
+    },
+    {
+      "id": "7263933f-25d5-4503-add8-0978dda0db5e",
+      "incidentId": "INC-501",
+      "driverOrderId": "TRIP-502",
+      "actionRequestId": null,
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "P-501",
+      "recipientRole": "WORKER",
+      "content": "The driver for your second ride independently described a black Lenovo backpack with a small red zipper tag containing a silver MacBook Pro and blue notebook, and says it remains secure in the driver’s possession. This matches the details you provided. We are confirming the exact company dispatch office, time zone, and logged-custody process before proposing pickup details. Please do not travel to an office yet; we will send the verified handover information when available.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:12:48.170Z"
+    },
+    {
+      "id": "d22a8487-2e16-4fc2-bd10-8683e676f736",
+      "incidentId": "INC-501",
+      "driverOrderId": "TRIP-502",
+      "actionRequestId": null,
+      "senderId": "D-502",
+      "senderRole": "DRIVER",
+      "recipientId": "LOGISTICS_AGENT",
+      "recipientRole": "AGENT",
+      "content": "I can deliver the backpack to the Central Dispatch Office on December 13 at 9:30 AM Kyiv time (UTC+2). The dispatch staff can accept the secured backpack, register it under incident INC-501, and release it to the verified owner. The office is open until 6 PM.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": null,
+      "createdAt": "2026-12-12T17:13:47.528Z"
+    },
+    {
+      "id": "a13644ec-dea3-40f2-bd08-a5e8211cdd06",
+      "incidentId": "INC-501",
+      "driverOrderId": "TRIP-502",
+      "actionRequestId": null,
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "D-502",
+      "recipientRole": "DRIVER",
+      "content": "Thank you. Before the worker travels, please provide the Central Dispatch Office’s full official street address. After you hand over the secured backpack on December 13, 2026 at approximately 9:30 AM Kyiv time (UTC+2), please reply with confirmation that dispatch staff accepted it and logged custody under incident INC-501. Do not include staff personal details or any additional information from the bag.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:13:52.557Z"
+    },
+    {
+      "id": "4312ad4c-63f6-4c34-8b32-2abab977519a",
+      "incidentId": "INC-501",
+      "driverOrderId": "TRIP-502",
+      "actionRequestId": null,
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "P-501",
+      "recipientRole": "WORKER",
+      "content": "The driver says they can deliver the secured backpack to the Central Dispatch Office on December 13, 2026 at approximately 9:30 AM Kyiv time (UTC+2), where staff can log it under incident INC-501; the office is reportedly open until 6:00 PM. We are still obtaining the full official address and will require confirmation that dispatch accepted and logged the item before asking you to travel. Please confirm whether you would be available to collect it after that handover and before 6:00 PM Kyiv time on December 13. Do not travel yet.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:13:55.107Z"
+    },
+    {
+      "id": "d530f86f-d8af-4360-85b3-8da295a1df9d",
+      "incidentId": "INC-501",
+      "driverOrderId": null,
+      "actionRequestId": null,
+      "senderId": "P-501",
+      "senderRole": "WORKER",
+      "recipientId": "LOGISTICS_AGENT",
+      "recipientRole": "AGENT",
+      "content": "Yes, I can collect the backpack on December 13 at 12 PM Kyiv time. Please send me the office address once the backpack is delivered.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": null,
+      "createdAt": "2026-12-12T17:15:18.643Z"
+    },
+    {
+      "id": "85584fee-72d7-4a19-b341-d492e044c041",
+      "incidentId": "INC-501",
+      "driverOrderId": null,
+      "actionRequestId": null,
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "P-501",
+      "recipientRole": "WORKER",
+      "content": "Your planned collection time of 12:00 PM Kyiv time on December 13, 2026 is noted. Please do not travel yet. We are still waiting for the driver to provide the full official street address and, after the planned 9:30 AM handover, confirmation that dispatch accepted and logged the backpack under INC-501. We will send the verified pickup details once both are received.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:15:24.279Z"
+    },
+    {
+      "id": "174c66b6-e178-415d-8663-0b8f9a887ea2",
+      "incidentId": "INC-501",
+      "driverOrderId": "TRIP-502",
+      "actionRequestId": null,
+      "senderId": "D-502",
+      "senderRole": "DRIVER",
+      "recipientId": "LOGISTICS_AGENT",
+      "recipientRole": "AGENT",
+      "content": "The Central Dispatch Office is located at 10 Logistics Street, Kyiv. I handed over the secured backpack to dispatch staff on December 13 at 9:30 AM Kyiv time. They registered it under INC-501 and confirmed that it is ready for collection.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": null,
+      "createdAt": "2026-12-12T17:15:32.604Z"
+    },
+    {
+      "id": "e4a87730-05b4-4b2d-b47f-6ae1e0f0b034",
+      "incidentId": "INC-501",
+      "driverOrderId": "TRIP-502",
+      "actionRequestId": null,
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "D-502",
+      "recipientRole": "DRIVER",
+      "content": "Your message was recorded on December 12, 2026 at 7:15 PM Kyiv time, before the stated December 13 handover, so it cannot verify that the handover has already occurred. Please keep the backpack secure. After dispatch staff actually accept it, reply with the actual handover date/time and confirmation that custody was logged under INC-501. Please also confirm that 10 Logistics Street, Kyiv is the office’s complete official pickup address. Do not include staff personal details or any additional contents from the bag.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:15:39.938Z"
+    },
+    {
+      "id": "8f5c4c3e-0b6f-4210-b8aa-79fcea65ad59",
+      "incidentId": "INC-501",
+      "driverOrderId": "TRIP-502",
+      "actionRequestId": null,
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "P-501",
+      "recipientRole": "WORKER",
+      "content": "Please continue not to travel yet. The driver supplied the address “10 Logistics Street, Kyiv,” but the claimed December 13 handover confirmation was sent on December 12, before that handover could have occurred. We have asked the driver to confirm the complete official address and to send a new custody confirmation only after dispatch actually accepts and logs the backpack under INC-501. We will provide pickup instructions after that confirmation.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:15:43.041Z"
+    },
+    {
+      "id": "217904d8-4fb1-4fcb-a191-c8159acedd55",
+      "incidentId": "INC-501",
+      "driverOrderId": "TRIP-502",
+      "actionRequestId": null,
+      "senderId": "D-502",
+      "senderRole": "DRIVER",
+      "recipientId": "LOGISTICS_AGENT",
+      "recipientRole": "AGENT",
+      "content": "Sorry, I made a mistake in my previous message. I was able to deliver the backpack earlier than planned, today, December 12, at 7:10 PM Kyiv time. Dispatch staff accepted it and logged custody under INC-501. I confirm that 10 Logistics Street, Kyiv is the complete official pickup address. The backpack will remain available for collection tomorrow at noon.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": null,
+      "createdAt": "2026-12-12T17:16:28.503Z"
+    },
+    {
+      "id": "36698a1f-350b-422c-b178-210f03b44075",
+      "incidentId": "INC-501",
+      "driverOrderId": "TRIP-502",
+      "actionRequestId": null,
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "P-501",
+      "recipientRole": "WORKER",
+      "content": "The driver has now sent a time-consistent update stating that dispatch accepted the secured backpack on December 12, 2026 at 7:10 PM Kyiv time and logged it under incident INC-501. The driver confirms the complete pickup address as Central Dispatch Office, 10 Logistics Street, Kyiv, and says it will be available for your planned collection at 12:00 PM Kyiv time on December 13. This custody update is the driver’s report; we do not have an independent dispatch confirmation in the record. Please bring whatever owner verification dispatch normally requires, quote INC-501, and do not share passwords or device credentials. After attempting collection, please reply whether you received the backpack and whether the described contents were present, so recovery can be confirmed.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:16:37.637Z"
+    },
+    {
+      "id": "5e17ec1d-3c04-4ab0-8649-2776ab4592da",
+      "incidentId": "INC-501",
+      "driverOrderId": null,
+      "actionRequestId": null,
+      "senderId": "P-501",
+      "senderRole": "WORKER",
+      "recipientId": "LOGISTICS_AGENT",
+      "recipientRole": "AGENT",
+      "content": "I managed to collect the backpack earlier than planned. I have just received it from the dispatch office. My MacBook Pro and blue notebook are inside, and everything is in good condition. Thank you for your help!",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": null,
+      "createdAt": "2026-12-12T17:17:20.584Z"
+    }
+  ],
+  "actionRequests": [],
+  "runs": [
+    {
+      "id": "b4e6a63d-9107-46fd-ae21-836f2a0d3c92",
+      "incidentId": "INC-501",
+      "status": "COMPLETED",
+      "trigger": "MESSAGE_RECEIVED",
+      "model": "gpt-5.6-sol",
+      "inputTokens": 7408,
+      "outputTokens": 422,
+      "result": {
+        "facts": [
+          {
+            "description": "P-501 and D-502 independently provided matching descriptions of a black Lenovo backpack with a small red zipper tag containing a silver MacBook Pro and blue notebook.",
+            "evidenceRefs": [
+              "926b5ab6-9f34-450a-a8e9-d61686f3092c",
+              "519c2824-1373-4aa9-bd33-3c834d78fbb5"
+            ]
+          },
+          {
+            "description": "P-501 sent a recovery confirmation after receiving the pickup information.",
+            "evidenceRefs": [
+              "36698a1f-350b-422c-b178-210f03b44075",
+              "5e17ec1d-3c04-4ab0-8649-2776ab4592da"
+            ]
+          }
+        ],
+        "summary": "P-501 confirmed collecting the backpack from the dispatch office and reported that the MacBook Pro and blue notebook were present and in good condition. No further recovery action or reply is needed.",
+        "categories": [
+          "LOST_ITEM_RECOVERY"
+        ],
+        "nextStatus": "RESOLVED",
+        "policyRefs": [],
+        "unverifiedClaims": [
+          {
+            "description": "P-501 reports that they collected the backpack from the dispatch office, found the MacBook Pro and blue notebook inside, and found everything in good condition.",
+            "evidenceRefs": [
+              "5e17ec1d-3c04-4ab0-8649-2776ab4592da"
+            ]
+          }
+        ],
+        "executedActionIds": [],
+        "proposedActionIds": [],
+        "missingInformation": []
+      },
+      "error": null,
+      "startedAt": "2026-12-12T17:17:20.581Z",
+      "completedAt": "2026-12-12T17:17:24.721Z",
+      "toolExecutions": []
+    },
+    {
+      "id": "5da6ece5-b3f9-4c0e-b030-1d2bfe9b608a",
+      "incidentId": "INC-501",
+      "status": "COMPLETED",
+      "trigger": "MESSAGE_RECEIVED",
+      "model": "gpt-5.6-sol",
+      "inputTokens": 22685,
+      "outputTokens": 1138,
+      "result": {
+        "facts": [
+          {
+            "description": "P-501 and D-502 independently gave matching descriptions of a black Lenovo backpack with a small red zipper tag containing a silver MacBook Pro and blue notebook.",
+            "evidenceRefs": [
+              "926b5ab6-9f34-450a-a8e9-d61686f3092c",
+              "519c2824-1373-4aa9-bd33-3c834d78fbb5"
+            ]
+          },
+          {
+            "description": "D-502 corrected the prior date error in a message recorded after the newly stated handover time: the message was recorded at 7:16 PM Kyiv time and stated that handover occurred at 7:10 PM that day.",
+            "evidenceRefs": [
+              "217904d8-4fb1-4fcb-a191-c8159acedd55"
+            ]
+          },
+          {
+            "description": "P-501 previously stated that they could collect the backpack at 12:00 PM Kyiv time on December 13, 2026.",
+            "evidenceRefs": [
+              "d530f86f-d8af-4360-85b3-8da295a1df9d"
+            ]
+          },
+          {
+            "description": "P-501 was sent the driver-reported pickup address and custody update and was asked to confirm whether the backpack and described contents were recovered.",
+            "evidenceRefs": [
+              "36698a1f-350b-422c-b178-210f03b44075"
+            ]
+          }
+        ],
+        "summary": "The driver corrected the earlier date error with a time-consistent report that the backpack was handed to Central Dispatch on December 12 at 7:10 PM Kyiv time. The worker received the reported pickup address and instructions and was asked to confirm recovery after the planned December 13 collection. Independent dispatch confirmation is not available, so the incident remains open.",
+        "categories": [
+          "LOST_ITEM_RECOVERY"
+        ],
+        "nextStatus": "WAITING_FOR_RESPONSE",
+        "policyRefs": [],
+        "unverifiedClaims": [
+          {
+            "description": "D-502 says dispatch accepted the secured backpack on December 12, 2026 at 7:10 PM Kyiv time and logged it under INC-501.",
+            "evidenceRefs": [
+              "217904d8-4fb1-4fcb-a191-c8159acedd55"
+            ]
+          },
+          {
+            "description": "D-502 says the complete official pickup address is Central Dispatch Office, 10 Logistics Street, Kyiv, and that the backpack will be available at noon on December 13.",
+            "evidenceRefs": [
+              "217904d8-4fb1-4fcb-a191-c8159acedd55"
+            ]
+          }
+        ],
+        "executedActionIds": [],
+        "proposedActionIds": [],
+        "missingInformation": [
+          "Confirmation from P-501 that the backpack was collected and that the expected contents were present.",
+          "Independent dispatch confirmation of logged custody is not available in the record."
+        ]
+      },
+      "error": null,
+      "startedAt": "2026-12-12T17:16:28.500Z",
+      "completedAt": "2026-12-12T17:16:43.716Z",
+      "toolExecutions": [
+        {
+          "id": "21e3128d-59c7-439c-965b-8c4e67448f01",
+          "agentRunId": "5da6ece5-b3f9-4c0e-b030-1d2bfe9b608a",
+          "toolCallId": "call_cbdff125ef4548febf54b98f4fec79ad",
+          "toolName": "search_messages",
+          "input": {
+            "to": "2026-12-13T12:00:00.000Z",
+            "from": "2026-12-12T17:16:28.503Z",
+            "limit": 20,
+            "incidentId": "INC-501"
+          },
+          "output": {
+            "ok": true,
+            "data": [
+              {
+                "id": "217904d8-4fb1-4fcb-a191-c8159acedd55",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "D-502",
+                "createdAt": "2026-12-12T17:16:28.503Z",
+                "incidentId": "INC-501",
+                "senderRole": "DRIVER",
+                "recipientId": "LOGISTICS_AGENT",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "AGENT",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              }
+            ]
+          },
+          "durationMs": 3,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:16:33.870Z"
+        },
+        {
+          "id": "7fe02994-e6a5-4fff-b31e-3226ebf7afa1",
+          "agentRunId": "5da6ece5-b3f9-4c0e-b030-1d2bfe9b608a",
+          "toolCallId": "call_03894ff9203449abba301067fa8937b0",
+          "toolName": "send_message",
+          "input": {
+            "kind": "TEXT",
+            "content": "[redacted]",
+            "senderId": "LOGISTICS_AGENT",
+            "incidentId": "INC-501",
+            "senderRole": "AGENT",
+            "recipientId": "P-501",
+            "driverOrderId": "TRIP-502",
+            "recipientRole": "WORKER",
+            "idempotencyKey": "[redacted]"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "message": {
+                "id": "36698a1f-350b-422c-b178-210f03b44075",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:16:37.637Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "P-501",
+                "confirmation": null,
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null
+              },
+              "idempotentReplay": false
+            }
+          },
+          "durationMs": 7,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:16:37.632Z"
+        }
+      ]
+    },
+    {
+      "id": "47ba13f4-a1ea-4280-88e9-156fab568ac4",
+      "incidentId": "INC-501",
+      "status": "COMPLETED",
+      "trigger": "MESSAGE_RECEIVED",
+      "model": "gpt-5.6-sol",
+      "inputTokens": 35913,
+      "outputTokens": 1384,
+      "result": {
+        "facts": [
+          {
+            "description": "P-501 and D-502 independently provided matching descriptions of a black Lenovo backpack with a red zipper tag, silver MacBook Pro, and blue notebook.",
+            "evidenceRefs": [
+              "926b5ab6-9f34-450a-a8e9-d61686f3092c",
+              "519c2824-1373-4aa9-bd33-3c834d78fbb5"
+            ]
+          },
+          {
+            "description": "D-502's claimed December 13 at 9:30 AM Kyiv handover was sent on December 12 at 7:15 PM Kyiv time, before the claimed event could have occurred.",
+            "evidenceRefs": [
+              "174c66b6-e178-415d-8663-0b8f9a887ea2"
+            ]
+          },
+          {
+            "description": "D-502 was asked to provide a new confirmation after the actual handover and to confirm that the supplied address is complete and official.",
+            "evidenceRefs": [
+              "e4a87730-05b4-4b2d-b47f-6ae1e0f0b034"
+            ]
+          },
+          {
+            "description": "P-501 was informed of the timestamp discrepancy and instructed not to travel until custody and pickup details are confirmed.",
+            "evidenceRefs": [
+              "8f5c4c3e-0b6f-4210-b8aa-79fcea65ad59"
+            ]
+          }
+        ],
+        "summary": "The driver supplied a possible dispatch address but prematurely claimed that the December 13 handover had occurred in a message recorded on December 12. The timestamp conflict prevents treating custody as transferred. The driver was asked to confirm the complete official address and provide a new custody confirmation after the actual handover. The worker was told not to travel yet.",
+        "categories": [
+          "LOST_ITEM_RECOVERY"
+        ],
+        "nextStatus": "WAITING_FOR_RESPONSE",
+        "policyRefs": [],
+        "unverifiedClaims": [
+          {
+            "description": "D-502 says the Central Dispatch Office is at 10 Logistics Street, Kyiv.",
+            "evidenceRefs": [
+              "174c66b6-e178-415d-8663-0b8f9a887ea2"
+            ]
+          },
+          {
+            "description": "D-502 claims dispatch accepted and logged the backpack under INC-501, but the message predates the claimed handover and therefore does not verify it.",
+            "evidenceRefs": [
+              "174c66b6-e178-415d-8663-0b8f9a887ea2"
+            ]
+          },
+          {
+            "description": "P-501 says they plan to collect the backpack at 12:00 PM Kyiv time on December 13, 2026.",
+            "evidenceRefs": [
+              "d530f86f-d8af-4360-85b3-8da295a1df9d"
+            ]
+          }
+        ],
+        "executedActionIds": [],
+        "proposedActionIds": [],
+        "missingInformation": [
+          "Post-handover confirmation, sent after the event, that dispatch accepted and logged custody under INC-501.",
+          "Confirmation that 10 Logistics Street, Kyiv is the complete official pickup address.",
+          "Final confirmation from P-501 that the backpack was collected and recovered."
+        ]
+      },
+      "error": null,
+      "startedAt": "2026-12-12T17:15:32.600Z",
+      "completedAt": "2026-12-12T17:15:49.136Z",
+      "toolExecutions": [
+        {
+          "id": "08617db2-1357-46ad-9c74-f0835d3f7517",
+          "agentRunId": "47ba13f4-a1ea-4280-88e9-156fab568ac4",
+          "toolCallId": "call_eb0faff08a90456e991627c531e23ac2",
+          "toolName": "search_messages",
+          "input": {
+            "to": "2026-12-14T18:00:00Z",
+            "from": "2026-12-12T15:37:00Z",
+            "limit": 100,
+            "incidentId": "INC-501"
+          },
+          "output": {
+            "ok": true,
+            "data": [
+              {
+                "id": "174c66b6-e178-415d-8663-0b8f9a887ea2",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "D-502",
+                "createdAt": "2026-12-12T17:15:32.604Z",
+                "incidentId": "INC-501",
+                "senderRole": "DRIVER",
+                "recipientId": "LOGISTICS_AGENT",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "AGENT",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              },
+              {
+                "id": "85584fee-72d7-4a19-b341-d492e044c041",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:15:24.279Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "P-501",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": null,
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              },
+              {
+                "id": "d530f86f-d8af-4360-85b3-8da295a1df9d",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "P-501",
+                "createdAt": "2026-12-12T17:15:18.643Z",
+                "incidentId": "INC-501",
+                "senderRole": "WORKER",
+                "recipientId": "LOGISTICS_AGENT",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": null,
+                "recipientRole": "AGENT",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              },
+              {
+                "id": "4312ad4c-63f6-4c34-8b32-2abab977519a",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:13:55.107Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "P-501",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              },
+              {
+                "id": "a13644ec-dea3-40f2-bd08-a5e8211cdd06",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:13:52.557Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "D-502",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "DRIVER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              },
+              {
+                "id": "d22a8487-2e16-4fc2-bd10-8683e676f736",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "D-502",
+                "createdAt": "2026-12-12T17:13:47.528Z",
+                "incidentId": "INC-501",
+                "senderRole": "DRIVER",
+                "recipientId": "LOGISTICS_AGENT",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "AGENT",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              },
+              {
+                "id": "7263933f-25d5-4503-add8-0978dda0db5e",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:12:48.170Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "P-501",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              },
+              {
+                "id": "b46fa2fb-029b-42cf-ba88-e6118fad0bb7",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:12:45.610Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "D-502",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "DRIVER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              },
+              {
+                "id": "519c2824-1373-4aa9-bd33-3c834d78fbb5",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "D-502",
+                "createdAt": "2026-12-12T17:12:40.795Z",
+                "incidentId": "INC-501",
+                "senderRole": "DRIVER",
+                "recipientId": "LOGISTICS_AGENT",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "AGENT",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              },
+              {
+                "id": "c3e3c142-4a91-4f57-ac4f-677dd995061f",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:12:00.928Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "D-502",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "DRIVER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              },
+              {
+                "id": "926b5ab6-9f34-450a-a8e9-d61686f3092c",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "P-501",
+                "createdAt": "2026-12-12T17:11:50.058Z",
+                "incidentId": "INC-501",
+                "senderRole": "WORKER",
+                "recipientId": "LOGISTICS_AGENT",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": null,
+                "recipientRole": "AGENT",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              },
+              {
+                "id": "b4254c02-f17b-470e-bb35-4f1e00910370",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:11:06.560Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "P-501",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": null,
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              }
+            ]
+          },
+          "durationMs": 5,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:15:34.658Z"
+        },
+        {
+          "id": "a5b1452e-0e2c-49b6-bb17-d09310091d5d",
+          "agentRunId": "47ba13f4-a1ea-4280-88e9-156fab568ac4",
+          "toolCallId": "call_4c8c2a35827840a1b286558234808975",
+          "toolName": "send_message",
+          "input": {
+            "kind": "TEXT",
+            "content": "[redacted]",
+            "senderId": "LOGISTICS_AGENT",
+            "incidentId": "INC-501",
+            "senderRole": "AGENT",
+            "recipientId": "D-502",
+            "driverOrderId": "TRIP-502",
+            "recipientRole": "DRIVER",
+            "idempotencyKey": "[redacted]"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "message": {
+                "id": "e4a87730-05b4-4b2d-b47f-6ae1e0f0b034",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:15:39.938Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "D-502",
+                "confirmation": null,
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "DRIVER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null
+              },
+              "idempotentReplay": false
+            }
+          },
+          "durationMs": 6,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:15:39.934Z"
+        },
+        {
+          "id": "8cb3749b-777b-468c-8965-36e7b652f2b8",
+          "agentRunId": "47ba13f4-a1ea-4280-88e9-156fab568ac4",
+          "toolCallId": "call_f248a54993df488ea0a8bc59ca0c26b5",
+          "toolName": "send_message",
+          "input": {
+            "kind": "TEXT",
+            "content": "[redacted]",
+            "senderId": "LOGISTICS_AGENT",
+            "incidentId": "INC-501",
+            "senderRole": "AGENT",
+            "recipientId": "P-501",
+            "driverOrderId": "TRIP-502",
+            "recipientRole": "WORKER",
+            "idempotencyKey": "[redacted]"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "message": {
+                "id": "8f5c4c3e-0b6f-4210-b8aa-79fcea65ad59",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:15:43.041Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "P-501",
+                "confirmation": null,
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null
+              },
+              "idempotentReplay": false
+            }
+          },
+          "durationMs": 6,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:15:43.037Z"
+        }
+      ]
+    },
+    {
+      "id": "3ff43bd2-464c-4e02-9c6d-5d4d9cea8770",
+      "incidentId": "INC-501",
+      "status": "COMPLETED",
+      "trigger": "MESSAGE_RECEIVED",
+      "model": "gpt-5.6-sol",
+      "inputTokens": 20668,
+      "outputTokens": 912,
+      "result": {
+        "facts": [
+          {
+            "description": "P-501 and D-502 independently supplied matching descriptions of the backpack and contents.",
+            "evidenceRefs": [
+              "926b5ab6-9f34-450a-a8e9-d61686f3092c",
+              "519c2824-1373-4aa9-bd33-3c834d78fbb5"
+            ]
+          },
+          {
+            "description": "D-502 was asked for the Central Dispatch Office’s full official street address and post-handover confirmation of logged custody.",
+            "evidenceRefs": [
+              "a13644ec-dea3-40f2-bd08-a5e8211cdd06"
+            ]
+          },
+          {
+            "description": "P-501 was sent an acknowledgment recording the planned collection time and instructed not to travel until the address and logged handover are confirmed.",
+            "evidenceRefs": [
+              "85584fee-72d7-4a19-b341-d492e044c041"
+            ]
+          }
+        ],
+        "summary": "The worker confirmed availability to collect the backpack at 12:00 PM Kyiv time on December 13, 2026. The worker was instructed not to travel until the driver supplies the official office address and confirms that dispatch accepted and logged custody under INC-501. The driver’s response remains outstanding.",
+        "categories": [
+          "LOST_ITEM_RECOVERY"
+        ],
+        "nextStatus": "WAITING_FOR_RESPONSE",
+        "policyRefs": [],
+        "unverifiedClaims": [
+          {
+            "description": "D-502 says the backpack remains secure and is planned for delivery to Central Dispatch Office at approximately 9:30 AM Kyiv time on December 13, 2026.",
+            "evidenceRefs": [
+              "519c2824-1373-4aa9-bd33-3c834d78fbb5",
+              "d22a8487-2e16-4fc2-bd10-8683e676f736"
+            ]
+          },
+          {
+            "description": "P-501 says they can collect the backpack at 12:00 PM Kyiv time on December 13, 2026.",
+            "evidenceRefs": [
+              "d530f86f-d8af-4360-85b3-8da295a1df9d"
+            ]
+          }
+        ],
+        "executedActionIds": [],
+        "proposedActionIds": [],
+        "missingInformation": [
+          "The Central Dispatch Office’s full official street address.",
+          "Confirmation that dispatch accepted the secured backpack and logged custody under INC-501.",
+          "Final confirmation that P-501 collected and recovered the backpack."
+        ]
+      },
+      "error": null,
+      "startedAt": "2026-12-12T17:15:18.639Z",
+      "completedAt": "2026-12-12T17:15:29.497Z",
+      "toolExecutions": [
+        {
+          "id": "a96f6c83-eab8-4cc5-954d-c5a3b7164d4c",
+          "agentRunId": "3ff43bd2-464c-4e02-9c6d-5d4d9cea8770",
+          "toolCallId": "call_4ae00577fa654a7e9daf513eacb0d4c7",
+          "toolName": "search_messages",
+          "input": {
+            "to": "2026-12-13T18:00:00+02:00",
+            "from": "2026-12-12T17:13:52Z",
+            "limit": 50,
+            "incidentId": "INC-501"
+          },
+          "output": {
+            "ok": true,
+            "data": [
+              {
+                "id": "d530f86f-d8af-4360-85b3-8da295a1df9d",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "P-501",
+                "createdAt": "2026-12-12T17:15:18.643Z",
+                "incidentId": "INC-501",
+                "senderRole": "WORKER",
+                "recipientId": "LOGISTICS_AGENT",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": null,
+                "recipientRole": "AGENT",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              },
+              {
+                "id": "4312ad4c-63f6-4c34-8b32-2abab977519a",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:13:55.107Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "P-501",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              },
+              {
+                "id": "a13644ec-dea3-40f2-bd08-a5e8211cdd06",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:13:52.557Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "D-502",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "DRIVER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              }
+            ]
+          },
+          "durationMs": 4,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:15:20.782Z"
+        },
+        {
+          "id": "e88ce835-f5dc-4b58-9e07-07d7ddc1bc84",
+          "agentRunId": "3ff43bd2-464c-4e02-9c6d-5d4d9cea8770",
+          "toolCallId": "call_fa1d4dcc7e3c42cfb2de7f4be3c928c6",
+          "toolName": "send_message",
+          "input": {
+            "kind": "TEXT",
+            "content": "[redacted]",
+            "senderId": "LOGISTICS_AGENT",
+            "incidentId": "INC-501",
+            "senderRole": "AGENT",
+            "recipientId": "P-501",
+            "recipientRole": "WORKER",
+            "idempotencyKey": "[redacted]"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "message": {
+                "id": "85584fee-72d7-4a19-b341-d492e044c041",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:15:24.279Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "P-501",
+                "confirmation": null,
+                "driverOrderId": null,
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null
+              },
+              "idempotentReplay": false
+            }
+          },
+          "durationMs": 7,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:15:24.274Z"
+        }
+      ]
+    },
+    {
+      "id": "628b4060-b6a4-44eb-a703-9bc5fc9790ea",
+      "incidentId": "INC-501",
+      "status": "COMPLETED",
+      "trigger": "MESSAGE_RECEIVED",
+      "model": "gpt-5.6-sol",
+      "inputTokens": 18819,
+      "outputTokens": 1251,
+      "result": {
+        "facts": [
+          {
+            "description": "P-501 and D-502 independently provided matching descriptions of a black Lenovo backpack with a small red zipper tag containing a silver MacBook Pro and a blue notebook.",
+            "evidenceRefs": [
+              "926b5ab6-9f34-450a-a8e9-d61686f3092c",
+              "519c2824-1373-4aa9-bd33-3c834d78fbb5"
+            ]
+          },
+          {
+            "description": "D-502 was asked to provide the Central Dispatch Office's full official address and to confirm after dispatch accepts and logs the backpack under INC-501.",
+            "evidenceRefs": [
+              "a13644ec-dea3-40f2-bd08-a5e8211cdd06"
+            ]
+          },
+          {
+            "description": "P-501 was asked whether collection after the proposed handover and before 6:00 PM Kyiv time on December 13 is possible, and was instructed not to travel yet.",
+            "evidenceRefs": [
+              "4312ad4c-63f6-4c34-8b32-2abab977519a"
+            ]
+          }
+        ],
+        "summary": "The independently supplied item descriptions match. D-502 reports that the backpack can be deposited at Central Dispatch Office at approximately 9:30 AM Kyiv time (UTC+2) on December 13, 2026, with custody logged under INC-501. The driver was asked for the full official address and to confirm the completed handover. P-501 was asked about collection availability and instructed not to travel until deposit and address are confirmed.",
+        "categories": [
+          "LOST_ITEM_RECOVERY"
+        ],
+        "nextStatus": "WAITING_FOR_RESPONSE",
+        "policyRefs": [],
+        "unverifiedClaims": [
+          {
+            "description": "P-501 claims ownership of the matching backpack and contents and believes it was left during the second ride that morning.",
+            "evidenceRefs": [
+              "926b5ab6-9f34-450a-a8e9-d61686f3092c"
+            ]
+          },
+          {
+            "description": "D-502 says the backpack remains secure and can be delivered to Central Dispatch Office on December 13, 2026 at 9:30 AM Kyiv time (UTC+2), where staff can log it under INC-501 and hold it for the verified owner until 6:00 PM.",
+            "evidenceRefs": [
+              "519c2824-1373-4aa9-bd33-3c834d78fbb5",
+              "d22a8487-2e16-4fc2-bd10-8683e676f736"
+            ]
+          }
+        ],
+        "executedActionIds": [],
+        "proposedActionIds": [],
+        "missingInformation": [
+          "The Central Dispatch Office's full official street address.",
+          "P-501's availability to collect the item on December 13 after handover and before 6:00 PM Kyiv time.",
+          "Confirmation that dispatch staff accepted and logged custody of the backpack under INC-501.",
+          "Final confirmation that P-501 recovered the item."
+        ]
+      },
+      "error": null,
+      "startedAt": "2026-12-12T17:13:47.525Z",
+      "completedAt": "2026-12-12T17:14:00.323Z",
+      "toolExecutions": [
+        {
+          "id": "5b87cbd3-2158-43e6-b745-52228edcfe6c",
+          "agentRunId": "628b4060-b6a4-44eb-a703-9bc5fc9790ea",
+          "toolCallId": "call_2e6839cd666843c89d62e210c00d4861",
+          "toolName": "send_message",
+          "input": {
+            "kind": "TEXT",
+            "content": "[redacted]",
+            "senderId": "LOGISTICS_AGENT",
+            "incidentId": "INC-501",
+            "senderRole": "AGENT",
+            "recipientId": "D-502",
+            "driverOrderId": "TRIP-502",
+            "recipientRole": "DRIVER",
+            "idempotencyKey": "[redacted]"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "message": {
+                "id": "a13644ec-dea3-40f2-bd08-a5e8211cdd06",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:13:52.557Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "D-502",
+                "confirmation": null,
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "DRIVER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null
+              },
+              "idempotentReplay": false
+            }
+          },
+          "durationMs": 7,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:13:52.553Z"
+        },
+        {
+          "id": "df920249-86cb-4935-8cf4-2c86eb78940a",
+          "agentRunId": "628b4060-b6a4-44eb-a703-9bc5fc9790ea",
+          "toolCallId": "call_74a18051b12f4ab28770b0c2d5a9a943",
+          "toolName": "send_message",
+          "input": {
+            "kind": "TEXT",
+            "content": "[redacted]",
+            "senderId": "LOGISTICS_AGENT",
+            "incidentId": "INC-501",
+            "senderRole": "AGENT",
+            "recipientId": "P-501",
+            "driverOrderId": "TRIP-502",
+            "recipientRole": "WORKER",
+            "idempotencyKey": "[redacted]"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "message": {
+                "id": "4312ad4c-63f6-4c34-8b32-2abab977519a",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:13:55.107Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "P-501",
+                "confirmation": null,
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null
+              },
+              "idempotentReplay": false
+            }
+          },
+          "durationMs": 6,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:13:55.103Z"
+        }
+      ]
+    },
+    {
+      "id": "93a175ca-f916-42cb-9554-5c59ad253b6a",
+      "incidentId": "INC-501",
+      "status": "COMPLETED",
+      "trigger": "MESSAGE_RECEIVED",
+      "model": "gpt-5.6-sol",
+      "inputTokens": 16942,
+      "outputTokens": 1265,
+      "result": {
+        "facts": [
+          {
+            "description": "P-501's second ride during the reported period was TRIP-502 with driver D-502.",
+            "evidenceRefs": [
+              "TRIP-502"
+            ]
+          },
+          {
+            "description": "P-501 and D-502 independently provided matching descriptions: a black Lenovo backpack with a small red zipper tag containing a silver MacBook Pro and blue notebook.",
+            "evidenceRefs": [
+              "926b5ab6-9f34-450a-a8e9-d61686f3092c",
+              "519c2824-1373-4aa9-bd33-3c834d78fbb5"
+            ]
+          },
+          {
+            "description": "D-502 was asked to identify the exact dispatch office, clarify the time zone for the December 13 pickup window, and confirm whether logged transfer to dispatch staff is available.",
+            "evidenceRefs": [
+              "b46fa2fb-029b-42cf-ba88-e6118fad0bb7"
+            ]
+          },
+          {
+            "description": "P-501 was informed of the matching descriptions and instructed not to travel until verified handover details are available.",
+            "evidenceRefs": [
+              "7263933f-25d5-4503-add8-0978dda0db5e"
+            ]
+          }
+        ],
+        "summary": "The driver’s independently supplied description exactly matches P-501’s description of the missing backpack and contents. D-502 says the item remains in their possession and proposed delivery to a company dispatch office on December 13, 2026, between 9:00 and 11:00 AM. The driver was asked to confirm the exact office, time zone, and logged-custody process. P-501 was advised that the descriptions match but not to travel until verified handover details are provided.",
+        "categories": [
+          "LOST_ITEM_RECOVERY"
+        ],
+        "nextStatus": "WAITING_FOR_RESPONSE",
+        "policyRefs": [],
+        "unverifiedClaims": [
+          {
+            "description": "P-501 claims ownership of the described backpack, laptop, and notebook and believes the backpack was left during the second ride that morning.",
+            "evidenceRefs": [
+              "926b5ab6-9f34-450a-a8e9-d61686f3092c"
+            ]
+          },
+          {
+            "description": "D-502 says the matching backpack remains in the driver's possession and can be delivered to a company dispatch office on December 13, 2026, between 9:00 and 11:00 AM; the office and time zone have not yet been specified.",
+            "evidenceRefs": [
+              "519c2824-1373-4aa9-bd33-3c834d78fbb5"
+            ]
+          }
+        ],
+        "executedActionIds": [],
+        "proposedActionIds": [],
+        "missingInformation": [
+          "D-502's exact company dispatch office and the time zone for the proposed 9:00–11:00 AM window.",
+          "Confirmation that dispatch staff can accept and log custody of the secured item.",
+          "P-501's availability for the verified collection arrangement.",
+          "Logged handover to dispatch and final confirmation that P-501 recovered the item."
+        ]
+      },
+      "error": null,
+      "startedAt": "2026-12-12T17:12:40.789Z",
+      "completedAt": "2026-12-12T17:12:53.997Z",
+      "toolExecutions": [
+        {
+          "id": "e1ffbaa8-c470-4c26-b35f-c9269fad2b90",
+          "agentRunId": "93a175ca-f916-42cb-9554-5c59ad253b6a",
+          "toolCallId": "call_76117463c1fe4e22a325872812c74b87",
+          "toolName": "send_message",
+          "input": {
+            "kind": "TEXT",
+            "content": "[redacted]",
+            "senderId": "LOGISTICS_AGENT",
+            "incidentId": "INC-501",
+            "senderRole": "AGENT",
+            "recipientId": "D-502",
+            "driverOrderId": "TRIP-502",
+            "recipientRole": "DRIVER",
+            "idempotencyKey": "[redacted]"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "message": {
+                "id": "b46fa2fb-029b-42cf-ba88-e6118fad0bb7",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:12:45.610Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "D-502",
+                "confirmation": null,
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "DRIVER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null
+              },
+              "idempotentReplay": false
+            }
+          },
+          "durationMs": 8,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:12:45.604Z"
+        },
+        {
+          "id": "f71f6064-7055-4134-8cee-b86ddf5a894a",
+          "agentRunId": "93a175ca-f916-42cb-9554-5c59ad253b6a",
+          "toolCallId": "call_9ed113cf2e67475aa4ab942c16a645f1",
+          "toolName": "send_message",
+          "input": {
+            "kind": "TEXT",
+            "content": "[redacted]",
+            "senderId": "LOGISTICS_AGENT",
+            "incidentId": "INC-501",
+            "senderRole": "AGENT",
+            "recipientId": "P-501",
+            "driverOrderId": "TRIP-502",
+            "recipientRole": "WORKER",
+            "idempotencyKey": "[redacted]"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "message": {
+                "id": "7263933f-25d5-4503-add8-0978dda0db5e",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:12:48.170Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "P-501",
+                "confirmation": null,
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null
+              },
+              "idempotentReplay": false
+            }
+          },
+          "durationMs": 7,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:12:48.165Z"
+        }
+      ]
+    },
+    {
+      "id": "3c424afc-00a9-4349-b7e1-428628c982b6",
+      "incidentId": "INC-501",
+      "status": "COMPLETED",
+      "trigger": "MESSAGE_RECEIVED",
+      "model": "gpt-5.6-sol",
+      "inputTokens": 36368,
+      "outputTokens": 1239,
+      "result": {
+        "facts": [
+          {
+            "description": "P-501 completed five rides during the reported period; chronologically, TRIP-502 was the second ride, scheduled from 02:22 to 02:52 UTC on 2026-12-12 with driver D-502.",
+            "evidenceRefs": [
+              "TRIP-501",
+              "TRIP-502",
+              "TRIP-503",
+              "TRIP-504",
+              "TRIP-505"
+            ]
+          },
+          {
+            "description": "TRIP-502 records show P-501 was picked up and dropped off, and the order was completed.",
+            "evidenceRefs": [
+              "TRIP-502",
+              "E-502-pickup",
+              "E-502-drop",
+              "BK-502"
+            ]
+          },
+          {
+            "description": "An independent item-description and possession-confirmation request was sent to D-502 without disclosing P-501's identifying description.",
+            "evidenceRefs": [
+              "c3e3c142-4a91-4f57-ac4f-677dd995061f"
+            ]
+          }
+        ],
+        "summary": "P-501 identified the missing item as a black Lenovo backpack with a red zipper tag containing a silver MacBook Pro and blue notebook, and indicated it was likely left during the second ride that morning. System records identify TRIP-502 with driver D-502 as the second ride. D-502 previously reported a dark bag with electronic equipment after that trip. The driver has now been asked to independently describe the item and confirm possession before ownership or handover is arranged.",
+        "categories": [
+          "LOST_ITEM_RECOVERY"
+        ],
+        "nextStatus": "WAITING_FOR_RESPONSE",
+        "policyRefs": [],
+        "unverifiedClaims": [
+          {
+            "description": "P-501 described the missing item as a black Lenovo backpack with a small red zipper tag containing a silver MacBook Pro and blue notebook, and said it was likely left during the second ride that morning.",
+            "evidenceRefs": [
+              "926b5ab6-9f34-450a-a8e9-d61686f3092c"
+            ]
+          },
+          {
+            "description": "D-502 reported finding a dark bag containing electronic equipment on the back seat after TRIP-502.",
+            "evidenceRefs": [
+              "M502",
+              "TRIP-502"
+            ]
+          }
+        ],
+        "executedActionIds": [],
+        "proposedActionIds": [],
+        "missingInformation": [
+          "D-502's independent description of the found item and confirmation that it remains in the driver's possession.",
+          "Corroboration sufficient to verify that the found item belongs to P-501.",
+          "Secure handover arrangements after ownership verification.",
+          "Confirmation that the handover was completed before reporting the item as recovered."
+        ]
+      },
+      "error": null,
+      "startedAt": "2026-12-12T17:11:50.055Z",
+      "completedAt": "2026-12-12T17:12:06.512Z",
+      "toolExecutions": [
+        {
+          "id": "3a262aeb-6f83-48bf-a3d9-7e80c23a601e",
+          "agentRunId": "3c424afc-00a9-4349-b7e1-428628c982b6",
+          "toolCallId": "call_463717569e28464189a6e94f852234a6",
+          "toolName": "search_trips",
+          "input": {
+            "to": "2026-12-12T12:00:00Z",
+            "from": "2026-12-12T00:00:00Z",
+            "limit": 20,
+            "workerId": "P-501"
+          },
+          "output": {
+            "ok": true,
+            "data": [
+              {
+                "id": "TRIP-505",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-505",
+                    "workerId": "P-501"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-505",
+                "scheduledEndAt": "2026-12-12T07:02:00.000Z",
+                "scheduledStartAt": "2026-12-12T06:37:00.000Z"
+              },
+              {
+                "id": "TRIP-504",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-504",
+                    "workerId": "P-501"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-504",
+                "scheduledEndAt": "2026-12-12T06:07:00.000Z",
+                "scheduledStartAt": "2026-12-12T05:47:00.000Z"
+              },
+              {
+                "id": "TRIP-503",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-503",
+                    "workerId": "P-501"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-503",
+                "scheduledEndAt": "2026-12-12T03:57:00.000Z",
+                "scheduledStartAt": "2026-12-12T03:27:00.000Z"
+              },
+              {
+                "id": "TRIP-502",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-502",
+                    "workerId": "P-501"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-502",
+                "scheduledEndAt": "2026-12-12T02:52:00.000Z",
+                "scheduledStartAt": "2026-12-12T02:22:00.000Z"
+              },
+              {
+                "id": "TRIP-501",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-501",
+                    "workerId": "P-501"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-501",
+                "scheduledEndAt": "2026-12-12T01:07:00.000Z",
+                "scheduledStartAt": "2026-12-12T00:37:00.000Z"
+              }
+            ]
+          },
+          "durationMs": 4,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:11:52.678Z"
+        },
+        {
+          "id": "3e5c9543-bb45-4818-acd5-b09483c38830",
+          "agentRunId": "3c424afc-00a9-4349-b7e1-428628c982b6",
+          "toolCallId": "call_67457088176848bb89c9364274b8bf2a",
+          "toolName": "search_messages",
+          "input": {
+            "to": "2026-12-13T12:00:00Z",
+            "from": "2026-12-12T00:00:00Z",
+            "limit": 100,
+            "participantId": "D-502"
+          },
+          "output": {
+            "ok": true,
+            "data": [
+              {
+                "id": "M502",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "D-502",
+                "createdAt": "2026-12-12T02:52:00.000Z",
+                "incidentId": null,
+                "senderRole": "DRIVER",
+                "recipientId": "SUPPORT",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "SUPPORT",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              }
+            ]
+          },
+          "durationMs": 4,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:11:54.785Z"
+        },
+        {
+          "id": "448d6bd5-3b95-453f-bf13-c5d57c5d2668",
+          "agentRunId": "3c424afc-00a9-4349-b7e1-428628c982b6",
+          "toolCallId": "call_e06ced8f9f1d4b84a748b26d1f6e318f",
+          "toolName": "get_trip_context",
+          "input": {
+            "driverOrderId": "TRIP-502"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "id": "TRIP-502",
+              "gps": {
+                "targets": [
+                  {
+                    "targetId": "STOP-502-1",
+                    "eventDistances": [
+                      {
+                        "eventId": "E-502-pickup",
+                        "reliable": false,
+                        "sampleId": null,
+                        "eventTime": "2026-12-12T02:22:00.000Z",
+                        "sampleTime": null,
+                        "distanceMeters": null,
+                        "timeOffsetSeconds": null
+                      }
+                    ],
+                    "lastObservedAt": null,
+                    "firstObservedAt": null,
+                    "nearestSampleId": null,
+                    "presenceEvidence": "NONE",
+                    "nearestDistanceMeters": null,
+                    "samplesWithinGeofence": 0,
+                    "observedWithinGeofence": false,
+                    "observedPresenceDurationSeconds": null
+                  },
+                  {
+                    "targetId": "STOP-502-2",
+                    "eventDistances": [
+                      {
+                        "eventId": "E-502-drop",
+                        "reliable": false,
+                        "sampleId": null,
+                        "eventTime": "2026-12-12T02:52:00.000Z",
+                        "sampleTime": null,
+                        "distanceMeters": null,
+                        "timeOffsetSeconds": null
+                      }
+                    ],
+                    "lastObservedAt": null,
+                    "firstObservedAt": null,
+                    "nearestSampleId": null,
+                    "presenceEvidence": "NONE",
+                    "nearestDistanceMeters": null,
+                    "samplesWithinGeofence": 0,
+                    "observedWithinGeofence": false,
+                    "observedPresenceDurationSeconds": null
+                  }
+                ],
+                "coverage": "NONE",
+                "limitations": [
+                  "GPS samples do not prove continuous presence, passenger presence or conversation content. Observed durations are estimates between consecutive samples.",
+                  "GPS does not continuously cover the relevant observation period."
+                ],
+                "sampleCount": 0,
+                "lastRecordedAt": null,
+                "firstRecordedAt": null,
+                "maximumGapSeconds": null,
+                "observationPeriod": {
+                  "endAt": "2026-12-12T02:52:00.000Z",
+                  "startAt": "2026-12-12T02:22:00.000Z",
+                  "boundaryCovered": false,
+                  "durationSeconds": 1800
+                },
+                "usableSampleCount": 0,
+                "totalObservedDistanceMeters": 0
+              },
+              "items": [
+                {
+                  "id": "ITEM-502",
+                  "order": {
+                    "id": "BK-502",
+                    "status": "COMPLETED",
+                    "payments": [],
+                    "customerId": "C-DEMO"
+                  },
+                  "status": "DROPPED_OFF",
+                  "orderId": "BK-502",
+                  "workerId": "P-501",
+                  "pickupStopId": "STOP-502-1",
+                  "driverOrderId": "TRIP-502",
+                  "dropoffStopId": "STOP-502-2",
+                  "activeWorkerCount": 1,
+                  "plannedWorkerCount": 1
+                }
+              ],
+              "stops": [
+                {
+                  "id": "STOP-502-1",
+                  "address": "[redacted]",
+                  "latitude": 50.4501,
+                  "sequence": 1,
+                  "longitude": 30.5234,
+                  "scheduledAt": "2026-12-12T02:22:00.000Z",
+                  "driverOrderId": "TRIP-502"
+                },
+                {
+                  "id": "STOP-502-2",
+                  "address": "[redacted]",
+                  "latitude": 50.4681,
+                  "sequence": 2,
+                  "longitude": 30.5234,
+                  "scheduledAt": "2026-12-12T02:52:00.000Z",
+                  "driverOrderId": "TRIP-502"
+                }
+              ],
+              "driver": {
+                "id": "D-502",
+                "status": "ACTIVE"
+              },
+              "events": [
+                {
+                  "id": "E-502-pickup",
+                  "type": "PASSENGER_PICKED_UP",
+                  "itemId": "ITEM-502",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-502-1",
+                  "actorId": "D-502",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T02:22:00.000Z",
+                  "driverOrderId": "TRIP-502"
+                },
+                {
+                  "id": "E-502-drop",
+                  "type": "PASSENGER_DROPPED_OFF",
+                  "itemId": "ITEM-502",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-502-2",
+                  "actorId": "D-502",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T02:52:00.000Z",
+                  "driverOrderId": "TRIP-502"
+                }
+              ],
+              "status": "COMPLETED",
+              "vehicle": {
+                "id": "V-D-502",
+                "capacity": 6,
+                "plateNumber": "[redacted]"
+              },
+              "schedule": {
+                "endAt": "2026-12-12T02:52:00.000Z",
+                "startAt": "2026-12-12T02:22:00.000Z"
+              }
+            }
+          },
+          "durationMs": 15,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:11:56.095Z"
+        },
+        {
+          "id": "10862933-7a5d-4986-bc8c-f193331386eb",
+          "agentRunId": "3c424afc-00a9-4349-b7e1-428628c982b6",
+          "toolCallId": "call_c6fe73169ae04e2ca464c66d3181131c",
+          "toolName": "search_messages",
+          "input": {
+            "to": "2026-12-13T18:00:00Z",
+            "from": "2026-12-12T15:37:00Z",
+            "limit": 100,
+            "incidentId": "INC-501"
+          },
+          "output": {
+            "ok": true,
+            "data": [
+              {
+                "id": "926b5ab6-9f34-450a-a8e9-d61686f3092c",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "P-501",
+                "createdAt": "2026-12-12T17:11:50.058Z",
+                "incidentId": "INC-501",
+                "senderRole": "WORKER",
+                "recipientId": "LOGISTICS_AGENT",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": null,
+                "recipientRole": "AGENT",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              },
+              {
+                "id": "b4254c02-f17b-470e-bb35-4f1e00910370",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:11:06.560Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "P-501",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": null,
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              }
+            ]
+          },
+          "durationMs": 4,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:11:58.507Z"
+        },
+        {
+          "id": "e8a16b1e-a80f-412b-b486-d11580097aff",
+          "agentRunId": "3c424afc-00a9-4349-b7e1-428628c982b6",
+          "toolCallId": "call_ee53cf96c8a34a23aabf551f4b825658",
+          "toolName": "send_message",
+          "input": {
+            "kind": "TEXT",
+            "content": "[redacted]",
+            "senderId": "LOGISTICS_AGENT",
+            "incidentId": "INC-501",
+            "senderRole": "AGENT",
+            "recipientId": "D-502",
+            "driverOrderId": "TRIP-502",
+            "recipientRole": "DRIVER",
+            "idempotencyKey": "[redacted]"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "message": {
+                "id": "c3e3c142-4a91-4f57-ac4f-677dd995061f",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:12:00.928Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "D-502",
+                "confirmation": null,
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "DRIVER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null
+              },
+              "idempotentReplay": false
+            }
+          },
+          "durationMs": 7,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:12:00.923Z"
+        }
+      ]
+    },
+    {
+      "id": "e4379dcc-59dc-4799-a1e8-db4b6ec84d9c",
+      "incidentId": "INC-501",
+      "status": "COMPLETED",
+      "trigger": "MANUAL_RETRY",
+      "model": "gpt-5.6-sol",
+      "inputTokens": 50087,
+      "outputTokens": 1418,
+      "result": {
+        "facts": [
+          {
+            "description": "P-501 completed five rides during the reported period: TRIP-501, TRIP-502, TRIP-503, TRIP-504, and TRIP-505.",
+            "evidenceRefs": [
+              "TRIP-501",
+              "TRIP-502",
+              "TRIP-503",
+              "TRIP-504",
+              "TRIP-505"
+            ]
+          },
+          {
+            "description": "A request for non-sensitive identifying details and meeting/ride timing was sent to P-501.",
+            "evidenceRefs": [
+              "b4254c02-f17b-470e-bb35-4f1e00910370"
+            ]
+          }
+        ],
+        "summary": "Five candidate rides were identified in the reported window. Driver D-502 reported a dark bag containing electronic equipment after TRIP-502, making that ride a potential match, but ownership is not yet verified. The worker was asked for independent identifying details before any return is arranged.",
+        "categories": [
+          "LOST_ITEM_RECOVERY"
+        ],
+        "nextStatus": "WAITING_FOR_RESPONSE",
+        "policyRefs": [],
+        "unverifiedClaims": [
+          {
+            "description": "Driver D-502 reported finding a dark bag containing electronic equipment after TRIP-502.",
+            "evidenceRefs": [
+              "M502",
+              "TRIP-502"
+            ]
+          },
+          {
+            "description": "Driver D-504 reported finding a black backpack containing clothes after TRIP-504; the reported contents do not yet establish a match.",
+            "evidenceRefs": [
+              "M504",
+              "TRIP-504"
+            ]
+          },
+          {
+            "description": "Drivers D-501 and D-505 reported finding nothing after their respective trips.",
+            "evidenceRefs": [
+              "M501",
+              "M505"
+            ]
+          },
+          {
+            "description": "P-501 reported losing a black backpack containing a laptop in a vehicle between 00:37 and 07:02 UTC on 2026-12-12, possibly after a meeting.",
+            "evidenceRefs": [
+              "INC-501"
+            ]
+          }
+        ],
+        "executedActionIds": [],
+        "proposedActionIds": [],
+        "missingInformation": [
+          "Backpack brand, size, and distinctive marks.",
+          "Laptop brand, model, color, and a non-sensitive identifying feature.",
+          "Description of other backpack contents.",
+          "Approximate meeting time/location or identification of the ride taken immediately afterward.",
+          "Corroboration matching the worker's independent description to a driver's found-item report.",
+          "Verified handover arrangements and completion before reporting recovery."
+        ]
+      },
+      "error": null,
+      "startedAt": "2026-12-12T17:10:46.408Z",
+      "completedAt": "2026-12-12T17:11:11.927Z",
+      "toolExecutions": [
+        {
+          "id": "5d8bc277-3566-4a5f-bf28-7fd96039ac46",
+          "agentRunId": "e4379dcc-59dc-4799-a1e8-db4b6ec84d9c",
+          "toolCallId": "call_fb986ca2ca244194b3e2497acb88a185",
+          "toolName": "search_trips",
+          "input": {
+            "to": "2026-12-12T09:00:00Z",
+            "from": "2026-12-12T00:00:00Z",
+            "limit": 20,
+            "workerId": "P-501"
+          },
+          "output": {
+            "ok": true,
+            "data": [
+              {
+                "id": "TRIP-505",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-505",
+                    "workerId": "P-501"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-505",
+                "scheduledEndAt": "2026-12-12T07:02:00.000Z",
+                "scheduledStartAt": "2026-12-12T06:37:00.000Z"
+              },
+              {
+                "id": "TRIP-504",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-504",
+                    "workerId": "P-501"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-504",
+                "scheduledEndAt": "2026-12-12T06:07:00.000Z",
+                "scheduledStartAt": "2026-12-12T05:47:00.000Z"
+              },
+              {
+                "id": "TRIP-503",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-503",
+                    "workerId": "P-501"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-503",
+                "scheduledEndAt": "2026-12-12T03:57:00.000Z",
+                "scheduledStartAt": "2026-12-12T03:27:00.000Z"
+              },
+              {
+                "id": "TRIP-502",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-502",
+                    "workerId": "P-501"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-502",
+                "scheduledEndAt": "2026-12-12T02:52:00.000Z",
+                "scheduledStartAt": "2026-12-12T02:22:00.000Z"
+              },
+              {
+                "id": "TRIP-501",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-501",
+                    "workerId": "P-501"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-501",
+                "scheduledEndAt": "2026-12-12T01:07:00.000Z",
+                "scheduledStartAt": "2026-12-12T00:37:00.000Z"
+              }
+            ]
+          },
+          "durationMs": 11,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:10:48.671Z"
+        },
+        {
+          "id": "9d0199e9-4a4d-457a-8a13-4000026181ef",
+          "agentRunId": "e4379dcc-59dc-4799-a1e8-db4b6ec84d9c",
+          "toolCallId": "call_d8794b1767aa4d19abc297ba3ad4dc54",
+          "toolName": "search_messages",
+          "input": {
+            "to": "2026-12-13T12:00:00Z",
+            "from": "2026-12-12T00:00:00Z",
+            "limit": 100,
+            "participantId": "P-501"
+          },
+          "output": {
+            "ok": true,
+            "data": []
+          },
+          "durationMs": 5,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:10:50.540Z"
+        },
+        {
+          "id": "86cec301-ffe9-4327-b590-1a7449cdc88f",
+          "agentRunId": "e4379dcc-59dc-4799-a1e8-db4b6ec84d9c",
+          "toolCallId": "call_bf4e591332ee44dcb4766be6de6e61b4",
+          "toolName": "search_messages",
+          "input": {
+            "to": "2026-12-13T12:00:00Z",
+            "from": "2026-12-12T00:00:00Z",
+            "limit": 100,
+            "participantId": "D-501"
+          },
+          "output": {
+            "ok": true,
+            "data": [
+              {
+                "id": "M501",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "D-501",
+                "createdAt": "2026-12-12T01:07:00.000Z",
+                "incidentId": null,
+                "senderRole": "DRIVER",
+                "recipientId": "SUPPORT",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": "TRIP-501",
+                "recipientRole": "SUPPORT",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              }
+            ]
+          },
+          "durationMs": 5,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:10:53.291Z"
+        },
+        {
+          "id": "44075d6d-48c9-4c37-9801-0476274ef101",
+          "agentRunId": "e4379dcc-59dc-4799-a1e8-db4b6ec84d9c",
+          "toolCallId": "call_35d26485e70c4d1c83b4e8e965b00b39",
+          "toolName": "search_messages",
+          "input": {
+            "to": "2026-12-13T12:00:00Z",
+            "from": "2026-12-12T00:00:00Z",
+            "limit": 100,
+            "participantId": "D-502"
+          },
+          "output": {
+            "ok": true,
+            "data": [
+              {
+                "id": "M502",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "D-502",
+                "createdAt": "2026-12-12T02:52:00.000Z",
+                "incidentId": null,
+                "senderRole": "DRIVER",
+                "recipientId": "SUPPORT",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "SUPPORT",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              }
+            ]
+          },
+          "durationMs": 5,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:10:54.570Z"
+        },
+        {
+          "id": "e05d6e4a-1f8c-4b01-b6cb-84650a4d55aa",
+          "agentRunId": "e4379dcc-59dc-4799-a1e8-db4b6ec84d9c",
+          "toolCallId": "call_1242d6d98d3e48ffb840d0bc8f8f9ba0",
+          "toolName": "search_messages",
+          "input": {
+            "to": "2026-12-13T12:00:00Z",
+            "from": "2026-12-12T00:00:00Z",
+            "limit": 100,
+            "participantId": "D-503"
+          },
+          "output": {
+            "ok": true,
+            "data": []
+          },
+          "durationMs": 4,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:10:55.698Z"
+        },
+        {
+          "id": "6bb2c593-f121-4b28-aff3-116f1a8a5e87",
+          "agentRunId": "e4379dcc-59dc-4799-a1e8-db4b6ec84d9c",
+          "toolCallId": "call_fb9d007106ad4d1d89d349cc7b026291",
+          "toolName": "search_messages",
+          "input": {
+            "to": "2026-12-13T12:00:00Z",
+            "from": "2026-12-12T00:00:00Z",
+            "limit": 100,
+            "participantId": "D-504"
+          },
+          "output": {
+            "ok": true,
+            "data": [
+              {
+                "id": "M504",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "D-504",
+                "createdAt": "2026-12-12T06:07:00.000Z",
+                "incidentId": null,
+                "senderRole": "DRIVER",
+                "recipientId": "SUPPORT",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": "TRIP-504",
+                "recipientRole": "SUPPORT",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              }
+            ]
+          },
+          "durationMs": 4,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:10:57.206Z"
+        },
+        {
+          "id": "9d34ffe1-1590-4b47-8a3e-c2021ecee24b",
+          "agentRunId": "e4379dcc-59dc-4799-a1e8-db4b6ec84d9c",
+          "toolCallId": "call_d8d3e74dedc843f7843065919dcb930d",
+          "toolName": "search_messages",
+          "input": {
+            "to": "2026-12-13T12:00:00Z",
+            "from": "2026-12-12T00:00:00Z",
+            "limit": 100,
+            "participantId": "D-505"
+          },
+          "output": {
+            "ok": true,
+            "data": [
+              {
+                "id": "M505",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "D-505",
+                "createdAt": "2026-12-12T07:02:00.000Z",
+                "incidentId": null,
+                "senderRole": "DRIVER",
+                "recipientId": "SUPPORT",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": "TRIP-505",
+                "recipientRole": "SUPPORT",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              }
+            ]
+          },
+          "durationMs": 4,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:10:58.306Z"
+        },
+        {
+          "id": "1011f311-48bc-44b5-b808-f6293fc25807",
+          "agentRunId": "e4379dcc-59dc-4799-a1e8-db4b6ec84d9c",
+          "toolCallId": "call_6d3667275be04e498a800110309a2486",
+          "toolName": "search_incidents",
+          "input": {
+            "to": "2026-12-13T12:00:00Z",
+            "from": "2026-12-01T00:00:00Z",
+            "limit": 20,
+            "participantId": "P-501"
+          },
+          "output": {
+            "ok": true,
+            "data": [
+              {
+                "id": "INC-501",
+                "status": "IN_PROGRESS",
+                "context": "[redacted]",
+                "createdAt": "2026-12-12T15:37:00.000Z",
+                "updatedAt": "2026-12-12T17:10:46.404Z",
+                "categories": [],
+                "reporterId": "P-501",
+                "resolution": "[redacted]",
+                "resolvedAt": null,
+                "description": "[redacted]",
+                "driverOrder": null,
+                "reporterRole": "WORKER",
+                "driverOrderId": null
+              }
+            ]
+          },
+          "durationMs": 5,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:11:01.195Z"
+        },
+        {
+          "id": "6e4f4a1e-4a4f-4be0-909b-766120f7e0de",
+          "agentRunId": "e4379dcc-59dc-4799-a1e8-db4b6ec84d9c",
+          "toolCallId": "call_ee2d326bf802413e88a8168cf19fa2e5",
+          "toolName": "send_message",
+          "input": {
+            "kind": "TEXT",
+            "content": "[redacted]",
+            "senderId": "LOGISTICS_AGENT",
+            "incidentId": "INC-501",
+            "senderRole": "AGENT",
+            "recipientId": "P-501",
+            "recipientRole": "WORKER",
+            "idempotencyKey": "[redacted]"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "message": {
+                "id": "b4254c02-f17b-470e-bb35-4f1e00910370",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T17:11:06.560Z",
+                "incidentId": "INC-501",
+                "senderRole": "AGENT",
+                "recipientId": "P-501",
+                "confirmation": null,
+                "driverOrderId": null,
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null
+              },
+              "idempotentReplay": false
+            }
+          },
+          "durationMs": 9,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:11:06.554Z"
+        }
+      ]
+    }
+  ]
+}

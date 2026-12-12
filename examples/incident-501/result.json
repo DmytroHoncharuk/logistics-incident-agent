@@ -1,0 +1,35 @@
+{
+  "facts": [
+    {
+      "description": "P-501 and D-502 independently provided matching descriptions of a black Lenovo backpack with a small red zipper tag containing a silver MacBook Pro and blue notebook.",
+      "evidenceRefs": [
+        "926b5ab6-9f34-450a-a8e9-d61686f3092c",
+        "519c2824-1373-4aa9-bd33-3c834d78fbb5"
+      ]
+    },
+    {
+      "description": "P-501 sent a recovery confirmation after receiving the pickup information.",
+      "evidenceRefs": [
+        "36698a1f-350b-422c-b178-210f03b44075",
+        "5e17ec1d-3c04-4ab0-8649-2776ab4592da"
+      ]
+    }
+  ],
+  "summary": "P-501 confirmed collecting the backpack from the dispatch office and reported that the MacBook Pro and blue notebook were present and in good condition. No further recovery action or reply is needed.",
+  "categories": [
+    "LOST_ITEM_RECOVERY"
+  ],
+  "nextStatus": "RESOLVED",
+  "policyRefs": [],
+  "unverifiedClaims": [
+    {
+      "description": "P-501 reports that they collected the backpack from the dispatch office, found the MacBook Pro and blue notebook inside, and found everything in good condition.",
+      "evidenceRefs": [
+        "5e17ec1d-3c04-4ab0-8649-2776ab4592da"
+      ]
+    }
+  ],
+  "executedActionIds": [],
+  "proposedActionIds": [],
+  "missingInformation": []
+}

@@ -1,0 +1,1432 @@
+{
+  "id": "INC-606",
+  "reporterId": "C-601",
+  "reporterRole": "CUSTOMER",
+  "driverOrderId": "TRIP-606",
+  "description": "The driver missed one of our workers at the pickup stop again. This is not the first time.",
+  "status": "ESCALATED",
+  "categories": [
+    "INCORRECT_TRIP_COMPLETION",
+    "MULTI_STOP_CONFLICT",
+    "SERVICE_COMPLAINT"
+  ],
+  "context": null,
+  "resolution": {
+    "facts": [
+      {
+        "description": "On TRIP-606, the second stop STOP-606-2 was scheduled for 2026-12-12 at 14:41Z and recorded as skipped by driver D-601 at that time. Booking BK-606 was nevertheless listed as NO_SHOW.",
+        "evidenceRefs": [
+          "TRIP-606",
+          "STOP-606-2",
+          "E-606-skip",
+          "BK-606"
+        ]
+      },
+      {
+        "description": "The same driver and customer had three earlier completed trips where the second stop was recorded as skipped and the corresponding booking was listed as NO_SHOW.",
+        "evidenceRefs": [
+          "TRIP-601",
+          "E-601-skip",
+          "BK-601",
+          "TRIP-603",
+          "E-603-skip",
+          "BK-603",
+          "TRIP-605",
+          "E-605-skip",
+          "BK-605"
+        ]
+      },
+      {
+        "description": "Available GPS coverage was insufficient for continuous-route conclusions, but the reliable samples at the recorded skip times were 2,748 meters from the respective second stops.",
+        "evidenceRefs": [
+          "GPS-606-skip",
+          "GPS-601-skip",
+          "GPS-603-skip",
+          "GPS-605-skip"
+        ]
+      }
+    ],
+    "summary": "Trip records confirm that driver D-601 skipped the second pickup stop on TRIP-606, while the associated booking was recorded as NO_SHOW. Three earlier trips for the same customer and driver show the same skipped-stop/no-show pattern. Incident INC-606 was escalated for human review; escalation action 99eadc90-95e2-4737-8687-aa52d3d3915f is EXECUTED.",
+    "categories": [
+      "INCORRECT_TRIP_COMPLETION",
+      "MULTI_STOP_CONFLICT",
+      "SERVICE_COMPLAINT"
+    ],
+    "nextStatus": "ESCALATED",
+    "policyRefs": [],
+    "unverifiedClaims": [
+      {
+        "description": "Driver D-601 said the second stop was skipped because the driver was running behind schedule.",
+        "evidenceRefs": [
+          "M606"
+        ]
+      },
+      {
+        "description": "The customer reported that a worker was waiting and was missed. The skipped-stop record supports that the stop was not served, but the worker's presence at the stop is not independently verified.",
+        "evidenceRefs": [
+          "INC-606",
+          "E-606-skip"
+        ]
+      }
+    ],
+    "executedActionIds": [
+      "99eadc90-95e2-4737-8687-aa52d3d3915f"
+    ],
+    "proposedActionIds": [],
+    "missingInformation": [
+      "Independent evidence confirming that worker P-606 was present at STOP-606-2 at the scheduled pickup time.",
+      "Applicable policy and authorized remedy or corrective action for the recurring skipped-stop/no-show pattern."
+    ]
+  },
+  "createdAt": "2026-12-12T15:26:00.000Z",
+  "updatedAt": "2026-12-12T17:31:18.924Z",
+  "resolvedAt": null,
+  "driverOrder": {
+    "id": "TRIP-606",
+    "driverId": "D-601",
+    "vehicleId": "V-D-601",
+    "status": "COMPLETED",
+    "scheduledStartAt": "2026-12-12T14:26:00.000Z",
+    "scheduledEndAt": "2026-12-12T15:06:00.000Z",
+    "createdAt": "2026-12-12T07:26:00.000Z",
+    "updatedAt": "2026-12-12T17:26:11.210Z"
+  },
+  "messages": [
+    {
+      "id": "M606",
+      "incidentId": "INC-606",
+      "driverOrderId": "TRIP-606",
+      "actionRequestId": null,
+      "senderId": "D-601",
+      "senderRole": "DRIVER",
+      "recipientId": "SUPPORT",
+      "recipientRole": "SUPPORT",
+      "content": "I skipped the second stop because I was running behind schedule.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": null,
+      "createdAt": "2026-12-12T15:31:00.000Z"
+    }
+  ],
+  "actionRequests": [
+    {
+      "id": "99eadc90-95e2-4737-8687-aa52d3d3915f",
+      "incidentId": "INC-606",
+      "type": "ESCALATE_INCIDENT",
+      "status": "EXECUTED",
+      "payload": {
+        "reason": "Human review is required for a recurring multi-stop service failure and potentially incorrect no-show completion. The current trip is already completed, and no policy or authorized automated remedy/sanction is available in the incident context.",
+        "findings": [
+          "On TRIP-606, STOP-606-2 was scheduled for 2026-12-12T14:41:00Z and was recorded as STOP_SKIPPED by driver D-601 at that time; the related booking BK-606 is listed NO_SHOW.",
+          "Driver D-601 stated in message M606 that the second stop was skipped because the driver was running behind schedule.",
+          "Customer history shows the same driver D-601 on completed trips TRIP-601, TRIP-603, and TRIP-605, each with a second-stop STOP_SKIPPED event and the corresponding worker booking listed NO_SHOW.",
+          "GPS coverage on the reviewed trips is insufficient for continuous-route conclusions, but the reliable samples at the skip times were 2,748 meters from each second stop."
+        ],
+        "escalated": true,
+        "evidenceRefs": [
+          "TRIP-606",
+          "STOP-606-2",
+          "E-606-skip",
+          "BK-606",
+          "M606",
+          "TRIP-601",
+          "E-601-skip",
+          "BK-601",
+          "TRIP-603",
+          "E-603-skip",
+          "BK-603",
+          "TRIP-605",
+          "E-605-skip",
+          "BK-605",
+          "GPS-606-skip",
+          "GPS-601-skip",
+          "GPS-603-skip",
+          "GPS-605-skip"
+        ]
+      },
+      "requiredRecipients": [],
+      "confirmations": [],
+      "result": {
+        "reason": "Human review is required for a recurring multi-stop service failure and potentially incorrect no-show completion. The current trip is already completed, and no policy or authorized automated remedy/sanction is available in the incident context.",
+        "findings": [
+          "On TRIP-606, STOP-606-2 was scheduled for 2026-12-12T14:41:00Z and was recorded as STOP_SKIPPED by driver D-601 at that time; the related booking BK-606 is listed NO_SHOW.",
+          "Driver D-601 stated in message M606 that the second stop was skipped because the driver was running behind schedule.",
+          "Customer history shows the same driver D-601 on completed trips TRIP-601, TRIP-603, and TRIP-605, each with a second-stop STOP_SKIPPED event and the corresponding worker booking listed NO_SHOW.",
+          "GPS coverage on the reviewed trips is insufficient for continuous-route conclusions, but the reliable samples at the skip times were 2,748 meters from each second stop."
+        ],
+        "escalated": true,
+        "evidenceRefs": [
+          "TRIP-606",
+          "STOP-606-2",
+          "E-606-skip",
+          "BK-606",
+          "M606",
+          "TRIP-601",
+          "E-601-skip",
+          "BK-601",
+          "TRIP-603",
+          "E-603-skip",
+          "BK-603",
+          "TRIP-605",
+          "E-605-skip",
+          "BK-605",
+          "GPS-606-skip",
+          "GPS-601-skip",
+          "GPS-603-skip",
+          "GPS-605-skip"
+        ]
+      },
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:31:12.277Z",
+      "expiresAt": null,
+      "executedAt": "2026-12-12T17:31:12.276Z"
+    }
+  ],
+  "runs": [
+    {
+      "id": "3acc813a-374c-4d12-8738-2678e10cf737",
+      "incidentId": "INC-606",
+      "status": "COMPLETED",
+      "trigger": "MANUAL_RETRY",
+      "model": "gpt-5.6-sol",
+      "inputTokens": 77008,
+      "outputTokens": 2059,
+      "result": {
+        "facts": [
+          {
+            "description": "On TRIP-606, the second stop STOP-606-2 was scheduled for 2026-12-12 at 14:41Z and recorded as skipped by driver D-601 at that time. Booking BK-606 was nevertheless listed as NO_SHOW.",
+            "evidenceRefs": [
+              "TRIP-606",
+              "STOP-606-2",
+              "E-606-skip",
+              "BK-606"
+            ]
+          },
+          {
+            "description": "The same driver and customer had three earlier completed trips where the second stop was recorded as skipped and the corresponding booking was listed as NO_SHOW.",
+            "evidenceRefs": [
+              "TRIP-601",
+              "E-601-skip",
+              "BK-601",
+              "TRIP-603",
+              "E-603-skip",
+              "BK-603",
+              "TRIP-605",
+              "E-605-skip",
+              "BK-605"
+            ]
+          },
+          {
+            "description": "Available GPS coverage was insufficient for continuous-route conclusions, but the reliable samples at the recorded skip times were 2,748 meters from the respective second stops.",
+            "evidenceRefs": [
+              "GPS-606-skip",
+              "GPS-601-skip",
+              "GPS-603-skip",
+              "GPS-605-skip"
+            ]
+          }
+        ],
+        "summary": "Trip records confirm that driver D-601 skipped the second pickup stop on TRIP-606, while the associated booking was recorded as NO_SHOW. Three earlier trips for the same customer and driver show the same skipped-stop/no-show pattern. Incident INC-606 was escalated for human review; escalation action 99eadc90-95e2-4737-8687-aa52d3d3915f is EXECUTED.",
+        "categories": [
+          "INCORRECT_TRIP_COMPLETION",
+          "MULTI_STOP_CONFLICT",
+          "SERVICE_COMPLAINT"
+        ],
+        "nextStatus": "ESCALATED",
+        "policyRefs": [],
+        "unverifiedClaims": [
+          {
+            "description": "Driver D-601 said the second stop was skipped because the driver was running behind schedule.",
+            "evidenceRefs": [
+              "M606"
+            ]
+          },
+          {
+            "description": "The customer reported that a worker was waiting and was missed. The skipped-stop record supports that the stop was not served, but the worker's presence at the stop is not independently verified.",
+            "evidenceRefs": [
+              "INC-606",
+              "E-606-skip"
+            ]
+          }
+        ],
+        "executedActionIds": [
+          "99eadc90-95e2-4737-8687-aa52d3d3915f"
+        ],
+        "proposedActionIds": [],
+        "missingInformation": [
+          "Independent evidence confirming that worker P-606 was present at STOP-606-2 at the scheduled pickup time.",
+          "Applicable policy and authorized remedy or corrective action for the recurring skipped-stop/no-show pattern."
+        ]
+      },
+      "error": null,
+      "startedAt": "2026-12-12T17:30:53.275Z",
+      "completedAt": "2026-12-12T17:31:18.923Z",
+      "toolExecutions": [
+        {
+          "id": "23ddd080-ade1-4005-bc13-2548e20dccac",
+          "agentRunId": "3acc813a-374c-4d12-8738-2678e10cf737",
+          "toolCallId": "call_7d6dd8a69e51429c8ce81eb39cc59759",
+          "toolName": "get_trip_context",
+          "input": {
+            "include": [
+              "schedule",
+              "driver",
+              "stops",
+              "events",
+              "gps"
+            ],
+            "driverOrderId": "TRIP-606"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "id": "TRIP-606",
+              "gps": {
+                "targets": [
+                  {
+                    "targetId": "STOP-606-1",
+                    "eventDistances": [
+                      {
+                        "eventId": "E-606-other-pick",
+                        "reliable": false,
+                        "sampleId": "GPS-606-skip",
+                        "eventTime": "2026-12-12T14:26:00.000Z",
+                        "sampleTime": "2026-12-12T14:41:00.000Z",
+                        "distanceMeters": 2002,
+                        "timeOffsetSeconds": 900
+                      }
+                    ],
+                    "lastObservedAt": null,
+                    "firstObservedAt": null,
+                    "nearestSampleId": "GPS-606-skip",
+                    "presenceEvidence": "NONE",
+                    "nearestDistanceMeters": 2002,
+                    "samplesWithinGeofence": 0,
+                    "observedWithinGeofence": false,
+                    "observedPresenceDurationSeconds": null
+                  },
+                  {
+                    "targetId": "STOP-606-2",
+                    "eventDistances": [
+                      {
+                        "eventId": "E-606-skip",
+                        "reliable": true,
+                        "sampleId": "GPS-606-skip",
+                        "eventTime": "2026-12-12T14:41:00.000Z",
+                        "sampleTime": "2026-12-12T14:41:00.000Z",
+                        "distanceMeters": 2748,
+                        "timeOffsetSeconds": 0
+                      }
+                    ],
+                    "lastObservedAt": null,
+                    "firstObservedAt": null,
+                    "nearestSampleId": "GPS-606-skip",
+                    "presenceEvidence": "NONE",
+                    "nearestDistanceMeters": 2748,
+                    "samplesWithinGeofence": 0,
+                    "observedWithinGeofence": false,
+                    "observedPresenceDurationSeconds": null
+                  },
+                  {
+                    "targetId": "STOP-606-3",
+                    "eventDistances": [
+                      {
+                        "eventId": "E-606-other-drop",
+                        "reliable": false,
+                        "sampleId": "GPS-606-skip",
+                        "eventTime": "2026-12-12T15:06:00.000Z",
+                        "sampleTime": "2026-12-12T14:41:00.000Z",
+                        "distanceMeters": 0,
+                        "timeOffsetSeconds": 1500
+                      }
+                    ],
+                    "lastObservedAt": "2026-12-12T14:41:00.000Z",
+                    "firstObservedAt": "2026-12-12T14:41:00.000Z",
+                    "nearestSampleId": "GPS-606-skip",
+                    "presenceEvidence": "SINGLE_SAMPLE",
+                    "nearestDistanceMeters": 0,
+                    "samplesWithinGeofence": 1,
+                    "observedWithinGeofence": true,
+                    "observedPresenceDurationSeconds": null
+                  }
+                ],
+                "coverage": "INSUFFICIENT",
+                "limitations": [
+                  "GPS samples do not prove continuous presence, passenger presence or conversation content. Observed durations are estimates between consecutive samples.",
+                  "GPS does not continuously cover the relevant observation period."
+                ],
+                "sampleCount": 1,
+                "lastRecordedAt": "2026-12-12T14:41:00.000Z",
+                "firstRecordedAt": "2026-12-12T14:41:00.000Z",
+                "maximumGapSeconds": 1500,
+                "observationPeriod": {
+                  "endAt": "2026-12-12T15:06:00.000Z",
+                  "startAt": "2026-12-12T14:26:00.000Z",
+                  "boundaryCovered": false,
+                  "durationSeconds": 2400
+                },
+                "usableSampleCount": 1,
+                "totalObservedDistanceMeters": 0
+              },
+              "stops": [
+                {
+                  "id": "STOP-606-1",
+                  "address": "[redacted]",
+                  "latitude": 50.4501,
+                  "sequence": 1,
+                  "longitude": 30.5234,
+                  "scheduledAt": "2026-12-12T14:26:00.000Z",
+                  "driverOrderId": "TRIP-606"
+                },
+                {
+                  "id": "STOP-606-2",
+                  "address": "[redacted]",
+                  "latitude": 50.4501,
+                  "sequence": 2,
+                  "longitude": 30.55,
+                  "scheduledAt": "2026-12-12T14:41:00.000Z",
+                  "driverOrderId": "TRIP-606"
+                },
+                {
+                  "id": "STOP-606-3",
+                  "address": "[redacted]",
+                  "latitude": 50.4681,
+                  "sequence": 3,
+                  "longitude": 30.5234,
+                  "scheduledAt": "2026-12-12T15:06:00.000Z",
+                  "driverOrderId": "TRIP-606"
+                }
+              ],
+              "driver": {
+                "id": "D-601",
+                "status": "ACTIVE"
+              },
+              "events": [
+                {
+                  "id": "E-606-other-pick",
+                  "type": "PASSENGER_PICKED_UP",
+                  "itemId": "ITEM-606-other",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-606-1",
+                  "actorId": "D-601",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T14:26:00.000Z",
+                  "driverOrderId": "TRIP-606"
+                },
+                {
+                  "id": "E-606-skip",
+                  "type": "STOP_SKIPPED",
+                  "itemId": "ITEM-606",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-606-2",
+                  "actorId": "D-601",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T14:41:00.000Z",
+                  "driverOrderId": "TRIP-606"
+                },
+                {
+                  "id": "E-606-other-drop",
+                  "type": "PASSENGER_DROPPED_OFF",
+                  "itemId": "ITEM-606-other",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-606-3",
+                  "actorId": "D-601",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T15:06:00.000Z",
+                  "driverOrderId": "TRIP-606"
+                },
+                {
+                  "id": "E-606-end",
+                  "type": "TRIP_COMPLETED",
+                  "itemId": null,
+                  "source": "DRIVER_APP",
+                  "stopId": null,
+                  "actorId": "D-601",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T15:06:00.000Z",
+                  "driverOrderId": "TRIP-606"
+                }
+              ],
+              "status": "COMPLETED",
+              "schedule": {
+                "endAt": "2026-12-12T15:06:00.000Z",
+                "startAt": "2026-12-12T14:26:00.000Z"
+              }
+            }
+          },
+          "durationMs": 11,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:30:55.372Z"
+        },
+        {
+          "id": "a0c8152b-07d6-4948-bf73-8a806b39de7a",
+          "agentRunId": "3acc813a-374c-4d12-8738-2678e10cf737",
+          "toolCallId": "call_c44845f001af49a1a12332e4ba91a7aa",
+          "toolName": "search_incidents",
+          "input": {
+            "to": "2026-12-12T15:26:00.000Z",
+            "from": "2026-01-01T00:00:00.000Z",
+            "limit": 50,
+            "driverId": "D-601",
+            "categories": [
+              "PASSENGER_NO_SHOW",
+              "DRIVER_DELAY",
+              "INCORRECT_TRIP_COMPLETION",
+              "MULTI_STOP_CONFLICT",
+              "SERVICE_COMPLAINT"
+            ]
+          },
+          "output": {
+            "ok": true,
+            "data": []
+          },
+          "durationMs": 8,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:30:56.887Z"
+        },
+        {
+          "id": "cee7ee57-5734-493b-9791-4d1f8072dd00",
+          "agentRunId": "3acc813a-374c-4d12-8738-2678e10cf737",
+          "toolCallId": "call_53184bbe2fcd4354927b9d52c10243c6",
+          "toolName": "search_incidents",
+          "input": {
+            "to": "2026-12-12T15:26:00.000Z",
+            "from": "2026-01-01T00:00:00.000Z",
+            "limit": 50,
+            "categories": [
+              "PASSENGER_NO_SHOW",
+              "DRIVER_DELAY",
+              "INCORRECT_TRIP_COMPLETION",
+              "MULTI_STOP_CONFLICT",
+              "SERVICE_COMPLAINT"
+            ],
+            "participantId": "C-601"
+          },
+          "output": {
+            "ok": true,
+            "data": []
+          },
+          "durationMs": 5,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:30:58.812Z"
+        },
+        {
+          "id": "944439dc-ab75-46d4-b9ec-141b4a9f4eb7",
+          "agentRunId": "3acc813a-374c-4d12-8738-2678e10cf737",
+          "toolCallId": "call_749dcad88460414986a7147877248a8c",
+          "toolName": "search_trips",
+          "input": {
+            "to": "2026-12-12T15:26:00.000Z",
+            "from": "2026-01-01T00:00:00.000Z",
+            "limit": 50,
+            "statuses": [
+              "COMPLETED",
+              "CANCELLED"
+            ],
+            "customerId": "C-601"
+          },
+          "output": {
+            "ok": true,
+            "data": [
+              {
+                "id": "TRIP-606",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-606-other",
+                    "workerId": "P-606-other"
+                  },
+                  {
+                    "status": "NO_SHOW",
+                    "orderId": "BK-606",
+                    "workerId": "P-606"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-601",
+                "scheduledEndAt": "2026-12-12T15:06:00.000Z",
+                "scheduledStartAt": "2026-12-12T14:26:00.000Z"
+              },
+              {
+                "id": "TRIP-607",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-607-other",
+                    "workerId": "P-607-other"
+                  },
+                  {
+                    "status": "NO_SHOW",
+                    "orderId": "BK-607",
+                    "workerId": "P-607"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-607",
+                "scheduledEndAt": "2026-12-08T15:06:00.000Z",
+                "scheduledStartAt": "2026-12-08T14:26:00.000Z"
+              },
+              {
+                "id": "TRIP-605",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-605-other",
+                    "workerId": "P-605-other"
+                  },
+                  {
+                    "status": "NO_SHOW",
+                    "orderId": "BK-605",
+                    "workerId": "P-605"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-601",
+                "scheduledEndAt": "2026-12-07T15:06:00.000Z",
+                "scheduledStartAt": "2026-12-07T14:26:00.000Z"
+              },
+              {
+                "id": "TRIP-604",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-604-other",
+                    "workerId": "P-604-other"
+                  },
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-604",
+                    "workerId": "P-604"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-601",
+                "scheduledEndAt": "2026-12-06T15:06:00.000Z",
+                "scheduledStartAt": "2026-12-06T14:26:00.000Z"
+              },
+              {
+                "id": "TRIP-603",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-603-other",
+                    "workerId": "P-603-other"
+                  },
+                  {
+                    "status": "NO_SHOW",
+                    "orderId": "BK-603",
+                    "workerId": "P-603"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-601",
+                "scheduledEndAt": "2026-12-05T15:06:00.000Z",
+                "scheduledStartAt": "2026-12-05T14:26:00.000Z"
+              },
+              {
+                "id": "TRIP-602",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-602-other",
+                    "workerId": "P-602-other"
+                  },
+                  {
+                    "status": "SCHEDULED",
+                    "orderId": "BK-602",
+                    "workerId": "P-602"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-601",
+                "scheduledEndAt": "2026-12-04T15:06:00.000Z",
+                "scheduledStartAt": "2026-12-04T14:26:00.000Z"
+              },
+              {
+                "id": "TRIP-601",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-601-other",
+                    "workerId": "P-601-other"
+                  },
+                  {
+                    "status": "NO_SHOW",
+                    "orderId": "BK-601",
+                    "workerId": "P-601"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-601",
+                "scheduledEndAt": "2026-12-03T15:06:00.000Z",
+                "scheduledStartAt": "2026-12-03T14:26:00.000Z"
+              }
+            ]
+          },
+          "durationMs": 9,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:31:01.022Z"
+        },
+        {
+          "id": "65fd09c1-6522-4659-85a4-474e9456985f",
+          "agentRunId": "3acc813a-374c-4d12-8738-2678e10cf737",
+          "toolCallId": "call_7411253846be499094a3f4f4b6b6a137",
+          "toolName": "search_messages",
+          "input": {
+            "to": "2026-12-12T23:59:59.000Z",
+            "from": "2026-12-03T00:00:00.000Z",
+            "limit": 100,
+            "participantIds": [
+              "D-601",
+              "C-601"
+            ]
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "messages": [
+                {
+                  "id": "M606",
+                  "kind": "TEXT",
+                  "content": "[redacted]",
+                  "senderId": "D-601",
+                  "createdAt": "2026-12-12T15:31:00.000Z",
+                  "incidentId": "INC-606",
+                  "senderRole": "DRIVER",
+                  "recipientId": "SUPPORT",
+                  "confirmation": null,
+                  "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                  "driverOrderId": "TRIP-606",
+                  "recipientRole": "SUPPORT",
+                  "actionRequestId": null,
+                  "evidenceClassification": "PARTICIPANT_STATEMENT"
+                },
+                {
+                  "id": "M602",
+                  "kind": "TEXT",
+                  "content": "[redacted]",
+                  "senderId": "D-601",
+                  "createdAt": "2026-12-04T14:40:00.000Z",
+                  "incidentId": "INC-602",
+                  "senderRole": "DRIVER",
+                  "recipientId": "SUPPORT",
+                  "confirmation": null,
+                  "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                  "driverOrderId": "TRIP-602",
+                  "recipientRole": "SUPPORT",
+                  "actionRequestId": null,
+                  "evidenceClassification": "PARTICIPANT_STATEMENT"
+                }
+              ],
+              "truncated": false
+            }
+          },
+          "durationMs": 5,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:31:02.694Z"
+        },
+        {
+          "id": "3fb2dd8f-0d05-47a6-80a1-e76125a50920",
+          "agentRunId": "3acc813a-374c-4d12-8738-2678e10cf737",
+          "toolCallId": "call_9656bd01effc4f90995bc47bc83bc8eb",
+          "toolName": "get_trip_context",
+          "input": {
+            "include": [
+              "stops",
+              "events",
+              "gps"
+            ],
+            "driverOrderId": "TRIP-601"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "id": "TRIP-601",
+              "gps": {
+                "targets": [
+                  {
+                    "targetId": "STOP-601-1",
+                    "eventDistances": [
+                      {
+                        "eventId": "E-601-other-pick",
+                        "reliable": false,
+                        "sampleId": "GPS-601-skip",
+                        "eventTime": "2026-12-03T14:26:00.000Z",
+                        "sampleTime": "2026-12-03T14:41:00.000Z",
+                        "distanceMeters": 2002,
+                        "timeOffsetSeconds": 900
+                      }
+                    ],
+                    "lastObservedAt": null,
+                    "firstObservedAt": null,
+                    "nearestSampleId": "GPS-601-skip",
+                    "presenceEvidence": "NONE",
+                    "nearestDistanceMeters": 2002,
+                    "samplesWithinGeofence": 0,
+                    "observedWithinGeofence": false,
+                    "observedPresenceDurationSeconds": null
+                  },
+                  {
+                    "targetId": "STOP-601-2",
+                    "eventDistances": [
+                      {
+                        "eventId": "E-601-skip",
+                        "reliable": true,
+                        "sampleId": "GPS-601-skip",
+                        "eventTime": "2026-12-03T14:41:00.000Z",
+                        "sampleTime": "2026-12-03T14:41:00.000Z",
+                        "distanceMeters": 2748,
+                        "timeOffsetSeconds": 0
+                      }
+                    ],
+                    "lastObservedAt": null,
+                    "firstObservedAt": null,
+                    "nearestSampleId": "GPS-601-skip",
+                    "presenceEvidence": "NONE",
+                    "nearestDistanceMeters": 2748,
+                    "samplesWithinGeofence": 0,
+                    "observedWithinGeofence": false,
+                    "observedPresenceDurationSeconds": null
+                  },
+                  {
+                    "targetId": "STOP-601-3",
+                    "eventDistances": [
+                      {
+                        "eventId": "E-601-other-drop",
+                        "reliable": false,
+                        "sampleId": "GPS-601-skip",
+                        "eventTime": "2026-12-03T15:06:00.000Z",
+                        "sampleTime": "2026-12-03T14:41:00.000Z",
+                        "distanceMeters": 0,
+                        "timeOffsetSeconds": 1500
+                      }
+                    ],
+                    "lastObservedAt": "2026-12-03T14:41:00.000Z",
+                    "firstObservedAt": "2026-12-03T14:41:00.000Z",
+                    "nearestSampleId": "GPS-601-skip",
+                    "presenceEvidence": "SINGLE_SAMPLE",
+                    "nearestDistanceMeters": 0,
+                    "samplesWithinGeofence": 1,
+                    "observedWithinGeofence": true,
+                    "observedPresenceDurationSeconds": null
+                  }
+                ],
+                "coverage": "INSUFFICIENT",
+                "limitations": [
+                  "GPS samples do not prove continuous presence, passenger presence or conversation content. Observed durations are estimates between consecutive samples.",
+                  "GPS does not continuously cover the relevant observation period."
+                ],
+                "sampleCount": 1,
+                "lastRecordedAt": "2026-12-03T14:41:00.000Z",
+                "firstRecordedAt": "2026-12-03T14:41:00.000Z",
+                "maximumGapSeconds": 1500,
+                "observationPeriod": {
+                  "endAt": "2026-12-03T15:06:00.000Z",
+                  "startAt": "2026-12-03T14:26:00.000Z",
+                  "boundaryCovered": false,
+                  "durationSeconds": 2400
+                },
+                "usableSampleCount": 1,
+                "totalObservedDistanceMeters": 0
+              },
+              "stops": [
+                {
+                  "id": "STOP-601-1",
+                  "address": "[redacted]",
+                  "latitude": 50.4501,
+                  "sequence": 1,
+                  "longitude": 30.5234,
+                  "scheduledAt": "2026-12-03T14:26:00.000Z",
+                  "driverOrderId": "TRIP-601"
+                },
+                {
+                  "id": "STOP-601-2",
+                  "address": "[redacted]",
+                  "latitude": 50.4501,
+                  "sequence": 2,
+                  "longitude": 30.55,
+                  "scheduledAt": "2026-12-03T14:41:00.000Z",
+                  "driverOrderId": "TRIP-601"
+                },
+                {
+                  "id": "STOP-601-3",
+                  "address": "[redacted]",
+                  "latitude": 50.4681,
+                  "sequence": 3,
+                  "longitude": 30.5234,
+                  "scheduledAt": "2026-12-03T15:06:00.000Z",
+                  "driverOrderId": "TRIP-601"
+                }
+              ],
+              "events": [
+                {
+                  "id": "E-601-other-pick",
+                  "type": "PASSENGER_PICKED_UP",
+                  "itemId": "ITEM-601-other",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-601-1",
+                  "actorId": "D-601",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-03T14:26:00.000Z",
+                  "driverOrderId": "TRIP-601"
+                },
+                {
+                  "id": "E-601-skip",
+                  "type": "STOP_SKIPPED",
+                  "itemId": "ITEM-601",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-601-2",
+                  "actorId": "D-601",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-03T14:41:00.000Z",
+                  "driverOrderId": "TRIP-601"
+                },
+                {
+                  "id": "E-601-other-drop",
+                  "type": "PASSENGER_DROPPED_OFF",
+                  "itemId": "ITEM-601-other",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-601-3",
+                  "actorId": "D-601",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-03T15:06:00.000Z",
+                  "driverOrderId": "TRIP-601"
+                },
+                {
+                  "id": "E-601-end",
+                  "type": "TRIP_COMPLETED",
+                  "itemId": null,
+                  "source": "DRIVER_APP",
+                  "stopId": null,
+                  "actorId": "D-601",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-03T15:06:00.000Z",
+                  "driverOrderId": "TRIP-601"
+                }
+              ],
+              "status": "COMPLETED"
+            }
+          },
+          "durationMs": 6,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:31:04.605Z"
+        },
+        {
+          "id": "11b2b64c-3562-465d-b386-e730c51df8f9",
+          "agentRunId": "3acc813a-374c-4d12-8738-2678e10cf737",
+          "toolCallId": "call_422509a3e6b24ec79cfe6af96bf0ab0f",
+          "toolName": "get_trip_context",
+          "input": {
+            "include": [
+              "stops",
+              "events",
+              "gps"
+            ],
+            "driverOrderId": "TRIP-603"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "id": "TRIP-603",
+              "gps": {
+                "targets": [
+                  {
+                    "targetId": "STOP-603-1",
+                    "eventDistances": [
+                      {
+                        "eventId": "E-603-other-pick",
+                        "reliable": false,
+                        "sampleId": "GPS-603-skip",
+                        "eventTime": "2026-12-05T14:26:00.000Z",
+                        "sampleTime": "2026-12-05T14:41:00.000Z",
+                        "distanceMeters": 2002,
+                        "timeOffsetSeconds": 900
+                      }
+                    ],
+                    "lastObservedAt": null,
+                    "firstObservedAt": null,
+                    "nearestSampleId": "GPS-603-skip",
+                    "presenceEvidence": "NONE",
+                    "nearestDistanceMeters": 2002,
+                    "samplesWithinGeofence": 0,
+                    "observedWithinGeofence": false,
+                    "observedPresenceDurationSeconds": null
+                  },
+                  {
+                    "targetId": "STOP-603-2",
+                    "eventDistances": [
+                      {
+                        "eventId": "E-603-skip",
+                        "reliable": true,
+                        "sampleId": "GPS-603-skip",
+                        "eventTime": "2026-12-05T14:41:00.000Z",
+                        "sampleTime": "2026-12-05T14:41:00.000Z",
+                        "distanceMeters": 2748,
+                        "timeOffsetSeconds": 0
+                      }
+                    ],
+                    "lastObservedAt": null,
+                    "firstObservedAt": null,
+                    "nearestSampleId": "GPS-603-skip",
+                    "presenceEvidence": "NONE",
+                    "nearestDistanceMeters": 2748,
+                    "samplesWithinGeofence": 0,
+                    "observedWithinGeofence": false,
+                    "observedPresenceDurationSeconds": null
+                  },
+                  {
+                    "targetId": "STOP-603-3",
+                    "eventDistances": [
+                      {
+                        "eventId": "E-603-other-drop",
+                        "reliable": false,
+                        "sampleId": "GPS-603-skip",
+                        "eventTime": "2026-12-05T15:06:00.000Z",
+                        "sampleTime": "2026-12-05T14:41:00.000Z",
+                        "distanceMeters": 0,
+                        "timeOffsetSeconds": 1500
+                      }
+                    ],
+                    "lastObservedAt": "2026-12-05T14:41:00.000Z",
+                    "firstObservedAt": "2026-12-05T14:41:00.000Z",
+                    "nearestSampleId": "GPS-603-skip",
+                    "presenceEvidence": "SINGLE_SAMPLE",
+                    "nearestDistanceMeters": 0,
+                    "samplesWithinGeofence": 1,
+                    "observedWithinGeofence": true,
+                    "observedPresenceDurationSeconds": null
+                  }
+                ],
+                "coverage": "INSUFFICIENT",
+                "limitations": [
+                  "GPS samples do not prove continuous presence, passenger presence or conversation content. Observed durations are estimates between consecutive samples.",
+                  "GPS does not continuously cover the relevant observation period."
+                ],
+                "sampleCount": 1,
+                "lastRecordedAt": "2026-12-05T14:41:00.000Z",
+                "firstRecordedAt": "2026-12-05T14:41:00.000Z",
+                "maximumGapSeconds": 1500,
+                "observationPeriod": {
+                  "endAt": "2026-12-05T15:06:00.000Z",
+                  "startAt": "2026-12-05T14:26:00.000Z",
+                  "boundaryCovered": false,
+                  "durationSeconds": 2400
+                },
+                "usableSampleCount": 1,
+                "totalObservedDistanceMeters": 0
+              },
+              "stops": [
+                {
+                  "id": "STOP-603-1",
+                  "address": "[redacted]",
+                  "latitude": 50.4501,
+                  "sequence": 1,
+                  "longitude": 30.5234,
+                  "scheduledAt": "2026-12-05T14:26:00.000Z",
+                  "driverOrderId": "TRIP-603"
+                },
+                {
+                  "id": "STOP-603-2",
+                  "address": "[redacted]",
+                  "latitude": 50.4501,
+                  "sequence": 2,
+                  "longitude": 30.55,
+                  "scheduledAt": "2026-12-05T14:41:00.000Z",
+                  "driverOrderId": "TRIP-603"
+                },
+                {
+                  "id": "STOP-603-3",
+                  "address": "[redacted]",
+                  "latitude": 50.4681,
+                  "sequence": 3,
+                  "longitude": 30.5234,
+                  "scheduledAt": "2026-12-05T15:06:00.000Z",
+                  "driverOrderId": "TRIP-603"
+                }
+              ],
+              "events": [
+                {
+                  "id": "E-603-other-pick",
+                  "type": "PASSENGER_PICKED_UP",
+                  "itemId": "ITEM-603-other",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-603-1",
+                  "actorId": "D-601",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-05T14:26:00.000Z",
+                  "driverOrderId": "TRIP-603"
+                },
+                {
+                  "id": "E-603-skip",
+                  "type": "STOP_SKIPPED",
+                  "itemId": "ITEM-603",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-603-2",
+                  "actorId": "D-601",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-05T14:41:00.000Z",
+                  "driverOrderId": "TRIP-603"
+                },
+                {
+                  "id": "E-603-other-drop",
+                  "type": "PASSENGER_DROPPED_OFF",
+                  "itemId": "ITEM-603-other",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-603-3",
+                  "actorId": "D-601",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-05T15:06:00.000Z",
+                  "driverOrderId": "TRIP-603"
+                },
+                {
+                  "id": "E-603-end",
+                  "type": "TRIP_COMPLETED",
+                  "itemId": null,
+                  "source": "DRIVER_APP",
+                  "stopId": null,
+                  "actorId": "D-601",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-05T15:06:00.000Z",
+                  "driverOrderId": "TRIP-603"
+                }
+              ],
+              "status": "COMPLETED"
+            }
+          },
+          "durationMs": 6,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:31:06.416Z"
+        },
+        {
+          "id": "09b0f0da-51db-4e08-b432-d8229f48eeec",
+          "agentRunId": "3acc813a-374c-4d12-8738-2678e10cf737",
+          "toolCallId": "call_8a5422d13c534b0d9bd353727390328d",
+          "toolName": "get_trip_context",
+          "input": {
+            "include": [
+              "stops",
+              "events",
+              "gps"
+            ],
+            "driverOrderId": "TRIP-605"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "id": "TRIP-605",
+              "gps": {
+                "targets": [
+                  {
+                    "targetId": "STOP-605-1",
+                    "eventDistances": [
+                      {
+                        "eventId": "E-605-other-pick",
+                        "reliable": false,
+                        "sampleId": "GPS-605-skip",
+                        "eventTime": "2026-12-07T14:26:00.000Z",
+                        "sampleTime": "2026-12-07T14:41:00.000Z",
+                        "distanceMeters": 2002,
+                        "timeOffsetSeconds": 900
+                      }
+                    ],
+                    "lastObservedAt": null,
+                    "firstObservedAt": null,
+                    "nearestSampleId": "GPS-605-skip",
+                    "presenceEvidence": "NONE",
+                    "nearestDistanceMeters": 2002,
+                    "samplesWithinGeofence": 0,
+                    "observedWithinGeofence": false,
+                    "observedPresenceDurationSeconds": null
+                  },
+                  {
+                    "targetId": "STOP-605-2",
+                    "eventDistances": [
+                      {
+                        "eventId": "E-605-skip",
+                        "reliable": true,
+                        "sampleId": "GPS-605-skip",
+                        "eventTime": "2026-12-07T14:41:00.000Z",
+                        "sampleTime": "2026-12-07T14:41:00.000Z",
+                        "distanceMeters": 2748,
+                        "timeOffsetSeconds": 0
+                      }
+                    ],
+                    "lastObservedAt": null,
+                    "firstObservedAt": null,
+                    "nearestSampleId": "GPS-605-skip",
+                    "presenceEvidence": "NONE",
+                    "nearestDistanceMeters": 2748,
+                    "samplesWithinGeofence": 0,
+                    "observedWithinGeofence": false,
+                    "observedPresenceDurationSeconds": null
+                  },
+                  {
+                    "targetId": "STOP-605-3",
+                    "eventDistances": [
+                      {
+                        "eventId": "E-605-other-drop",
+                        "reliable": false,
+                        "sampleId": "GPS-605-skip",
+                        "eventTime": "2026-12-07T15:06:00.000Z",
+                        "sampleTime": "2026-12-07T14:41:00.000Z",
+                        "distanceMeters": 0,
+                        "timeOffsetSeconds": 1500
+                      }
+                    ],
+                    "lastObservedAt": "2026-12-07T14:41:00.000Z",
+                    "firstObservedAt": "2026-12-07T14:41:00.000Z",
+                    "nearestSampleId": "GPS-605-skip",
+                    "presenceEvidence": "SINGLE_SAMPLE",
+                    "nearestDistanceMeters": 0,
+                    "samplesWithinGeofence": 1,
+                    "observedWithinGeofence": true,
+                    "observedPresenceDurationSeconds": null
+                  }
+                ],
+                "coverage": "INSUFFICIENT",
+                "limitations": [
+                  "GPS samples do not prove continuous presence, passenger presence or conversation content. Observed durations are estimates between consecutive samples.",
+                  "GPS does not continuously cover the relevant observation period."
+                ],
+                "sampleCount": 1,
+                "lastRecordedAt": "2026-12-07T14:41:00.000Z",
+                "firstRecordedAt": "2026-12-07T14:41:00.000Z",
+                "maximumGapSeconds": 1500,
+                "observationPeriod": {
+                  "endAt": "2026-12-07T15:06:00.000Z",
+                  "startAt": "2026-12-07T14:26:00.000Z",
+                  "boundaryCovered": false,
+                  "durationSeconds": 2400
+                },
+                "usableSampleCount": 1,
+                "totalObservedDistanceMeters": 0
+              },
+              "stops": [
+                {
+                  "id": "STOP-605-1",
+                  "address": "[redacted]",
+                  "latitude": 50.4501,
+                  "sequence": 1,
+                  "longitude": 30.5234,
+                  "scheduledAt": "2026-12-07T14:26:00.000Z",
+                  "driverOrderId": "TRIP-605"
+                },
+                {
+                  "id": "STOP-605-2",
+                  "address": "[redacted]",
+                  "latitude": 50.4501,
+                  "sequence": 2,
+                  "longitude": 30.55,
+                  "scheduledAt": "2026-12-07T14:41:00.000Z",
+                  "driverOrderId": "TRIP-605"
+                },
+                {
+                  "id": "STOP-605-3",
+                  "address": "[redacted]",
+                  "latitude": 50.4681,
+                  "sequence": 3,
+                  "longitude": 30.5234,
+                  "scheduledAt": "2026-12-07T15:06:00.000Z",
+                  "driverOrderId": "TRIP-605"
+                }
+              ],
+              "events": [
+                {
+                  "id": "E-605-other-pick",
+                  "type": "PASSENGER_PICKED_UP",
+                  "itemId": "ITEM-605-other",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-605-1",
+                  "actorId": "D-601",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-07T14:26:00.000Z",
+                  "driverOrderId": "TRIP-605"
+                },
+                {
+                  "id": "E-605-skip",
+                  "type": "STOP_SKIPPED",
+                  "itemId": "ITEM-605",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-605-2",
+                  "actorId": "D-601",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-07T14:41:00.000Z",
+                  "driverOrderId": "TRIP-605"
+                },
+                {
+                  "id": "E-605-other-drop",
+                  "type": "PASSENGER_DROPPED_OFF",
+                  "itemId": "ITEM-605-other",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-605-3",
+                  "actorId": "D-601",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-07T15:06:00.000Z",
+                  "driverOrderId": "TRIP-605"
+                },
+                {
+                  "id": "E-605-end",
+                  "type": "TRIP_COMPLETED",
+                  "itemId": null,
+                  "source": "DRIVER_APP",
+                  "stopId": null,
+                  "actorId": "D-601",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-07T15:06:00.000Z",
+                  "driverOrderId": "TRIP-605"
+                }
+              ],
+              "status": "COMPLETED"
+            }
+          },
+          "durationMs": 6,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:31:07.706Z"
+        },
+        {
+          "id": "100bc581-581c-4375-9841-61cd733ab8b7",
+          "agentRunId": "3acc813a-374c-4d12-8738-2678e10cf737",
+          "toolCallId": "call_7bd1a0950f0645c49f6affe55ce8ce77",
+          "toolName": "escalate_incident",
+          "input": {
+            "reason": "Human review is required for a recurring multi-stop service failure and potentially incorrect no-show completion. The current trip is already completed, and no policy or authorized automated remedy/sanction is available in the incident context.",
+            "findings": [
+              "On TRIP-606, STOP-606-2 was scheduled for 2026-12-12T14:41:00Z and was recorded as STOP_SKIPPED by driver D-601 at that time; the related booking BK-606 is listed NO_SHOW.",
+              "Driver D-601 stated in message M606 that the second stop was skipped because the driver was running behind schedule.",
+              "Customer history shows the same driver D-601 on completed trips TRIP-601, TRIP-603, and TRIP-605, each with a second-stop STOP_SKIPPED event and the corresponding worker booking listed NO_SHOW.",
+              "GPS coverage on the reviewed trips is insufficient for continuous-route conclusions, but the reliable samples at the skip times were 2,748 meters from each second stop."
+            ],
+            "incidentId": "INC-606",
+            "evidenceRefs": [
+              "TRIP-606",
+              "STOP-606-2",
+              "E-606-skip",
+              "BK-606",
+              "M606",
+              "TRIP-601",
+              "E-601-skip",
+              "BK-601",
+              "TRIP-603",
+              "E-603-skip",
+              "BK-603",
+              "TRIP-605",
+              "E-605-skip",
+              "BK-605",
+              "GPS-606-skip",
+              "GPS-601-skip",
+              "GPS-603-skip",
+              "GPS-605-skip"
+            ],
+            "idempotencyKey": "[redacted]"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "actionRequest": {
+                "id": "99eadc90-95e2-4737-8687-aa52d3d3915f",
+                "type": "ESCALATE_INCIDENT",
+                "result": {
+                  "reason": "Human review is required for a recurring multi-stop service failure and potentially incorrect no-show completion. The current trip is already completed, and no policy or authorized automated remedy/sanction is available in the incident context.",
+                  "findings": [
+                    "On TRIP-606, STOP-606-2 was scheduled for 2026-12-12T14:41:00Z and was recorded as STOP_SKIPPED by driver D-601 at that time; the related booking BK-606 is listed NO_SHOW.",
+                    "Driver D-601 stated in message M606 that the second stop was skipped because the driver was running behind schedule.",
+                    "Customer history shows the same driver D-601 on completed trips TRIP-601, TRIP-603, and TRIP-605, each with a second-stop STOP_SKIPPED event and the corresponding worker booking listed NO_SHOW.",
+                    "GPS coverage on the reviewed trips is insufficient for continuous-route conclusions, but the reliable samples at the skip times were 2,748 meters from each second stop."
+                  ],
+                  "escalated": true,
+                  "evidenceRefs": [
+                    "TRIP-606",
+                    "STOP-606-2",
+                    "E-606-skip",
+                    "BK-606",
+                    "M606",
+                    "TRIP-601",
+                    "E-601-skip",
+                    "BK-601",
+                    "TRIP-603",
+                    "E-603-skip",
+                    "BK-603",
+                    "TRIP-605",
+                    "E-605-skip",
+                    "BK-605",
+                    "GPS-606-skip",
+                    "GPS-601-skip",
+                    "GPS-603-skip",
+                    "GPS-605-skip"
+                  ]
+                },
+                "status": "EXECUTED",
+                "payload": {
+                  "reason": "Human review is required for a recurring multi-stop service failure and potentially incorrect no-show completion. The current trip is already completed, and no policy or authorized automated remedy/sanction is available in the incident context.",
+                  "findings": [
+                    "On TRIP-606, STOP-606-2 was scheduled for 2026-12-12T14:41:00Z and was recorded as STOP_SKIPPED by driver D-601 at that time; the related booking BK-606 is listed NO_SHOW.",
+                    "Driver D-601 stated in message M606 that the second stop was skipped because the driver was running behind schedule.",
+                    "Customer history shows the same driver D-601 on completed trips TRIP-601, TRIP-603, and TRIP-605, each with a second-stop STOP_SKIPPED event and the corresponding worker booking listed NO_SHOW.",
+                    "GPS coverage on the reviewed trips is insufficient for continuous-route conclusions, but the reliable samples at the skip times were 2,748 meters from each second stop."
+                  ],
+                  "escalated": true,
+                  "evidenceRefs": [
+                    "TRIP-606",
+                    "STOP-606-2",
+                    "E-606-skip",
+                    "BK-606",
+                    "M606",
+                    "TRIP-601",
+                    "E-601-skip",
+                    "BK-601",
+                    "TRIP-603",
+                    "E-603-skip",
+                    "BK-603",
+                    "TRIP-605",
+                    "E-605-skip",
+                    "BK-605",
+                    "GPS-606-skip",
+                    "GPS-601-skip",
+                    "GPS-603-skip",
+                    "GPS-605-skip"
+                  ]
+                },
+                "createdAt": "2026-12-12T17:31:12.277Z",
+                "expiresAt": null,
+                "executedAt": "2026-12-12T17:31:12.276Z",
+                "incidentId": "INC-606",
+                "confirmations": [],
+                "idempotencyKey": "[redacted]",
+                "requiredRecipients": []
+              },
+              "idempotentReplay": false
+            }
+          },
+          "durationMs": 12,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:31:12.270Z"
+        }
+      ]
+    }
+  ]
+}

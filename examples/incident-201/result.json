@@ -1,0 +1,65 @@
+{
+  "facts": [
+    {
+      "description": "TRIP-201 was originally scheduled for pickup at 16:19 UTC and drop-off at 16:54 UTC on December 12, 2026.",
+      "evidenceRefs": [
+        "TRIP-201",
+        "STOP-201-1",
+        "STOP-201-2"
+      ]
+    },
+    {
+      "description": "The system recorded a driver delay report at 15:49 UTC with reported availability at 16:49 UTC.",
+      "evidenceRefs": [
+        "E-201"
+      ]
+    },
+    {
+      "description": "Worker P-201 explicitly approved action request 5e2c39b5-c203-4d48-958f-0cfd7c3942c7.",
+      "evidenceRefs": [
+        "31b6cc44-cc1c-46f2-ada8-9c9b6030a810",
+        "5e2c39b5-c203-4d48-958f-0cfd7c3942c7"
+      ]
+    },
+    {
+      "description": "The approved action was executed, rescheduling pickup to 16:59 UTC and planned destination arrival to 17:34 UTC.",
+      "evidenceRefs": [
+        "5e2c39b5-c203-4d48-958f-0cfd7c3942c7",
+        "TRIP-201"
+      ]
+    },
+    {
+      "description": "Worker P-201 and driver D-201 were notified that the reschedule was applied.",
+      "evidenceRefs": [
+        "5749c518-2dea-4673-916e-978010c4276c",
+        "7bdb9949-00c8-45a8-9159-f1c5d409c0ae"
+      ]
+    },
+    {
+      "description": "No GPS samples were available to independently establish the driver's location or ETA.",
+      "evidenceRefs": [
+        "TRIP-201:gps"
+      ]
+    }
+  ],
+  "summary": "Worker P-201 approved the reschedule. Action request 5e2c39b5-c203-4d48-958f-0cfd7c3942c7 was executed successfully, rescheduling TRIP-201 to 16:59 UTC with planned destination arrival at 17:34 UTC on December 12, 2026. The worker and driver were notified.",
+  "categories": [
+    "DRIVER_DELAY"
+  ],
+  "nextStatus": "RESOLVED",
+  "policyRefs": [],
+  "unverifiedClaims": [
+    {
+      "description": "Driver D-201 stated that traffic caused the delay and estimated availability around 16:49 UTC.",
+      "evidenceRefs": [
+        "INC-201",
+        "E-201"
+      ]
+    }
+  ],
+  "executedActionIds": [
+    "5e2c39b5-c203-4d48-958f-0cfd7c3942c7"
+  ],
+  "proposedActionIds": [],
+  "missingInformation": []
+}

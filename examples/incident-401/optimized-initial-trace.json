@@ -1,0 +1,796 @@
+{
+  "id": "INC-401",
+  "reporterId": "P-401-A",
+  "reporterRole": "WORKER",
+  "driverOrderId": "TRIP-401",
+  "description": "I left my documents at the first pickup stop. Can we go back? The others seem to be fine with it.",
+  "status": "WAITING_FOR_RESPONSE",
+  "categories": [
+    "LOST_ITEM_RECOVERY",
+    "MULTI_STOP_CONFLICT"
+  ],
+  "context": null,
+  "resolution": {
+    "facts": [
+      {
+        "description": "TRIP-401 is IN_PROGRESS, and all four workers have recorded pickup events.",
+        "evidenceRefs": [
+          "TRIP-401",
+          "E-401-A",
+          "E-401-B",
+          "E-401-C",
+          "E-401-D"
+        ]
+      },
+      {
+        "description": "The backend found a feasible route returning through STOP-401-1 and then continuing to STOP-401-4, with estimated arrival at 17:38:38 UTC.",
+        "evidenceRefs": [
+          "c853761a-23ec-4cce-a3db-4ec5550148ef"
+        ]
+      },
+      {
+        "description": "Route update action 2b5e2470-03e8-4e05-85ce-fee082f5d507 requires confirmation from P-401-A, P-401-B, P-401-C, and P-401-D.",
+        "evidenceRefs": [
+          "2b5e2470-03e8-4e05-85ce-fee082f5d507"
+        ]
+      },
+      {
+        "description": "Confirmation requests were sent to all required workers.",
+        "evidenceRefs": [
+          "63043f9d-a2c7-4b96-9ae9-7866d6da6d12",
+          "ec49e305-8628-48b0-ad1a-e5a2d6b1846c",
+          "becc043f-ab37-4584-963d-e3b664d35b73",
+          "17d9da49-cf1e-4d3b-ab4f-2317e189ee54"
+        ]
+      }
+    ],
+    "summary": "Trip TRIP-401 is in progress. A feasible route update was proposed to return to STOP-401-1 at an estimated 17:33:38 UTC and then reach STOP-401-4 at an estimated 17:38:38 UTC. Structured confirmation requests were sent to all four passengers; the route has not yet been updated.",
+    "categories": [
+      "LOST_ITEM_RECOVERY",
+      "MULTI_STOP_CONFLICT"
+    ],
+    "nextStatus": "WAITING_FOR_RESPONSE",
+    "policyRefs": [],
+    "unverifiedClaims": [
+      {
+        "description": "P-401-A reported leaving documents at the first pickup stop.",
+        "evidenceRefs": [
+          "INC-401"
+        ]
+      },
+      {
+        "description": "P-401-A stated that the other passengers seemed agreeable to returning; no prior messages or structured confirmations established their consent.",
+        "evidenceRefs": [
+          "INC-401"
+        ]
+      }
+    ],
+    "executedActionIds": [],
+    "proposedActionIds": [
+      "2b5e2470-03e8-4e05-85ce-fee082f5d507"
+    ],
+    "missingInformation": [
+      "Structured approval or rejection from P-401-A, P-401-B, P-401-C, and P-401-D."
+    ]
+  },
+  "createdAt": "2026-12-12T17:26:00.000Z",
+  "updatedAt": "2026-12-12T17:29:49.387Z",
+  "resolvedAt": null,
+  "driverOrder": {
+    "id": "TRIP-401",
+    "driverId": "D-401",
+    "vehicleId": "V-D-401",
+    "status": "IN_PROGRESS",
+    "scheduledStartAt": "2026-12-12T17:05:00.000Z",
+    "scheduledEndAt": "2026-12-12T17:45:00.000Z",
+    "createdAt": "2026-12-12T08:05:00.000Z",
+    "updatedAt": "2026-12-12T17:26:11.054Z"
+  },
+  "messages": [
+    {
+      "id": "63043f9d-a2c7-4b96-9ae9-7866d6da6d12",
+      "incidentId": "INC-401",
+      "driverOrderId": "TRIP-401",
+      "actionRequestId": "2b5e2470-03e8-4e05-85ce-fee082f5d507",
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "P-401-A",
+      "recipientRole": "WORKER",
+      "content": "A feasible route update would return to the first pickup stop (STOP-401-1) at an estimated 17:33:38 UTC, then continue to the destination with estimated arrival at 17:38:38 UTC. Please approve or reject this route update.",
+      "kind": "CONFIRMATION_REQUEST",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:29:44.882Z"
+    },
+    {
+      "id": "becc043f-ab37-4584-963d-e3b664d35b73",
+      "incidentId": "INC-401",
+      "driverOrderId": "TRIP-401",
+      "actionRequestId": "2b5e2470-03e8-4e05-85ce-fee082f5d507",
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "P-401-C",
+      "recipientRole": "WORKER",
+      "content": "A feasible route update would return to the first pickup stop (STOP-401-1) at an estimated 17:33:38 UTC, then continue to the destination with estimated arrival at 17:38:38 UTC. Please approve or reject this route update.",
+      "kind": "CONFIRMATION_REQUEST",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:29:44.883Z"
+    },
+    {
+      "id": "ec49e305-8628-48b0-ad1a-e5a2d6b1846c",
+      "incidentId": "INC-401",
+      "driverOrderId": "TRIP-401",
+      "actionRequestId": "2b5e2470-03e8-4e05-85ce-fee082f5d507",
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "P-401-B",
+      "recipientRole": "WORKER",
+      "content": "A feasible route update would return to the first pickup stop (STOP-401-1) at an estimated 17:33:38 UTC, then continue to the destination with estimated arrival at 17:38:38 UTC. Please approve or reject this route update.",
+      "kind": "CONFIRMATION_REQUEST",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:29:44.883Z"
+    },
+    {
+      "id": "17d9da49-cf1e-4d3b-ab4f-2317e189ee54",
+      "incidentId": "INC-401",
+      "driverOrderId": "TRIP-401",
+      "actionRequestId": "2b5e2470-03e8-4e05-85ce-fee082f5d507",
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "P-401-D",
+      "recipientRole": "WORKER",
+      "content": "A feasible route update would return to the first pickup stop (STOP-401-1) at an estimated 17:33:38 UTC, then continue to the destination with estimated arrival at 17:38:38 UTC. Please approve or reject this route update.",
+      "kind": "CONFIRMATION_REQUEST",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:29:44.897Z"
+    }
+  ],
+  "actionRequests": [
+    {
+      "id": "2b5e2470-03e8-4e05-85ce-fee082f5d507",
+      "incidentId": "INC-401",
+      "type": "UPDATE_ROUTE",
+      "status": "PENDING_CONFIRMATION",
+      "payload": {
+        "action": {
+          "type": "UPDATE_ROUTE",
+          "stops": [
+            {
+              "id": "STOP-401-1",
+              "latitude": 50.4501,
+              "sequence": 1,
+              "longitude": 30.5234,
+              "scheduledAt": "2026-12-12T17:05:00.000Z"
+            },
+            {
+              "id": "STOP-401-2",
+              "latitude": 50.455,
+              "sequence": 2,
+              "longitude": 30.53,
+              "scheduledAt": "2026-12-12T17:15:00.000Z"
+            },
+            {
+              "id": "STOP-401-3",
+              "latitude": 50.4501,
+              "sequence": 3,
+              "longitude": 30.55,
+              "scheduledAt": "2026-12-12T17:25:00.000Z"
+            },
+            {
+              "address": "Return waypoint for STOP-401-1",
+              "latitude": 50.4501,
+              "sequence": 4,
+              "longitude": 30.5234,
+              "scheduledAt": "2026-12-12T17:33:38.174Z"
+            },
+            {
+              "id": "STOP-401-4",
+              "latitude": 50.4681,
+              "sequence": 5,
+              "longitude": 30.5234,
+              "scheduledAt": "2026-12-12T17:38:38.174Z"
+            }
+          ],
+          "driverOrderId": "TRIP-401",
+          "completedStopIds": [
+            "STOP-401-1",
+            "STOP-401-2",
+            "STOP-401-3"
+          ]
+        },
+        "version": 1,
+        "optionId": "c853761a-23ec-4cce-a3db-4ec5550148ef",
+        "incidentId": "INC-401",
+        "selectedAt": "2026-12-12T17:29:39.776Z",
+        "constraints": {},
+        "requiredRecipients": [
+          {
+            "id": "P-401-A",
+            "role": "WORKER"
+          },
+          {
+            "id": "P-401-B",
+            "role": "WORKER"
+          },
+          {
+            "id": "P-401-C",
+            "role": "WORKER"
+          },
+          {
+            "id": "P-401-D",
+            "role": "WORKER"
+          }
+        ]
+      },
+      "requiredRecipients": [
+        {
+          "id": "P-401-A",
+          "role": "WORKER"
+        },
+        {
+          "id": "P-401-B",
+          "role": "WORKER"
+        },
+        {
+          "id": "P-401-C",
+          "role": "WORKER"
+        },
+        {
+          "id": "P-401-D",
+          "role": "WORKER"
+        }
+      ],
+      "confirmations": null,
+      "result": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:29:39.786Z",
+      "expiresAt": "2026-12-12T17:44:38.174Z",
+      "executedAt": null
+    }
+  ],
+  "runs": [
+    {
+      "id": "58b278fd-e1aa-4a82-9e10-ba116c62df22",
+      "incidentId": "INC-401",
+      "status": "COMPLETED",
+      "trigger": "MANUAL_RETRY",
+      "model": "gpt-5.6-sol",
+      "inputTokens": 39422,
+      "outputTokens": 1614,
+      "result": {
+        "facts": [
+          {
+            "description": "TRIP-401 is IN_PROGRESS, and all four workers have recorded pickup events.",
+            "evidenceRefs": [
+              "TRIP-401",
+              "E-401-A",
+              "E-401-B",
+              "E-401-C",
+              "E-401-D"
+            ]
+          },
+          {
+            "description": "The backend found a feasible route returning through STOP-401-1 and then continuing to STOP-401-4, with estimated arrival at 17:38:38 UTC.",
+            "evidenceRefs": [
+              "c853761a-23ec-4cce-a3db-4ec5550148ef"
+            ]
+          },
+          {
+            "description": "Route update action 2b5e2470-03e8-4e05-85ce-fee082f5d507 requires confirmation from P-401-A, P-401-B, P-401-C, and P-401-D.",
+            "evidenceRefs": [
+              "2b5e2470-03e8-4e05-85ce-fee082f5d507"
+            ]
+          },
+          {
+            "description": "Confirmation requests were sent to all required workers.",
+            "evidenceRefs": [
+              "63043f9d-a2c7-4b96-9ae9-7866d6da6d12",
+              "ec49e305-8628-48b0-ad1a-e5a2d6b1846c",
+              "becc043f-ab37-4584-963d-e3b664d35b73",
+              "17d9da49-cf1e-4d3b-ab4f-2317e189ee54"
+            ]
+          }
+        ],
+        "summary": "Trip TRIP-401 is in progress. A feasible route update was proposed to return to STOP-401-1 at an estimated 17:33:38 UTC and then reach STOP-401-4 at an estimated 17:38:38 UTC. Structured confirmation requests were sent to all four passengers; the route has not yet been updated.",
+        "categories": [
+          "LOST_ITEM_RECOVERY",
+          "MULTI_STOP_CONFLICT"
+        ],
+        "nextStatus": "WAITING_FOR_RESPONSE",
+        "policyRefs": [],
+        "unverifiedClaims": [
+          {
+            "description": "P-401-A reported leaving documents at the first pickup stop.",
+            "evidenceRefs": [
+              "INC-401"
+            ]
+          },
+          {
+            "description": "P-401-A stated that the other passengers seemed agreeable to returning; no prior messages or structured confirmations established their consent.",
+            "evidenceRefs": [
+              "INC-401"
+            ]
+          }
+        ],
+        "executedActionIds": [],
+        "proposedActionIds": [
+          "2b5e2470-03e8-4e05-85ce-fee082f5d507"
+        ],
+        "missingInformation": [
+          "Structured approval or rejection from P-401-A, P-401-B, P-401-C, and P-401-D."
+        ]
+      },
+      "error": null,
+      "startedAt": "2026-12-12T17:29:29.682Z",
+      "completedAt": "2026-12-12T17:29:49.385Z",
+      "toolExecutions": [
+        {
+          "id": "c4fa8692-ceea-44b2-8987-292ccc2d874e",
+          "agentRunId": "58b278fd-e1aa-4a82-9e10-ba116c62df22",
+          "toolCallId": "call_eda972475db64f1e8383e75d2f06f4b2",
+          "toolName": "get_trip_context",
+          "input": {
+            "include": [
+              "schedule",
+              "driver",
+              "stops",
+              "events"
+            ],
+            "driverOrderId": "TRIP-401"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "id": "TRIP-401",
+              "stops": [
+                {
+                  "id": "STOP-401-1",
+                  "address": "[redacted]",
+                  "latitude": 50.4501,
+                  "sequence": 1,
+                  "longitude": 30.5234,
+                  "scheduledAt": "2026-12-12T17:05:00.000Z",
+                  "driverOrderId": "TRIP-401"
+                },
+                {
+                  "id": "STOP-401-2",
+                  "address": "[redacted]",
+                  "latitude": 50.455,
+                  "sequence": 2,
+                  "longitude": 30.53,
+                  "scheduledAt": "2026-12-12T17:15:00.000Z",
+                  "driverOrderId": "TRIP-401"
+                },
+                {
+                  "id": "STOP-401-3",
+                  "address": "[redacted]",
+                  "latitude": 50.4501,
+                  "sequence": 3,
+                  "longitude": 30.55,
+                  "scheduledAt": "2026-12-12T17:25:00.000Z",
+                  "driverOrderId": "TRIP-401"
+                },
+                {
+                  "id": "STOP-401-4",
+                  "address": "[redacted]",
+                  "latitude": 50.4681,
+                  "sequence": 4,
+                  "longitude": 30.5234,
+                  "scheduledAt": "2026-12-12T17:45:00.000Z",
+                  "driverOrderId": "TRIP-401"
+                }
+              ],
+              "driver": {
+                "id": "D-401",
+                "status": "ACTIVE"
+              },
+              "events": [
+                {
+                  "id": "E-401-A",
+                  "type": "PASSENGER_PICKED_UP",
+                  "itemId": "ITEM-401-A",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-401-1",
+                  "actorId": "D-401",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T17:05:00.000Z",
+                  "driverOrderId": "TRIP-401"
+                },
+                {
+                  "id": "E-401-B",
+                  "type": "PASSENGER_PICKED_UP",
+                  "itemId": "ITEM-401-B",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-401-2",
+                  "actorId": "D-401",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T17:15:00.000Z",
+                  "driverOrderId": "TRIP-401"
+                },
+                {
+                  "id": "E-401-C",
+                  "type": "PASSENGER_PICKED_UP",
+                  "itemId": "ITEM-401-C",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-401-3",
+                  "actorId": "D-401",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T17:25:00.000Z",
+                  "driverOrderId": "TRIP-401"
+                },
+                {
+                  "id": "E-401-D",
+                  "type": "PASSENGER_PICKED_UP",
+                  "itemId": "ITEM-401-D",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-401-3",
+                  "actorId": "D-401",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T17:25:00.000Z",
+                  "driverOrderId": "TRIP-401"
+                }
+              ],
+              "status": "IN_PROGRESS",
+              "schedule": {
+                "endAt": "2026-12-12T17:45:00.000Z",
+                "startAt": "2026-12-12T17:05:00.000Z"
+              }
+            }
+          },
+          "durationMs": 11,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:29:31.136Z"
+        },
+        {
+          "id": "bcaf221f-0752-4666-9e5d-92aad85f6ec3",
+          "agentRunId": "58b278fd-e1aa-4a82-9e10-ba116c62df22",
+          "toolCallId": "call_022a073d8ff44c0b8fce3521f8b89734",
+          "toolName": "get_trip_context",
+          "input": {
+            "include": [
+              "items"
+            ],
+            "driverOrderId": "TRIP-401"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "id": "TRIP-401",
+              "items": [
+                {
+                  "id": "ITEM-401-A",
+                  "order": {
+                    "id": "BK-401-A",
+                    "status": "IN_PROGRESS",
+                    "customerId": "C-DEMO"
+                  },
+                  "status": "PICKED_UP",
+                  "orderId": "BK-401-A",
+                  "workerId": "P-401-A",
+                  "pickupStopId": "STOP-401-1",
+                  "driverOrderId": "TRIP-401",
+                  "dropoffStopId": "STOP-401-4",
+                  "activeWorkerCount": 1,
+                  "plannedWorkerCount": 1
+                },
+                {
+                  "id": "ITEM-401-B",
+                  "order": {
+                    "id": "BK-401-B",
+                    "status": "IN_PROGRESS",
+                    "customerId": "C-DEMO"
+                  },
+                  "status": "PICKED_UP",
+                  "orderId": "BK-401-B",
+                  "workerId": "P-401-B",
+                  "pickupStopId": "STOP-401-2",
+                  "driverOrderId": "TRIP-401",
+                  "dropoffStopId": "STOP-401-4",
+                  "activeWorkerCount": 1,
+                  "plannedWorkerCount": 1
+                },
+                {
+                  "id": "ITEM-401-C",
+                  "order": {
+                    "id": "BK-401-C",
+                    "status": "IN_PROGRESS",
+                    "customerId": "C-DEMO"
+                  },
+                  "status": "PICKED_UP",
+                  "orderId": "BK-401-C",
+                  "workerId": "P-401-C",
+                  "pickupStopId": "STOP-401-3",
+                  "driverOrderId": "TRIP-401",
+                  "dropoffStopId": "STOP-401-4",
+                  "activeWorkerCount": 1,
+                  "plannedWorkerCount": 1
+                },
+                {
+                  "id": "ITEM-401-D",
+                  "order": {
+                    "id": "BK-401-D",
+                    "status": "IN_PROGRESS",
+                    "customerId": "C-DEMO"
+                  },
+                  "status": "PICKED_UP",
+                  "orderId": "BK-401-D",
+                  "workerId": "P-401-D",
+                  "pickupStopId": "STOP-401-3",
+                  "driverOrderId": "TRIP-401",
+                  "dropoffStopId": "STOP-401-4",
+                  "activeWorkerCount": 1,
+                  "plannedWorkerCount": 1
+                }
+              ],
+              "status": "IN_PROGRESS"
+            }
+          },
+          "durationMs": 8,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:29:35.218Z"
+        },
+        {
+          "id": "afb4d095-6510-487c-8cba-79dfecb4be6c",
+          "agentRunId": "58b278fd-e1aa-4a82-9e10-ba116c62df22",
+          "toolCallId": "call_be2906f4759e49fe99d7c8f2ae0240be",
+          "toolName": "search_messages",
+          "input": {
+            "to": "2026-12-12T18:15:00.000Z",
+            "from": "2026-12-12T16:45:00.000Z",
+            "limit": 100,
+            "participantIds": [
+              "P-401-A",
+              "P-401-B",
+              "P-401-C",
+              "P-401-D",
+              "D-401"
+            ]
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "messages": [],
+              "truncated": false
+            }
+          },
+          "durationMs": 5,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:29:36.975Z"
+        },
+        {
+          "id": "4a3e0684-1945-479f-91ab-e6d2c29220b0",
+          "agentRunId": "58b278fd-e1aa-4a82-9e10-ba116c62df22",
+          "toolCallId": "call_52cef98ce4a5453e937cbf8121a581a7",
+          "toolName": "get_resolution_options",
+          "input": {
+            "incidentId": "INC-401",
+            "actionTypes": [
+              "UPDATE_ROUTE"
+            ],
+            "routeRequest": {
+              "returnToStopId": "STOP-401-1"
+            },
+            "driverOrderId": "TRIP-401"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "options": [
+                {
+                  "action": {
+                    "type": "UPDATE_ROUTE",
+                    "stops": [
+                      {
+                        "id": "STOP-401-1",
+                        "latitude": 50.4501,
+                        "sequence": 1,
+                        "longitude": 30.5234,
+                        "scheduledAt": "2026-12-12T17:05:00.000Z"
+                      },
+                      {
+                        "id": "STOP-401-2",
+                        "latitude": 50.455,
+                        "sequence": 2,
+                        "longitude": 30.53,
+                        "scheduledAt": "2026-12-12T17:15:00.000Z"
+                      },
+                      {
+                        "id": "STOP-401-3",
+                        "latitude": 50.4501,
+                        "sequence": 3,
+                        "longitude": 30.55,
+                        "scheduledAt": "2026-12-12T17:25:00.000Z"
+                      },
+                      {
+                        "address": "[redacted]",
+                        "latitude": 50.4501,
+                        "sequence": 4,
+                        "longitude": 30.5234,
+                        "scheduledAt": "2026-12-12T17:33:38.174Z"
+                      },
+                      {
+                        "id": "STOP-401-4",
+                        "latitude": 50.4681,
+                        "sequence": 5,
+                        "longitude": 30.5234,
+                        "scheduledAt": "2026-12-12T17:38:38.174Z"
+                      }
+                    ],
+                    "driverOrderId": "TRIP-401",
+                    "completedStopIds": [
+                      "STOP-401-1",
+                      "STOP-401-2",
+                      "STOP-401-3"
+                    ]
+                  },
+                  "impact": {
+                    "delayMinutes": -6,
+                    "estimatedDistanceMeters": 6120
+                  },
+                  "reasons": [],
+                  "summary": "Return through STOP-401-1, then continue the remaining stops.",
+                  "feasible": true,
+                  "optionId": "c853761a-23ec-4cce-a3db-4ec5550148ef",
+                  "actionType": "UPDATE_ROUTE",
+                  "validUntil": "2026-12-12T17:44:38.174Z",
+                  "optionToken": "[redacted]",
+                  "proposedSchedule": {
+                    "endAt": "2026-12-12T17:38:38.174Z",
+                    "startAt": "2026-12-12T17:05:00.000Z",
+                    "estimatedDurationMinutes": 34
+                  },
+                  "requiresConfirmationFrom": [
+                    {
+                      "id": "P-401-A",
+                      "role": "WORKER"
+                    },
+                    {
+                      "id": "P-401-B",
+                      "role": "WORKER"
+                    },
+                    {
+                      "id": "P-401-C",
+                      "role": "WORKER"
+                    },
+                    {
+                      "id": "P-401-D",
+                      "role": "WORKER"
+                    }
+                  ]
+                }
+              ],
+              "missingInformation": [],
+              "selectedActionRequestId": null
+            }
+          },
+          "durationMs": 12,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:29:38.172Z"
+        },
+        {
+          "id": "b47d9591-66ef-4982-a485-86216edbac6b",
+          "agentRunId": "58b278fd-e1aa-4a82-9e10-ba116c62df22",
+          "toolCallId": "call_caaf4289637d4753bda3f7b93fbf5b57",
+          "toolName": "get_resolution_options",
+          "input": {
+            "incidentId": "INC-401",
+            "driverOrderId": "TRIP-401",
+            "idempotencyKey": "[redacted]",
+            "selectedOptionToken": "[redacted]"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "options": [],
+              "missingInformation": [],
+              "selectedActionRequestId": "2b5e2470-03e8-4e05-85ce-fee082f5d507"
+            }
+          },
+          "durationMs": 14,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:29:39.775Z"
+        },
+        {
+          "id": "657ebc4a-1748-4b3b-9b52-708a229375bd",
+          "agentRunId": "58b278fd-e1aa-4a82-9e10-ba116c62df22",
+          "toolCallId": "call_b80676eae4cd48a5bcdc6da7c58c970c",
+          "toolName": "send_message",
+          "input": {
+            "messages": [
+              {
+                "kind": "CONFIRMATION_REQUEST",
+                "content": "[redacted]",
+                "recipientId": "P-401-A",
+                "driverOrderId": "TRIP-401",
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": "2b5e2470-03e8-4e05-85ce-fee082f5d507"
+              },
+              {
+                "kind": "CONFIRMATION_REQUEST",
+                "content": "[redacted]",
+                "recipientId": "P-401-B",
+                "driverOrderId": "TRIP-401",
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": "2b5e2470-03e8-4e05-85ce-fee082f5d507"
+              },
+              {
+                "kind": "CONFIRMATION_REQUEST",
+                "content": "[redacted]",
+                "recipientId": "P-401-C",
+                "driverOrderId": "TRIP-401",
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": "2b5e2470-03e8-4e05-85ce-fee082f5d507"
+              },
+              {
+                "kind": "CONFIRMATION_REQUEST",
+                "content": "[redacted]",
+                "recipientId": "P-401-D",
+                "driverOrderId": "TRIP-401",
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": "2b5e2470-03e8-4e05-85ce-fee082f5d507"
+              }
+            ],
+            "senderId": "LOGISTICS_AGENT",
+            "incidentId": "INC-401",
+            "senderRole": "AGENT"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "results": [
+                {
+                  "index": 0,
+                  "status": "SENT",
+                  "messageId": "63043f9d-a2c7-4b96-9ae9-7866d6da6d12",
+                  "recipientId": "P-401-A",
+                  "recipientRole": "WORKER"
+                },
+                {
+                  "index": 1,
+                  "status": "SENT",
+                  "messageId": "ec49e305-8628-48b0-ad1a-e5a2d6b1846c",
+                  "recipientId": "P-401-B",
+                  "recipientRole": "WORKER"
+                },
+                {
+                  "index": 2,
+                  "status": "SENT",
+                  "messageId": "becc043f-ab37-4584-963d-e3b664d35b73",
+                  "recipientId": "P-401-C",
+                  "recipientRole": "WORKER"
+                },
+                {
+                  "index": 3,
+                  "status": "SENT",
+                  "messageId": "17d9da49-cf1e-4d3b-ab4f-2317e189ee54",
+                  "recipientId": "P-401-D",
+                  "recipientRole": "WORKER"
+                }
+              ]
+            }
+          },
+          "durationMs": 29,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:29:44.872Z"
+        }
+      ]
+    }
+  ]
+}

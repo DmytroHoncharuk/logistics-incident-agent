@@ -1,0 +1,1350 @@
+{
+  "id": "INC-201",
+  "reporterId": "D-201",
+  "reporterRole": "DRIVER",
+  "driverOrderId": "TRIP-201",
+  "description": "I am stuck in traffic and will not make the pickup scheduled for 2026-12-12 16:19 UTC. I think I will be available around 2026-12-12 16:49 UTC.",
+  "status": "RESOLVED",
+  "categories": [
+    "DRIVER_DELAY"
+  ],
+  "context": null,
+  "resolution": {
+    "facts": [
+      {
+        "description": "TRIP-201 was originally scheduled for pickup at 16:19 UTC and drop-off at 16:54 UTC on December 12, 2026.",
+        "evidenceRefs": [
+          "TRIP-201",
+          "STOP-201-1",
+          "STOP-201-2"
+        ]
+      },
+      {
+        "description": "The system recorded a driver delay report at 15:49 UTC with reported availability at 16:49 UTC.",
+        "evidenceRefs": [
+          "E-201"
+        ]
+      },
+      {
+        "description": "Worker P-201 explicitly approved action request 5e2c39b5-c203-4d48-958f-0cfd7c3942c7.",
+        "evidenceRefs": [
+          "31b6cc44-cc1c-46f2-ada8-9c9b6030a810",
+          "5e2c39b5-c203-4d48-958f-0cfd7c3942c7"
+        ]
+      },
+      {
+        "description": "The approved action was executed, rescheduling pickup to 16:59 UTC and planned destination arrival to 17:34 UTC.",
+        "evidenceRefs": [
+          "5e2c39b5-c203-4d48-958f-0cfd7c3942c7",
+          "TRIP-201"
+        ]
+      },
+      {
+        "description": "Worker P-201 and driver D-201 were notified that the reschedule was applied.",
+        "evidenceRefs": [
+          "5749c518-2dea-4673-916e-978010c4276c",
+          "7bdb9949-00c8-45a8-9159-f1c5d409c0ae"
+        ]
+      },
+      {
+        "description": "No GPS samples were available to independently establish the driver's location or ETA.",
+        "evidenceRefs": [
+          "TRIP-201:gps"
+        ]
+      }
+    ],
+    "summary": "Worker P-201 approved the reschedule. Action request 5e2c39b5-c203-4d48-958f-0cfd7c3942c7 was executed successfully, rescheduling TRIP-201 to 16:59 UTC with planned destination arrival at 17:34 UTC on December 12, 2026. The worker and driver were notified.",
+    "categories": [
+      "DRIVER_DELAY"
+    ],
+    "nextStatus": "RESOLVED",
+    "policyRefs": [],
+    "unverifiedClaims": [
+      {
+        "description": "Driver D-201 stated that traffic caused the delay and estimated availability around 16:49 UTC.",
+        "evidenceRefs": [
+          "INC-201",
+          "E-201"
+        ]
+      }
+    ],
+    "executedActionIds": [
+      "5e2c39b5-c203-4d48-958f-0cfd7c3942c7"
+    ],
+    "proposedActionIds": [],
+    "missingInformation": []
+  },
+  "createdAt": "2026-12-12T15:49:00.000Z",
+  "updatedAt": "2026-12-12T15:54:47.317Z",
+  "resolvedAt": "2026-12-12T15:54:47.316Z",
+  "driverOrder": {
+    "id": "TRIP-201",
+    "driverId": "D-201",
+    "vehicleId": "V-D-201",
+    "status": "SCHEDULED",
+    "scheduledStartAt": "2026-12-12T16:59:00.000Z",
+    "scheduledEndAt": "2026-12-12T17:34:00.000Z",
+    "createdAt": "2026-12-12T05:49:00.000Z",
+    "updatedAt": "2026-12-12T15:54:36.157Z"
+  },
+  "messages": [
+    {
+      "id": "d40d2abd-3700-4e1d-98a9-b64017d19ef5",
+      "incidentId": "INC-201",
+      "driverOrderId": "TRIP-201",
+      "actionRequestId": null,
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "P-201",
+      "recipientRole": "WORKER",
+      "content": "The driver reported traffic and expects to be available around 11:00 instead of the scheduled 10:30 pickup. No reassignment or reschedule option arriving by 11:00 is currently available. Can you wait for an estimated pickup around 11:00? This is an estimate, not a guaranteed arrival time.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T15:31:00.877Z"
+    },
+    {
+      "id": "351b2ba8-2af3-423b-994f-45f4d11e1cd0",
+      "incidentId": "INC-201",
+      "driverOrderId": "TRIP-201",
+      "actionRequestId": "5e2c39b5-c203-4d48-958f-0cfd7c3942c7",
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "P-201",
+      "recipientRole": "WORKER",
+      "content": "Correction: the scheduled pickup for TRIP-201 is 16:19 UTC on December 12, 2026; please disregard the earlier message’s 10:30/11:00 times. The driver reported being delayed and available around 16:49 UTC. A feasible reschedule is available with estimated pickup at 16:59 UTC and estimated destination arrival at 17:34 UTC. Do you APPROVE or REJECT this reschedule? Times are estimates.",
+      "kind": "CONFIRMATION_REQUEST",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T15:50:44.625Z"
+    },
+    {
+      "id": "31b6cc44-cc1c-46f2-ada8-9c9b6030a810",
+      "incidentId": "INC-201",
+      "driverOrderId": null,
+      "actionRequestId": "5e2c39b5-c203-4d48-958f-0cfd7c3942c7",
+      "senderId": "P-201",
+      "senderRole": "WORKER",
+      "recipientId": "LOGISTICS_AGENT",
+      "recipientRole": "AGENT",
+      "content": "I approve the rescheduled pickup at 16:59 UTC.",
+      "kind": "CONFIRMATION_RESPONSE",
+      "confirmation": "APPROVE",
+      "idempotencyKey": null,
+      "createdAt": "2026-12-12T15:54:32.103Z"
+    },
+    {
+      "id": "5749c518-2dea-4673-916e-978010c4276c",
+      "incidentId": "INC-201",
+      "driverOrderId": "TRIP-201",
+      "actionRequestId": "5e2c39b5-c203-4d48-958f-0cfd7c3942c7",
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "P-201",
+      "recipientRole": "WORKER",
+      "content": "The approved reschedule has been applied to TRIP-201. Pickup is now scheduled for 16:59 UTC on December 12, 2026, with planned destination arrival at 17:34 UTC. Arrival time remains an estimate.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T15:54:40.857Z"
+    },
+    {
+      "id": "7bdb9949-00c8-45a8-9159-f1c5d409c0ae",
+      "incidentId": "INC-201",
+      "driverOrderId": "TRIP-201",
+      "actionRequestId": "5e2c39b5-c203-4d48-958f-0cfd7c3942c7",
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "D-201",
+      "recipientRole": "DRIVER",
+      "content": "Worker P-201 approved the reschedule, and it has been applied to TRIP-201. Pickup is now scheduled for 16:59 UTC on December 12, 2026, with planned destination arrival at 17:34 UTC. Arrival time remains an estimate.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T15:54:42.986Z"
+    }
+  ],
+  "actionRequests": [
+    {
+      "id": "5e2c39b5-c203-4d48-958f-0cfd7c3942c7",
+      "incidentId": "INC-201",
+      "type": "RESCHEDULE_TRIP",
+      "status": "EXECUTED",
+      "payload": {
+        "action": {
+          "type": "RESCHEDULE_TRIP",
+          "newStartAt": "2026-12-12T16:59:00.000Z",
+          "driverOrderId": "TRIP-201"
+        },
+        "version": 1,
+        "optionId": "34116c2f-9a33-4a84-b2b7-dc591d20ad22",
+        "incidentId": "INC-201",
+        "selectedAt": "2026-12-12T15:50:41.908Z",
+        "constraints": {},
+        "requiredRecipients": [
+          {
+            "id": "P-201",
+            "role": "WORKER"
+          }
+        ]
+      },
+      "requiredRecipients": [
+        {
+          "id": "P-201",
+          "role": "WORKER"
+        }
+      ],
+      "confirmations": [
+        {
+          "id": "P-201",
+          "role": "WORKER",
+          "decision": "APPROVE",
+          "messageId": "31b6cc44-cc1c-46f2-ada8-9c9b6030a810",
+          "confirmedAt": "2026-12-12T15:54:32.103Z"
+        }
+      ],
+      "result": {
+        "endAt": "2026-12-12T17:34:00.000Z",
+        "startAt": "2026-12-12T16:59:00.000Z",
+        "driverOrderId": "TRIP-201"
+      },
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T15:50:41.916Z",
+      "expiresAt": "2026-12-12T16:05:40.333Z",
+      "executedAt": "2026-12-12T15:54:36.143Z"
+    }
+  ],
+  "runs": [
+    {
+      "id": "013117c5-e669-4c68-89b9-99e0382f11e1",
+      "incidentId": "INC-201",
+      "status": "COMPLETED",
+      "trigger": "MESSAGE_RECEIVED",
+      "model": "gpt-5.6-sol",
+      "inputTokens": 32295,
+      "outputTokens": 1254,
+      "result": {
+        "facts": [
+          {
+            "description": "TRIP-201 was originally scheduled for pickup at 16:19 UTC and drop-off at 16:54 UTC on December 12, 2026.",
+            "evidenceRefs": [
+              "TRIP-201",
+              "STOP-201-1",
+              "STOP-201-2"
+            ]
+          },
+          {
+            "description": "The system recorded a driver delay report at 15:49 UTC with reported availability at 16:49 UTC.",
+            "evidenceRefs": [
+              "E-201"
+            ]
+          },
+          {
+            "description": "Worker P-201 explicitly approved action request 5e2c39b5-c203-4d48-958f-0cfd7c3942c7.",
+            "evidenceRefs": [
+              "31b6cc44-cc1c-46f2-ada8-9c9b6030a810",
+              "5e2c39b5-c203-4d48-958f-0cfd7c3942c7"
+            ]
+          },
+          {
+            "description": "The approved action was executed, rescheduling pickup to 16:59 UTC and planned destination arrival to 17:34 UTC.",
+            "evidenceRefs": [
+              "5e2c39b5-c203-4d48-958f-0cfd7c3942c7",
+              "TRIP-201"
+            ]
+          },
+          {
+            "description": "Worker P-201 and driver D-201 were notified that the reschedule was applied.",
+            "evidenceRefs": [
+              "5749c518-2dea-4673-916e-978010c4276c",
+              "7bdb9949-00c8-45a8-9159-f1c5d409c0ae"
+            ]
+          },
+          {
+            "description": "No GPS samples were available to independently establish the driver's location or ETA.",
+            "evidenceRefs": [
+              "TRIP-201:gps"
+            ]
+          }
+        ],
+        "summary": "Worker P-201 approved the reschedule. Action request 5e2c39b5-c203-4d48-958f-0cfd7c3942c7 was executed successfully, rescheduling TRIP-201 to 16:59 UTC with planned destination arrival at 17:34 UTC on December 12, 2026. The worker and driver were notified.",
+        "categories": [
+          "DRIVER_DELAY"
+        ],
+        "nextStatus": "RESOLVED",
+        "policyRefs": [],
+        "unverifiedClaims": [
+          {
+            "description": "Driver D-201 stated that traffic caused the delay and estimated availability around 16:49 UTC.",
+            "evidenceRefs": [
+              "INC-201",
+              "E-201"
+            ]
+          }
+        ],
+        "executedActionIds": [
+          "5e2c39b5-c203-4d48-958f-0cfd7c3942c7"
+        ],
+        "proposedActionIds": [],
+        "missingInformation": []
+      },
+      "error": null,
+      "startedAt": "2026-12-12T15:54:32.093Z",
+      "completedAt": "2026-12-12T15:54:47.316Z",
+      "toolExecutions": [
+        {
+          "id": "10818a28-89b1-4339-84e2-eeaa3ee9c7f1",
+          "agentRunId": "013117c5-e669-4c68-89b9-99e0382f11e1",
+          "toolCallId": "call_54adce9dffdb4b63bd7019811aa06adc",
+          "toolName": "get_trip_context",
+          "input": {
+            "driverOrderId": "TRIP-201"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "id": "TRIP-201",
+              "gps": {
+                "targets": [
+                  {
+                    "targetId": "STOP-201-1",
+                    "eventDistances": [],
+                    "lastObservedAt": null,
+                    "firstObservedAt": null,
+                    "nearestSampleId": null,
+                    "presenceEvidence": "NONE",
+                    "nearestDistanceMeters": null,
+                    "samplesWithinGeofence": 0,
+                    "observedWithinGeofence": false,
+                    "observedPresenceDurationSeconds": null
+                  },
+                  {
+                    "targetId": "STOP-201-2",
+                    "eventDistances": [],
+                    "lastObservedAt": null,
+                    "firstObservedAt": null,
+                    "nearestSampleId": null,
+                    "presenceEvidence": "NONE",
+                    "nearestDistanceMeters": null,
+                    "samplesWithinGeofence": 0,
+                    "observedWithinGeofence": false,
+                    "observedPresenceDurationSeconds": null
+                  }
+                ],
+                "coverage": "NONE",
+                "limitations": [
+                  "GPS samples do not prove continuous presence, passenger presence or conversation content. Observed durations are estimates between consecutive samples.",
+                  "GPS does not continuously cover the relevant observation period."
+                ],
+                "sampleCount": 0,
+                "lastRecordedAt": null,
+                "firstRecordedAt": null,
+                "maximumGapSeconds": null,
+                "observationPeriod": {
+                  "endAt": "2026-12-12T16:54:00.000Z",
+                  "startAt": "2026-12-12T15:49:00.000Z",
+                  "boundaryCovered": false,
+                  "durationSeconds": 3900
+                },
+                "usableSampleCount": 0,
+                "totalObservedDistanceMeters": 0
+              },
+              "items": [
+                {
+                  "id": "ITEM-201",
+                  "order": {
+                    "id": "BK-201",
+                    "status": "CONFIRMED",
+                    "payments": [],
+                    "customerId": "C-DEMO"
+                  },
+                  "status": "SCHEDULED",
+                  "orderId": "BK-201",
+                  "workerId": "P-201",
+                  "pickupStopId": "STOP-201-1",
+                  "driverOrderId": "TRIP-201",
+                  "dropoffStopId": "STOP-201-2",
+                  "activeWorkerCount": 1,
+                  "plannedWorkerCount": 1
+                }
+              ],
+              "stops": [
+                {
+                  "id": "STOP-201-1",
+                  "address": "[redacted]",
+                  "latitude": 50.4681,
+                  "sequence": 1,
+                  "longitude": 30.5234,
+                  "scheduledAt": "2026-12-12T16:19:00.000Z",
+                  "driverOrderId": "TRIP-201"
+                },
+                {
+                  "id": "STOP-201-2",
+                  "address": "[redacted]",
+                  "latitude": 50.4501,
+                  "sequence": 2,
+                  "longitude": 30.55,
+                  "scheduledAt": "2026-12-12T16:54:00.000Z",
+                  "driverOrderId": "TRIP-201"
+                }
+              ],
+              "driver": {
+                "id": "D-201",
+                "status": "ACTIVE"
+              },
+              "events": [
+                {
+                  "id": "E-201",
+                  "type": "DRIVER_DELAY_REPORTED",
+                  "itemId": null,
+                  "source": "DRIVER_APP",
+                  "stopId": null,
+                  "actorId": "D-201",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T15:49:00.000Z",
+                  "driverOrderId": "TRIP-201"
+                }
+              ],
+              "status": "SCHEDULED",
+              "vehicle": {
+                "id": "V-D-201",
+                "capacity": 6,
+                "plateNumber": "[redacted]"
+              },
+              "schedule": {
+                "endAt": "2026-12-12T16:54:00.000Z",
+                "startAt": "2026-12-12T16:19:00.000Z"
+              }
+            }
+          },
+          "durationMs": 8,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T15:54:34.955Z"
+        },
+        {
+          "id": "f3ac2a4f-f36e-4684-a44e-1dbb4bfb4ca7",
+          "agentRunId": "013117c5-e669-4c68-89b9-99e0382f11e1",
+          "toolCallId": "call_d8bc302f1d19430d89089fafc9f2be23",
+          "toolName": "execute_trip_action",
+          "input": {
+            "actionRequestId": "5e2c39b5-c203-4d48-958f-0cfd7c3942c7"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "result": {
+                "endAt": "2026-12-12T17:34:00.000Z",
+                "startAt": "2026-12-12T16:59:00.000Z",
+                "driverOrderId": "TRIP-201"
+              },
+              "status": "EXECUTED",
+              "actionRequestId": "5e2c39b5-c203-4d48-958f-0cfd7c3942c7",
+              "idempotentReplay": false
+            }
+          },
+          "durationMs": 26,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T15:54:36.140Z"
+        },
+        {
+          "id": "3bba4e8e-9580-49d9-91e8-8480c9e501e8",
+          "agentRunId": "013117c5-e669-4c68-89b9-99e0382f11e1",
+          "toolCallId": "call_63a4ee103a174fb4b14b195d3348d461",
+          "toolName": "send_message",
+          "input": {
+            "kind": "TEXT",
+            "content": "[redacted]",
+            "senderId": "LOGISTICS_AGENT",
+            "incidentId": "INC-201",
+            "senderRole": "AGENT",
+            "recipientId": "P-201",
+            "driverOrderId": "TRIP-201",
+            "recipientRole": "WORKER",
+            "idempotencyKey": "[redacted]",
+            "actionRequestId": "5e2c39b5-c203-4d48-958f-0cfd7c3942c7"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "message": {
+                "id": "5749c518-2dea-4673-916e-978010c4276c",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T15:54:40.857Z",
+                "incidentId": "INC-201",
+                "senderRole": "AGENT",
+                "recipientId": "P-201",
+                "confirmation": null,
+                "driverOrderId": "TRIP-201",
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": "5e2c39b5-c203-4d48-958f-0cfd7c3942c7"
+              },
+              "idempotentReplay": false
+            }
+          },
+          "durationMs": 8,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T15:54:40.851Z"
+        },
+        {
+          "id": "361367fc-2570-460c-899e-cce98d73757b",
+          "agentRunId": "013117c5-e669-4c68-89b9-99e0382f11e1",
+          "toolCallId": "call_fba6ecf28b9a4217a5e9580671fbd78f",
+          "toolName": "send_message",
+          "input": {
+            "kind": "TEXT",
+            "content": "[redacted]",
+            "senderId": "LOGISTICS_AGENT",
+            "incidentId": "INC-201",
+            "senderRole": "AGENT",
+            "recipientId": "D-201",
+            "driverOrderId": "TRIP-201",
+            "recipientRole": "DRIVER",
+            "idempotencyKey": "[redacted]",
+            "actionRequestId": "5e2c39b5-c203-4d48-958f-0cfd7c3942c7"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "message": {
+                "id": "7bdb9949-00c8-45a8-9159-f1c5d409c0ae",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T15:54:42.986Z",
+                "incidentId": "INC-201",
+                "senderRole": "AGENT",
+                "recipientId": "D-201",
+                "confirmation": null,
+                "driverOrderId": "TRIP-201",
+                "recipientRole": "DRIVER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": "5e2c39b5-c203-4d48-958f-0cfd7c3942c7"
+              },
+              "idempotentReplay": false
+            }
+          },
+          "durationMs": 8,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T15:54:42.980Z"
+        }
+      ]
+    },
+    {
+      "id": "ba057638-d242-4d2b-a4d8-446386f1aee3",
+      "incidentId": "INC-201",
+      "status": "COMPLETED",
+      "trigger": "MANUAL_RETRY",
+      "model": "gpt-5.6-sol",
+      "inputTokens": 34816,
+      "outputTokens": 1413,
+      "result": {
+        "facts": [
+          {
+            "description": "TRIP-201 remains scheduled, with pickup at STOP-201-1 at 2026-12-12T16:19:00.000Z and drop-off at STOP-201-2 at 2026-12-12T16:54:00.000Z.",
+            "evidenceRefs": [
+              "TRIP-201",
+              "STOP-201-1",
+              "STOP-201-2"
+            ]
+          },
+          {
+            "description": "The system recorded a driver delay report at 2026-12-12T15:49:00.000Z with reported availability at 2026-12-12T16:49:00.000Z.",
+            "evidenceRefs": [
+              "E-201"
+            ]
+          },
+          {
+            "description": "No GPS samples are available to independently establish the driver's location or ETA.",
+            "evidenceRefs": [
+              "TRIP-201:gps"
+            ]
+          },
+          {
+            "description": "A feasible reschedule option was selected with estimated pickup at 2026-12-12T16:59:00.000Z and estimated destination arrival at 2026-12-12T17:34:00.000Z.",
+            "evidenceRefs": [
+              "34116c2f-9a33-4a84-b2b7-dc591d20ad22",
+              "5e2c39b5-c203-4d48-958f-0cfd7c3942c7"
+            ]
+          },
+          {
+            "description": "Worker P-201 was sent corrected trip times and asked to approve or reject the selected reschedule.",
+            "evidenceRefs": [
+              "351b2ba8-2af3-423b-994f-45f4d11e1cd0",
+              "5e2c39b5-c203-4d48-958f-0cfd7c3942c7"
+            ]
+          }
+        ],
+        "summary": "TRIP-201 is scheduled for pickup at 16:19 UTC on December 12, 2026. Driver D-201 reported traffic and expected availability around 16:49 UTC. The earliest feasible option was selected: estimated pickup at 16:59 UTC and destination arrival at 17:34 UTC. Worker P-201 received a correction to the earlier inaccurate timing message and a structured confirmation request. Action request 5e2c39b5-c203-4d48-958f-0cfd7c3942c7 is proposed and awaiting the worker’s APPROVE or REJECT response.",
+        "categories": [
+          "DRIVER_DELAY"
+        ],
+        "nextStatus": "WAITING_FOR_RESPONSE",
+        "policyRefs": [],
+        "unverifiedClaims": [
+          {
+            "description": "Driver D-201 claims traffic is causing the delay and estimates being available around 16:49 UTC.",
+            "evidenceRefs": [
+              "INC-201",
+              "E-201"
+            ]
+          }
+        ],
+        "executedActionIds": [],
+        "proposedActionIds": [
+          "5e2c39b5-c203-4d48-958f-0cfd7c3942c7"
+        ],
+        "missingInformation": [
+          "Worker P-201's structured APPROVE or REJECT response for action request 5e2c39b5-c203-4d48-958f-0cfd7c3942c7.",
+          "The driver's independently verified location and ETA; GPS coverage is unavailable.",
+          "Worker P-201's latest acceptable destination-arrival time, if arrival by a specific deadline is required."
+        ]
+      },
+      "error": null,
+      "startedAt": "2026-12-12T15:50:32.352Z",
+      "completedAt": "2026-12-12T15:50:49.974Z",
+      "toolExecutions": [
+        {
+          "id": "88181a4a-75c1-44ba-a0f0-605f7173f543",
+          "agentRunId": "ba057638-d242-4d2b-a4d8-446386f1aee3",
+          "toolCallId": "call_b9af441391724d3195af61c1a9f759d1",
+          "toolName": "get_trip_context",
+          "input": {
+            "driverOrderId": "TRIP-201"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "id": "TRIP-201",
+              "gps": {
+                "targets": [
+                  {
+                    "targetId": "STOP-201-1",
+                    "eventDistances": [],
+                    "lastObservedAt": null,
+                    "firstObservedAt": null,
+                    "nearestSampleId": null,
+                    "presenceEvidence": "NONE",
+                    "nearestDistanceMeters": null,
+                    "samplesWithinGeofence": 0,
+                    "observedWithinGeofence": false,
+                    "observedPresenceDurationSeconds": null
+                  },
+                  {
+                    "targetId": "STOP-201-2",
+                    "eventDistances": [],
+                    "lastObservedAt": null,
+                    "firstObservedAt": null,
+                    "nearestSampleId": null,
+                    "presenceEvidence": "NONE",
+                    "nearestDistanceMeters": null,
+                    "samplesWithinGeofence": 0,
+                    "observedWithinGeofence": false,
+                    "observedPresenceDurationSeconds": null
+                  }
+                ],
+                "coverage": "NONE",
+                "limitations": [
+                  "GPS samples do not prove continuous presence, passenger presence or conversation content. Observed durations are estimates between consecutive samples.",
+                  "GPS does not continuously cover the relevant observation period."
+                ],
+                "sampleCount": 0,
+                "lastRecordedAt": null,
+                "firstRecordedAt": null,
+                "maximumGapSeconds": null,
+                "observationPeriod": {
+                  "endAt": "2026-12-12T16:54:00.000Z",
+                  "startAt": "2026-12-12T15:49:00.000Z",
+                  "boundaryCovered": false,
+                  "durationSeconds": 3900
+                },
+                "usableSampleCount": 0,
+                "totalObservedDistanceMeters": 0
+              },
+              "items": [
+                {
+                  "id": "ITEM-201",
+                  "order": {
+                    "id": "BK-201",
+                    "status": "CONFIRMED",
+                    "payments": [],
+                    "customerId": "C-DEMO"
+                  },
+                  "status": "SCHEDULED",
+                  "orderId": "BK-201",
+                  "workerId": "P-201",
+                  "pickupStopId": "STOP-201-1",
+                  "driverOrderId": "TRIP-201",
+                  "dropoffStopId": "STOP-201-2",
+                  "activeWorkerCount": 1,
+                  "plannedWorkerCount": 1
+                }
+              ],
+              "stops": [
+                {
+                  "id": "STOP-201-1",
+                  "address": "[redacted]",
+                  "latitude": 50.4681,
+                  "sequence": 1,
+                  "longitude": 30.5234,
+                  "scheduledAt": "2026-12-12T16:19:00.000Z",
+                  "driverOrderId": "TRIP-201"
+                },
+                {
+                  "id": "STOP-201-2",
+                  "address": "[redacted]",
+                  "latitude": 50.4501,
+                  "sequence": 2,
+                  "longitude": 30.55,
+                  "scheduledAt": "2026-12-12T16:54:00.000Z",
+                  "driverOrderId": "TRIP-201"
+                }
+              ],
+              "driver": {
+                "id": "D-201",
+                "status": "ACTIVE"
+              },
+              "events": [
+                {
+                  "id": "E-201",
+                  "type": "DRIVER_DELAY_REPORTED",
+                  "itemId": null,
+                  "source": "DRIVER_APP",
+                  "stopId": null,
+                  "actorId": "D-201",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T15:49:00.000Z",
+                  "driverOrderId": "TRIP-201"
+                }
+              ],
+              "status": "SCHEDULED",
+              "vehicle": {
+                "id": "V-D-201",
+                "capacity": 6,
+                "plateNumber": "[redacted]"
+              },
+              "schedule": {
+                "endAt": "2026-12-12T16:54:00.000Z",
+                "startAt": "2026-12-12T16:19:00.000Z"
+              }
+            }
+          },
+          "durationMs": 20,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T15:50:35.876Z"
+        },
+        {
+          "id": "968cccc0-9232-46ef-8d6c-f38fc3412664",
+          "agentRunId": "ba057638-d242-4d2b-a4d8-446386f1aee3",
+          "toolCallId": "call_e1db2fd8992845d68a4c2e50323c6bd4",
+          "toolName": "search_messages",
+          "input": {
+            "to": "2026-12-12T17:30:00.000Z",
+            "from": "2026-12-12T15:00:00.000Z",
+            "limit": 100,
+            "driverOrderId": "TRIP-201"
+          },
+          "output": {
+            "ok": true,
+            "data": [
+              {
+                "id": "d40d2abd-3700-4e1d-98a9-b64017d19ef5",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T15:31:00.877Z",
+                "incidentId": "INC-201",
+                "senderRole": "AGENT",
+                "recipientId": "P-201",
+                "confirmation": null,
+                "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                "driverOrderId": "TRIP-201",
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null,
+                "evidenceClassification": "PARTICIPANT_STATEMENT"
+              }
+            ]
+          },
+          "durationMs": 6,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T15:50:38.193Z"
+        },
+        {
+          "id": "9a40c1cf-da6b-49b9-926e-4037b8d804c4",
+          "agentRunId": "ba057638-d242-4d2b-a4d8-446386f1aee3",
+          "toolCallId": "call_abdf7ad9d91a491994ab07ffe2311ebd",
+          "toolName": "get_resolution_options",
+          "input": {
+            "incidentId": "INC-201",
+            "actionTypes": [
+              "RESCHEDULE_TRIP",
+              "REASSIGN_DRIVER"
+            ],
+            "driverOrderId": "TRIP-201"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "options": [
+                {
+                  "action": {
+                    "type": "RESCHEDULE_TRIP",
+                    "newStartAt": "2026-12-12T16:59:00.000Z",
+                    "driverOrderId": "TRIP-201"
+                  },
+                  "impact": {
+                    "delayMinutes": 40
+                  },
+                  "reasons": [],
+                  "summary": "Reschedule to 2026-12-12T16:59:00.000Z.",
+                  "feasible": true,
+                  "optionId": "34116c2f-9a33-4a84-b2b7-dc591d20ad22",
+                  "actionType": "RESCHEDULE_TRIP",
+                  "validUntil": "2026-12-12T16:05:40.333Z",
+                  "optionToken": "[redacted]",
+                  "proposedSchedule": {
+                    "endAt": "2026-12-12T17:34:00.000Z",
+                    "startAt": "2026-12-12T16:59:00.000Z",
+                    "estimatedDurationMinutes": 35
+                  },
+                  "requiresConfirmationFrom": [
+                    {
+                      "id": "P-201",
+                      "role": "WORKER"
+                    }
+                  ]
+                },
+                {
+                  "action": {
+                    "type": "RESCHEDULE_TRIP",
+                    "newStartAt": "2026-12-12T17:14:00.000Z",
+                    "driverOrderId": "TRIP-201"
+                  },
+                  "impact": {
+                    "delayMinutes": 55
+                  },
+                  "reasons": [],
+                  "summary": "Reschedule to 2026-12-12T17:14:00.000Z.",
+                  "feasible": true,
+                  "optionId": "337363b7-9a5e-4b87-ac5c-8cac2cf87e43",
+                  "actionType": "RESCHEDULE_TRIP",
+                  "validUntil": "2026-12-12T16:05:40.333Z",
+                  "optionToken": "[redacted]",
+                  "proposedSchedule": {
+                    "endAt": "2026-12-12T17:49:00.000Z",
+                    "startAt": "2026-12-12T17:14:00.000Z",
+                    "estimatedDurationMinutes": 35
+                  },
+                  "requiresConfirmationFrom": [
+                    {
+                      "id": "P-201",
+                      "role": "WORKER"
+                    }
+                  ]
+                },
+                {
+                  "action": {
+                    "type": "RESCHEDULE_TRIP",
+                    "newStartAt": "2026-12-12T17:29:00.000Z",
+                    "driverOrderId": "TRIP-201"
+                  },
+                  "impact": {
+                    "delayMinutes": 70
+                  },
+                  "reasons": [],
+                  "summary": "Reschedule to 2026-12-12T17:29:00.000Z.",
+                  "feasible": true,
+                  "optionId": "12125037-f7ea-404f-9b92-7690ae01bef1",
+                  "actionType": "RESCHEDULE_TRIP",
+                  "validUntil": "2026-12-12T16:05:40.333Z",
+                  "optionToken": "[redacted]",
+                  "proposedSchedule": {
+                    "endAt": "2026-12-12T18:04:00.000Z",
+                    "startAt": "2026-12-12T17:29:00.000Z",
+                    "estimatedDurationMinutes": 35
+                  },
+                  "requiresConfirmationFrom": [
+                    {
+                      "id": "P-201",
+                      "role": "WORKER"
+                    }
+                  ]
+                }
+              ],
+              "missingInformation": [],
+              "selectedActionRequestId": null
+            }
+          },
+          "durationMs": 45,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T15:50:40.331Z"
+        },
+        {
+          "id": "169a2782-0165-46a3-be34-94ec5ede64f5",
+          "agentRunId": "ba057638-d242-4d2b-a4d8-446386f1aee3",
+          "toolCallId": "call_f51ebe28014445b2863448304b76085a",
+          "toolName": "get_resolution_options",
+          "input": {
+            "incidentId": "INC-201",
+            "driverOrderId": "TRIP-201",
+            "idempotencyKey": "[redacted]",
+            "selectedOptionToken": "[redacted]"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "options": [],
+              "missingInformation": [],
+              "selectedActionRequestId": "5e2c39b5-c203-4d48-958f-0cfd7c3942c7"
+            }
+          },
+          "durationMs": 14,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T15:50:41.906Z"
+        },
+        {
+          "id": "855fe6de-ef56-4c44-a059-db1696570c25",
+          "agentRunId": "ba057638-d242-4d2b-a4d8-446386f1aee3",
+          "toolCallId": "call_4b4bc1ea8ad447c6b77beaa6ec322e4f",
+          "toolName": "send_message",
+          "input": {
+            "kind": "CONFIRMATION_REQUEST",
+            "content": "[redacted]",
+            "senderId": "LOGISTICS_AGENT",
+            "incidentId": "INC-201",
+            "senderRole": "AGENT",
+            "recipientId": "P-201",
+            "driverOrderId": "TRIP-201",
+            "recipientRole": "WORKER",
+            "idempotencyKey": "[redacted]",
+            "actionRequestId": "5e2c39b5-c203-4d48-958f-0cfd7c3942c7"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "message": {
+                "id": "351b2ba8-2af3-423b-994f-45f4d11e1cd0",
+                "kind": "CONFIRMATION_REQUEST",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T15:50:44.625Z",
+                "incidentId": "INC-201",
+                "senderRole": "AGENT",
+                "recipientId": "P-201",
+                "confirmation": null,
+                "driverOrderId": "TRIP-201",
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": "5e2c39b5-c203-4d48-958f-0cfd7c3942c7"
+              },
+              "idempotentReplay": false
+            }
+          },
+          "durationMs": 15,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T15:50:44.613Z"
+        }
+      ]
+    },
+    {
+      "id": "904323eb-0e45-4670-bc0c-15ffd5eeb702",
+      "incidentId": "INC-201",
+      "status": "COMPLETED",
+      "trigger": "MANUAL_RETRY",
+      "model": "gpt-5.6-sol",
+      "inputTokens": 23627,
+      "outputTokens": 967,
+      "result": {
+        "facts": [
+          {
+            "description": "TRIP-201 is scheduled to start at 10:30 on December 10, 2026, with worker P-201 scheduled for pickup at STOP-201-1.",
+            "evidenceRefs": [
+              "TRIP-201",
+              "STOP-201-1",
+              "ITEM-201"
+            ]
+          },
+          {
+            "description": "The system recorded a driver delay report at 10:00 with reported availability at 11:00.",
+            "evidenceRefs": [
+              "E-201"
+            ]
+          },
+          {
+            "description": "There is no GPS coverage available to independently establish the driver's location or ETA.",
+            "evidenceRefs": [
+              "TRIP-201:gps"
+            ]
+          },
+          {
+            "description": "No feasible reassignment or reschedule option met the 11:00 latest-arrival constraint.",
+            "evidenceRefs": [
+              "INC-201:resolution-options:latestArrivalAt=2026-12-10T11:00:00.000Z"
+            ]
+          },
+          {
+            "description": "The worker was notified of the delay and asked whether they can wait until approximately 11:00.",
+            "evidenceRefs": [
+              "d40d2abd-3700-4e1d-98a9-b64017d19ef5"
+            ]
+          }
+        ],
+        "summary": "Driver reported a likely delay from the scheduled 10:30 pickup until approximately 11:00. No feasible reassignment or reschedule option meeting an 11:00 latest-arrival constraint was available. The affected worker was notified and asked whether they can wait for the estimated 11:00 pickup.",
+        "categories": [
+          "DRIVER_DELAY"
+        ],
+        "nextStatus": "WAITING_FOR_RESPONSE",
+        "policyRefs": [],
+        "unverifiedClaims": [
+          {
+            "description": "The driver claims traffic is causing the delay and estimates being available around 11:00.",
+            "evidenceRefs": [
+              "INC-201",
+              "E-201"
+            ]
+          }
+        ],
+        "executedActionIds": [],
+        "proposedActionIds": [],
+        "missingInformation": [
+          "Worker P-201's response on whether they can wait for the delayed pickup.",
+          "The driver's updated location and ETA, because no GPS samples are available."
+        ]
+      },
+      "error": null,
+      "startedAt": "2026-12-12T15:30:48.641Z",
+      "completedAt": "2026-12-12T15:31:05.994Z",
+      "toolExecutions": [
+        {
+          "id": "7d187e45-10fd-4723-9071-ef9ad882f4af",
+          "agentRunId": "904323eb-0e45-4670-bc0c-15ffd5eeb702",
+          "toolCallId": "call_c395156fc5b34f2daad351bbf42eead6",
+          "toolName": "get_trip_context",
+          "input": {
+            "driverOrderId": "TRIP-201"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "id": "TRIP-201",
+              "gps": {
+                "targets": [
+                  {
+                    "targetId": "STOP-201-1",
+                    "eventDistances": [],
+                    "lastObservedAt": null,
+                    "firstObservedAt": null,
+                    "nearestSampleId": null,
+                    "presenceEvidence": "NONE",
+                    "nearestDistanceMeters": null,
+                    "samplesWithinGeofence": 0,
+                    "observedWithinGeofence": false,
+                    "observedPresenceDurationSeconds": null
+                  },
+                  {
+                    "targetId": "STOP-201-2",
+                    "eventDistances": [],
+                    "lastObservedAt": null,
+                    "firstObservedAt": null,
+                    "nearestSampleId": null,
+                    "presenceEvidence": "NONE",
+                    "nearestDistanceMeters": null,
+                    "samplesWithinGeofence": 0,
+                    "observedWithinGeofence": false,
+                    "observedPresenceDurationSeconds": null
+                  }
+                ],
+                "coverage": "NONE",
+                "limitations": [
+                  "GPS samples do not prove continuous presence, passenger presence or conversation content. Observed durations are estimates between consecutive samples.",
+                  "GPS does not continuously cover the relevant observation period."
+                ],
+                "sampleCount": 0,
+                "lastRecordedAt": null,
+                "firstRecordedAt": null,
+                "maximumGapSeconds": null,
+                "observationPeriod": {
+                  "endAt": "2026-12-10T11:05:00.000Z",
+                  "startAt": "2026-12-10T10:00:00.000Z",
+                  "boundaryCovered": false,
+                  "durationSeconds": 3900
+                },
+                "usableSampleCount": 0,
+                "totalObservedDistanceMeters": 0
+              },
+              "items": [
+                {
+                  "id": "ITEM-201",
+                  "order": {
+                    "id": "BK-201",
+                    "status": "CONFIRMED",
+                    "payments": [],
+                    "customerId": "C-DEMO"
+                  },
+                  "status": "SCHEDULED",
+                  "orderId": "BK-201",
+                  "workerId": "P-201",
+                  "pickupStopId": "STOP-201-1",
+                  "driverOrderId": "TRIP-201",
+                  "dropoffStopId": "STOP-201-2",
+                  "activeWorkerCount": 1,
+                  "plannedWorkerCount": 1
+                }
+              ],
+              "stops": [
+                {
+                  "id": "STOP-201-1",
+                  "address": "[redacted]",
+                  "latitude": 50.4681,
+                  "sequence": 1,
+                  "longitude": 30.5234,
+                  "scheduledAt": "2026-12-10T10:30:00.000Z",
+                  "driverOrderId": "TRIP-201"
+                },
+                {
+                  "id": "STOP-201-2",
+                  "address": "[redacted]",
+                  "latitude": 50.4501,
+                  "sequence": 2,
+                  "longitude": 30.55,
+                  "scheduledAt": "2026-12-10T11:05:00.000Z",
+                  "driverOrderId": "TRIP-201"
+                }
+              ],
+              "driver": {
+                "id": "D-201",
+                "status": "ACTIVE"
+              },
+              "events": [
+                {
+                  "id": "E-201",
+                  "type": "DRIVER_DELAY_REPORTED",
+                  "itemId": null,
+                  "source": "DRIVER_APP",
+                  "stopId": null,
+                  "actorId": "D-201",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-10T10:00:00.000Z",
+                  "driverOrderId": "TRIP-201"
+                }
+              ],
+              "status": "SCHEDULED",
+              "vehicle": {
+                "id": "V-D-201",
+                "capacity": 6,
+                "plateNumber": "[redacted]"
+              },
+              "schedule": {
+                "endAt": "2026-12-10T11:05:00.000Z",
+                "startAt": "2026-12-10T10:30:00.000Z"
+              }
+            }
+          },
+          "durationMs": 22,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T15:30:51.635Z"
+        },
+        {
+          "id": "c1a9fc35-335b-40be-911e-34c5ddbe24aa",
+          "agentRunId": "904323eb-0e45-4670-bc0c-15ffd5eeb702",
+          "toolCallId": "call_fc2fc19a9966426e929dc6f8b4810ac2",
+          "toolName": "get_resolution_options",
+          "input": {
+            "incidentId": "INC-201",
+            "actionTypes": [
+              "REASSIGN_DRIVER",
+              "RESCHEDULE_TRIP"
+            ],
+            "constraints": {
+              "latestArrivalAt": "2026-12-10T11:00:00.000Z"
+            },
+            "driverOrderId": "TRIP-201"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "options": [],
+              "missingInformation": [
+                "No feasible alternative matches the current state and constraints."
+              ],
+              "selectedActionRequestId": null
+            }
+          },
+          "durationMs": 47,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T15:30:53.574Z"
+        },
+        {
+          "id": "f30c5cae-1510-4b6f-9d4b-3103cdb94e23",
+          "agentRunId": "904323eb-0e45-4670-bc0c-15ffd5eeb702",
+          "toolCallId": "call_ed16476988c94b3f861b944f20bf0a0a",
+          "toolName": "get_resolution_options",
+          "input": {
+            "incidentId": "INC-201",
+            "actionTypes": [
+              "REASSIGN_DRIVER",
+              "RESCHEDULE_TRIP"
+            ],
+            "driverOrderId": "TRIP-201"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "options": [
+                {
+                  "action": {
+                    "type": "RESCHEDULE_TRIP",
+                    "newStartAt": "2026-12-12T15:31:55.190Z",
+                    "driverOrderId": "TRIP-201"
+                  },
+                  "impact": {
+                    "delayMinutes": 3182
+                  },
+                  "reasons": [],
+                  "summary": "Reschedule to 2026-12-12T15:31:55.190Z.",
+                  "feasible": true,
+                  "optionId": "d34282eb-200e-4432-8db4-dbe7c1334a21",
+                  "actionType": "RESCHEDULE_TRIP",
+                  "validUntil": "2026-12-12T15:45:55.190Z",
+                  "optionToken": "[redacted]",
+                  "proposedSchedule": {
+                    "endAt": "2026-12-12T16:06:55.190Z",
+                    "startAt": "2026-12-12T15:31:55.190Z",
+                    "estimatedDurationMinutes": 35
+                  },
+                  "requiresConfirmationFrom": [
+                    {
+                      "id": "P-201",
+                      "role": "WORKER"
+                    }
+                  ]
+                },
+                {
+                  "action": {
+                    "type": "RESCHEDULE_TRIP",
+                    "newStartAt": "2026-12-12T15:46:55.190Z",
+                    "driverOrderId": "TRIP-201"
+                  },
+                  "impact": {
+                    "delayMinutes": 3197
+                  },
+                  "reasons": [],
+                  "summary": "Reschedule to 2026-12-12T15:46:55.190Z.",
+                  "feasible": true,
+                  "optionId": "1058b500-c582-444e-9596-558e3c510fd1",
+                  "actionType": "RESCHEDULE_TRIP",
+                  "validUntil": "2026-12-12T15:45:55.190Z",
+                  "optionToken": "[redacted]",
+                  "proposedSchedule": {
+                    "endAt": "2026-12-12T16:21:55.190Z",
+                    "startAt": "2026-12-12T15:46:55.190Z",
+                    "estimatedDurationMinutes": 35
+                  },
+                  "requiresConfirmationFrom": [
+                    {
+                      "id": "P-201",
+                      "role": "WORKER"
+                    }
+                  ]
+                },
+                {
+                  "action": {
+                    "type": "RESCHEDULE_TRIP",
+                    "newStartAt": "2026-12-12T16:01:55.190Z",
+                    "driverOrderId": "TRIP-201"
+                  },
+                  "impact": {
+                    "delayMinutes": 3212
+                  },
+                  "reasons": [],
+                  "summary": "Reschedule to 2026-12-12T16:01:55.190Z.",
+                  "feasible": true,
+                  "optionId": "8aad94bc-d644-4259-aaae-ada6c2e6420a",
+                  "actionType": "RESCHEDULE_TRIP",
+                  "validUntil": "2026-12-12T15:45:55.190Z",
+                  "optionToken": "[redacted]",
+                  "proposedSchedule": {
+                    "endAt": "2026-12-12T16:36:55.190Z",
+                    "startAt": "2026-12-12T16:01:55.190Z",
+                    "estimatedDurationMinutes": 35
+                  },
+                  "requiresConfirmationFrom": [
+                    {
+                      "id": "P-201",
+                      "role": "WORKER"
+                    }
+                  ]
+                }
+              ],
+              "missingInformation": [],
+              "selectedActionRequestId": null
+            }
+          },
+          "durationMs": 39,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T15:30:55.188Z"
+        },
+        {
+          "id": "770b18a5-d4a4-4d07-8ef7-846a8140fad6",
+          "agentRunId": "904323eb-0e45-4670-bc0c-15ffd5eeb702",
+          "toolCallId": "call_4ff1fdfc0c684ec992b4f7df265a8128",
+          "toolName": "send_message",
+          "input": {
+            "kind": "TEXT",
+            "content": "[redacted]",
+            "senderId": "LOGISTICS_AGENT",
+            "incidentId": "INC-201",
+            "senderRole": "AGENT",
+            "recipientId": "P-201",
+            "driverOrderId": "TRIP-201",
+            "recipientRole": "WORKER",
+            "idempotencyKey": "[redacted]"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "message": {
+                "id": "d40d2abd-3700-4e1d-98a9-b64017d19ef5",
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "senderId": "LOGISTICS_AGENT",
+                "createdAt": "2026-12-12T15:31:00.877Z",
+                "incidentId": "INC-201",
+                "senderRole": "AGENT",
+                "recipientId": "P-201",
+                "confirmation": null,
+                "driverOrderId": "TRIP-201",
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]",
+                "actionRequestId": null
+              },
+              "idempotentReplay": false
+            }
+          },
+          "durationMs": 9,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T15:31:00.870Z"
+        }
+      ]
+    }
+  ]
+}

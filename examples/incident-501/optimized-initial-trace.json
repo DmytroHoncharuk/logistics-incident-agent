@@ -1,0 +1,502 @@
+{
+  "id": "INC-501",
+  "reporterId": "P-501",
+  "reporterRole": "WORKER",
+  "driverOrderId": null,
+  "description": "I left a black backpack with a laptop in one of the cars between 2026-12-12 00:56 UTC and 2026-12-12 07:21 UTC. It might have been after my meeting.",
+  "status": "WAITING_FOR_RESPONSE",
+  "categories": [
+    "LOST_ITEM_RECOVERY"
+  ],
+  "context": null,
+  "resolution": {
+    "facts": [
+      {
+        "description": "P-501 had five completed trips during the reported window: TRIP-501, TRIP-502, TRIP-503, TRIP-504, and TRIP-505.",
+        "evidenceRefs": [
+          "TRIP-501",
+          "TRIP-502",
+          "TRIP-503",
+          "TRIP-504",
+          "TRIP-505"
+        ]
+      },
+      {
+        "description": "Requests for identifying details, vehicle inspection results, and current custody were sent to P-501, D-502, D-503, and D-504.",
+        "evidenceRefs": [
+          "974c43e3-0393-4179-9780-c31c610eb9aa",
+          "f87266a1-5f5a-421b-b476-b9b6f18220f5",
+          "f076c86d-999f-4a13-a8f6-243232742b48",
+          "a18d6f44-a0b3-40f4-b5bb-1dacc9fcd6fd"
+        ]
+      }
+    ],
+    "summary": "Five completed rides match the reported time window. Driver D-502 reported a dark bag containing electronic equipment after TRIP-502, making it the strongest candidate, but ownership and current custody remain unverified. A separate black backpack with clothes was reported after TRIP-504. Identification and custody questions were sent to the worker and relevant drivers.",
+    "categories": [
+      "LOST_ITEM_RECOVERY"
+    ],
+    "nextStatus": "WAITING_FOR_RESPONSE",
+    "policyRefs": [],
+    "unverifiedClaims": [
+      {
+        "description": "D-502 reported finding a dark bag with electronic equipment on the back seat after TRIP-502.",
+        "evidenceRefs": [
+          "M502",
+          "TRIP-502"
+        ]
+      },
+      {
+        "description": "D-504 reported finding a black backpack containing clothes after TRIP-504.",
+        "evidenceRefs": [
+          "M504",
+          "TRIP-504"
+        ]
+      },
+      {
+        "description": "D-501 reported finding nothing after TRIP-501.",
+        "evidenceRefs": [
+          "M501",
+          "TRIP-501"
+        ]
+      },
+      {
+        "description": "D-505 reported finding nothing after TRIP-505.",
+        "evidenceRefs": [
+          "M505",
+          "TRIP-505"
+        ]
+      }
+    ],
+    "executedActionIds": [],
+    "proposedActionIds": [],
+    "missingInformation": [
+      "The worker's distinguishing description of the backpack, laptop, and other contents.",
+      "Which ride or meeting the worker last remembers having the backpack after.",
+      "Whether D-502 still has the reported bag and whether its identifying details match.",
+      "Whether D-504's backpack contains a laptop or otherwise matches the worker's description.",
+      "Whether D-503 inspected the vehicle or found any relevant item.",
+      "Verified ownership and a secure handover arrangement."
+    ]
+  },
+  "createdAt": "2026-12-12T15:56:00.000Z",
+  "updatedAt": "2026-12-12T17:27:32.912Z",
+  "resolvedAt": null,
+  "driverOrder": null,
+  "messages": [
+    {
+      "id": "974c43e3-0393-4179-9780-c31c610eb9aa",
+      "incidentId": "INC-501",
+      "driverOrderId": null,
+      "actionRequestId": null,
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "P-501",
+      "recipientRole": "WORKER",
+      "content": "To verify ownership without sharing private contact details, please provide distinguishing details about the backpack and laptop (for example backpack brand/markings, laptop make/model, and any other contents) and, if known, which ride or meeting you last had the bag after. Do not send passwords or full serial numbers.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:27:26.576Z"
+    },
+    {
+      "id": "f076c86d-999f-4a13-a8f6-243232742b48",
+      "incidentId": "INC-501",
+      "driverOrderId": "TRIP-504",
+      "actionRequestId": null,
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "D-504",
+      "recipientRole": "DRIVER",
+      "content": "Regarding the black backpack with clothes you reported after TRIP-504: please keep it secure and confirm whether it remains in your custody. Please provide non-sensitive identifying details such as bag brand/markings and whether any laptop or electronic equipment is visible. Do not share private contact information or attempt a handover yet.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:27:26.590Z"
+    },
+    {
+      "id": "f87266a1-5f5a-421b-b476-b9b6f18220f5",
+      "incidentId": "INC-501",
+      "driverOrderId": "TRIP-502",
+      "actionRequestId": null,
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "D-502",
+      "recipientRole": "DRIVER",
+      "content": "Regarding the dark bag with electronic equipment you reported after TRIP-502: please keep it secure and confirm whether it remains in your custody. Please provide non-sensitive identifying details visible without accessing the device, such as bag brand/markings, laptop make/model, and other visible contents. Do not share private contact information or attempt a handover yet.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:27:26.590Z"
+    },
+    {
+      "id": "a18d6f44-a0b3-40f4-b5bb-1dacc9fcd6fd",
+      "incidentId": "INC-501",
+      "driverOrderId": "TRIP-503",
+      "actionRequestId": null,
+      "senderId": "LOGISTICS_AGENT",
+      "senderRole": "AGENT",
+      "recipientId": "D-503",
+      "recipientRole": "DRIVER",
+      "content": "A passenger from TRIP-503 reported a missing black backpack containing a laptop. Did you inspect the vehicle after the trip, and did you find any bag or electronic equipment? If found, please keep it secure and provide only non-sensitive identifying details; do not share private contact information or arrange a handover yet.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T17:27:26.590Z"
+    }
+  ],
+  "actionRequests": [],
+  "runs": [
+    {
+      "id": "4393b40d-26d6-48fb-bd23-7a91bdfd76cc",
+      "incidentId": "INC-501",
+      "status": "COMPLETED",
+      "trigger": "MANUAL_RETRY",
+      "model": "gpt-5.6-sol",
+      "inputTokens": 20597,
+      "outputTokens": 1522,
+      "result": {
+        "facts": [
+          {
+            "description": "P-501 had five completed trips during the reported window: TRIP-501, TRIP-502, TRIP-503, TRIP-504, and TRIP-505.",
+            "evidenceRefs": [
+              "TRIP-501",
+              "TRIP-502",
+              "TRIP-503",
+              "TRIP-504",
+              "TRIP-505"
+            ]
+          },
+          {
+            "description": "Requests for identifying details, vehicle inspection results, and current custody were sent to P-501, D-502, D-503, and D-504.",
+            "evidenceRefs": [
+              "974c43e3-0393-4179-9780-c31c610eb9aa",
+              "f87266a1-5f5a-421b-b476-b9b6f18220f5",
+              "f076c86d-999f-4a13-a8f6-243232742b48",
+              "a18d6f44-a0b3-40f4-b5bb-1dacc9fcd6fd"
+            ]
+          }
+        ],
+        "summary": "Five completed rides match the reported time window. Driver D-502 reported a dark bag containing electronic equipment after TRIP-502, making it the strongest candidate, but ownership and current custody remain unverified. A separate black backpack with clothes was reported after TRIP-504. Identification and custody questions were sent to the worker and relevant drivers.",
+        "categories": [
+          "LOST_ITEM_RECOVERY"
+        ],
+        "nextStatus": "WAITING_FOR_RESPONSE",
+        "policyRefs": [],
+        "unverifiedClaims": [
+          {
+            "description": "D-502 reported finding a dark bag with electronic equipment on the back seat after TRIP-502.",
+            "evidenceRefs": [
+              "M502",
+              "TRIP-502"
+            ]
+          },
+          {
+            "description": "D-504 reported finding a black backpack containing clothes after TRIP-504.",
+            "evidenceRefs": [
+              "M504",
+              "TRIP-504"
+            ]
+          },
+          {
+            "description": "D-501 reported finding nothing after TRIP-501.",
+            "evidenceRefs": [
+              "M501",
+              "TRIP-501"
+            ]
+          },
+          {
+            "description": "D-505 reported finding nothing after TRIP-505.",
+            "evidenceRefs": [
+              "M505",
+              "TRIP-505"
+            ]
+          }
+        ],
+        "executedActionIds": [],
+        "proposedActionIds": [],
+        "missingInformation": [
+          "The worker's distinguishing description of the backpack, laptop, and other contents.",
+          "Which ride or meeting the worker last remembers having the backpack after.",
+          "Whether D-502 still has the reported bag and whether its identifying details match.",
+          "Whether D-504's backpack contains a laptop or otherwise matches the worker's description.",
+          "Whether D-503 inspected the vehicle or found any relevant item.",
+          "Verified ownership and a secure handover arrangement."
+        ]
+      },
+      "error": null,
+      "startedAt": "2026-12-12T17:27:14.660Z",
+      "completedAt": "2026-12-12T17:27:32.910Z",
+      "toolExecutions": [
+        {
+          "id": "23cb57d4-7f79-4e86-8ca7-90553c12f583",
+          "agentRunId": "4393b40d-26d6-48fb-bd23-7a91bdfd76cc",
+          "toolCallId": "call_f69769fc37b24d688faf3d5fac41c943",
+          "toolName": "search_trips",
+          "input": {
+            "to": "2026-12-12T09:00:00.000Z",
+            "from": "2026-12-12T00:00:00.000Z",
+            "limit": 20,
+            "workerId": "P-501"
+          },
+          "output": {
+            "ok": true,
+            "data": [
+              {
+                "id": "TRIP-505",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-505",
+                    "workerId": "P-501"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-505",
+                "scheduledEndAt": "2026-12-12T07:21:00.000Z",
+                "scheduledStartAt": "2026-12-12T06:56:00.000Z"
+              },
+              {
+                "id": "TRIP-504",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-504",
+                    "workerId": "P-501"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-504",
+                "scheduledEndAt": "2026-12-12T06:26:00.000Z",
+                "scheduledStartAt": "2026-12-12T06:06:00.000Z"
+              },
+              {
+                "id": "TRIP-503",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-503",
+                    "workerId": "P-501"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-503",
+                "scheduledEndAt": "2026-12-12T04:16:00.000Z",
+                "scheduledStartAt": "2026-12-12T03:46:00.000Z"
+              },
+              {
+                "id": "TRIP-502",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-502",
+                    "workerId": "P-501"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-502",
+                "scheduledEndAt": "2026-12-12T03:11:00.000Z",
+                "scheduledStartAt": "2026-12-12T02:41:00.000Z"
+              },
+              {
+                "id": "TRIP-501",
+                "items": [
+                  {
+                    "status": "DROPPED_OFF",
+                    "orderId": "BK-501",
+                    "workerId": "P-501"
+                  }
+                ],
+                "status": "COMPLETED",
+                "driverId": "D-501",
+                "scheduledEndAt": "2026-12-12T01:26:00.000Z",
+                "scheduledStartAt": "2026-12-12T00:56:00.000Z"
+              }
+            ]
+          },
+          "durationMs": 11,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:27:18.141Z"
+        },
+        {
+          "id": "3ff68dfb-8d3a-4c81-8361-90f22ccee4f4",
+          "agentRunId": "4393b40d-26d6-48fb-bd23-7a91bdfd76cc",
+          "toolCallId": "call_97e7bbc9eb044d4e8aa5eae5ec32d74c",
+          "toolName": "search_messages",
+          "input": {
+            "to": "2026-12-12T12:00:00.000Z",
+            "from": "2026-12-12T00:00:00.000Z",
+            "limit": 100,
+            "participantIds": [
+              "P-501",
+              "D-501",
+              "D-502",
+              "D-503",
+              "D-504",
+              "D-505"
+            ]
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "messages": [
+                {
+                  "id": "M505",
+                  "kind": "TEXT",
+                  "content": "[redacted]",
+                  "senderId": "D-505",
+                  "createdAt": "2026-12-12T07:21:00.000Z",
+                  "incidentId": null,
+                  "senderRole": "DRIVER",
+                  "recipientId": "SUPPORT",
+                  "confirmation": null,
+                  "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                  "driverOrderId": "TRIP-505",
+                  "recipientRole": "SUPPORT",
+                  "actionRequestId": null,
+                  "evidenceClassification": "PARTICIPANT_STATEMENT"
+                },
+                {
+                  "id": "M504",
+                  "kind": "TEXT",
+                  "content": "[redacted]",
+                  "senderId": "D-504",
+                  "createdAt": "2026-12-12T06:26:00.000Z",
+                  "incidentId": null,
+                  "senderRole": "DRIVER",
+                  "recipientId": "SUPPORT",
+                  "confirmation": null,
+                  "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                  "driverOrderId": "TRIP-504",
+                  "recipientRole": "SUPPORT",
+                  "actionRequestId": null,
+                  "evidenceClassification": "PARTICIPANT_STATEMENT"
+                },
+                {
+                  "id": "M502",
+                  "kind": "TEXT",
+                  "content": "[redacted]",
+                  "senderId": "D-502",
+                  "createdAt": "2026-12-12T03:11:00.000Z",
+                  "incidentId": null,
+                  "senderRole": "DRIVER",
+                  "recipientId": "SUPPORT",
+                  "confirmation": null,
+                  "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                  "driverOrderId": "TRIP-502",
+                  "recipientRole": "SUPPORT",
+                  "actionRequestId": null,
+                  "evidenceClassification": "PARTICIPANT_STATEMENT"
+                },
+                {
+                  "id": "M501",
+                  "kind": "TEXT",
+                  "content": "[redacted]",
+                  "senderId": "D-501",
+                  "createdAt": "2026-12-12T01:26:00.000Z",
+                  "incidentId": null,
+                  "senderRole": "DRIVER",
+                  "recipientId": "SUPPORT",
+                  "confirmation": null,
+                  "verification": "UNVERIFIED_UNLESS_CORROBORATED",
+                  "driverOrderId": "TRIP-501",
+                  "recipientRole": "SUPPORT",
+                  "actionRequestId": null,
+                  "evidenceClassification": "PARTICIPANT_STATEMENT"
+                }
+              ],
+              "truncated": false
+            }
+          },
+          "durationMs": 6,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:27:19.891Z"
+        },
+        {
+          "id": "5c84c152-ece0-40c2-86fa-cd1d11a15508",
+          "agentRunId": "4393b40d-26d6-48fb-bd23-7a91bdfd76cc",
+          "toolCallId": "call_29f7ff58aaa14054b5540de49770937d",
+          "toolName": "send_message",
+          "input": {
+            "messages": [
+              {
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "recipientId": "P-501",
+                "recipientRole": "WORKER",
+                "idempotencyKey": "[redacted]"
+              },
+              {
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "recipientId": "D-502",
+                "driverOrderId": "TRIP-502",
+                "recipientRole": "DRIVER",
+                "idempotencyKey": "[redacted]"
+              },
+              {
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "recipientId": "D-504",
+                "driverOrderId": "TRIP-504",
+                "recipientRole": "DRIVER",
+                "idempotencyKey": "[redacted]"
+              },
+              {
+                "kind": "TEXT",
+                "content": "[redacted]",
+                "recipientId": "D-503",
+                "driverOrderId": "TRIP-503",
+                "recipientRole": "DRIVER",
+                "idempotencyKey": "[redacted]"
+              }
+            ],
+            "senderId": "LOGISTICS_AGENT",
+            "incidentId": "INC-501",
+            "senderRole": "AGENT"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "results": [
+                {
+                  "index": 0,
+                  "status": "SENT",
+                  "messageId": "974c43e3-0393-4179-9780-c31c610eb9aa",
+                  "recipientId": "P-501",
+                  "recipientRole": "WORKER"
+                },
+                {
+                  "index": 1,
+                  "status": "SENT",
+                  "messageId": "f87266a1-5f5a-421b-b476-b9b6f18220f5",
+                  "recipientId": "D-502",
+                  "recipientRole": "DRIVER"
+                },
+                {
+                  "index": 2,
+                  "status": "SENT",
+                  "messageId": "f076c86d-999f-4a13-a8f6-243232742b48",
+                  "recipientId": "D-504",
+                  "recipientRole": "DRIVER"
+                },
+                {
+                  "index": 3,
+                  "status": "SENT",
+                  "messageId": "a18d6f44-a0b3-40f4-b5bb-1dacc9fcd6fd",
+                  "recipientId": "D-503",
+                  "recipientRole": "DRIVER"
+                }
+              ]
+            }
+          },
+          "durationMs": 40,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T17:27:26.569Z"
+        }
+      ]
+    }
+  ]
+}

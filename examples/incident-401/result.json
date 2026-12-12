@@ -1,0 +1,42 @@
+{
+  "facts": [
+    {
+      "description": "All four affected workers provided structured approval for the route update.",
+      "evidenceRefs": [
+        "e7fa8dd3-b314-461b-9af9-27d2bb794a45",
+        "d943d71e-1bc1-4730-90e3-75fce781c93d",
+        "49959c07-8b15-47b3-8299-ac33ee3c05bd",
+        "33bf78cf-247d-4709-93a3-18f9214d9150",
+        "bbb75be5-be68-407b-9a83-8a09db60edad"
+      ]
+    },
+    {
+      "description": "UPDATE_ROUTE action bbb75be5-be68-407b-9a83-8a09db60edad was executed for TRIP-401, adding a return waypoint for STOP-401-1 before STOP-401-4.",
+      "evidenceRefs": [
+        "bbb75be5-be68-407b-9a83-8a09db60edad",
+        "TRIP-401",
+        "STOP-401-1",
+        "STOP-401-4"
+      ]
+    },
+    {
+      "description": "P-401-A reported after the return that the documents had been recovered.",
+      "evidenceRefs": [
+        "0484c87b-2a93-41f9-b23d-8a5f8a6f43c0"
+      ]
+    }
+  ],
+  "summary": "The approved route update was executed, returning TRIP-401 to STOP-401-1. Reporter P-401-A subsequently confirmed recovery of the documents. No further action is needed.",
+  "categories": [
+    "MULTI_STOP_CONFLICT",
+    "LOST_ITEM_RECOVERY"
+  ],
+  "nextStatus": "RESOLVED",
+  "policyRefs": [],
+  "unverifiedClaims": [],
+  "executedActionIds": [
+    "bbb75be5-be68-407b-9a83-8a09db60edad"
+  ],
+  "proposedActionIds": [],
+  "missingInformation": []
+}

@@ -1,0 +1,84 @@
+{
+  "facts": [
+    {
+      "description": "Trip TRIP-101 had a scheduled pickup at STOP-101-1 at 13:49 on December 12, 2026.",
+      "evidenceRefs": [
+        "TRIP-101",
+        "STOP-101-1"
+      ]
+    },
+    {
+      "description": "Driver arrival and waiting start were recorded at 13:47.",
+      "evidenceRefs": [
+        "E-101",
+        "E-101-wait"
+      ]
+    },
+    {
+      "description": "GPS observed the vehicle within the pickup geofence from 13:47 through 13:59; coverage was partial and does not establish passenger presence or conversation content.",
+      "evidenceRefs": [
+        "GPS:TRIP-101",
+        "STOP-101-1"
+      ]
+    },
+    {
+      "description": "A passenger no-show was recorded at 13:59, and the trip was marked completed at 14:00.",
+      "evidenceRefs": [
+        "E-102",
+        "E-103",
+        "ITEM-101"
+      ]
+    },
+    {
+      "description": "A USD 15.00 no-show fee succeeded at 14:01.",
+      "evidenceRefs": [
+        "PAY-101",
+        "BK-101"
+      ]
+    },
+    {
+      "description": "The dispute was escalated successfully for human review.",
+      "evidenceRefs": [
+        "81c79d0e-cff3-43ca-ad02-00fa762367c7"
+      ]
+    }
+  ],
+  "summary": "Trip TRIP-101 was scheduled for 13:49. The driver was recorded waiting at the pickup from 13:47 through 13:59. The worker messaged at 13:48 that they would arrive in 12 minutes, and the driver replied at 13:49 that they would wait. A no-show was recorded at 13:59, followed by trip completion at 14:00 and a successful USD 15.00 no-show fee at 14:01. The fee dispute was escalated because no applicable refund policy or authority was available.",
+  "categories": [
+    "PASSENGER_NO_SHOW",
+    "SERVICE_COMPLAINT"
+  ],
+  "nextStatus": "ESCALATED",
+  "policyRefs": [],
+  "unverifiedClaims": [
+    {
+      "description": "At 13:48, the worker stated they would arrive in 12 minutes and asked the driver to wait.",
+      "evidenceRefs": [
+        "M101"
+      ]
+    },
+    {
+      "description": "At 13:49, the driver stated that they would wait.",
+      "evidenceRefs": [
+        "M102"
+      ]
+    },
+    {
+      "description": "The worker claims the driver left despite agreeing to wait; the worker's actual arrival time and presence at the pickup are not established.",
+      "evidenceRefs": [
+        "INC-101",
+        "M101",
+        "M102"
+      ]
+    }
+  ],
+  "executedActionIds": [
+    "81c79d0e-cff3-43ca-ad02-00fa762367c7"
+  ],
+  "proposedActionIds": [],
+  "missingInformation": [
+    "Applicable policy governing no-show fees when a driver agrees to an additional wait.",
+    "The worker's actual arrival time or independent evidence that they reached the pickup.",
+    "Human determination of whether PAY-101 qualifies for refund."
+  ]
+}

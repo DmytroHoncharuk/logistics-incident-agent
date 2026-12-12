@@ -1,0 +1,67 @@
+{
+  "facts": [
+    {
+      "description": "On TRIP-606, the second stop STOP-606-2 was scheduled for 2026-12-12 at 14:41Z and recorded as skipped by driver D-601 at that time. Booking BK-606 was nevertheless listed as NO_SHOW.",
+      "evidenceRefs": [
+        "TRIP-606",
+        "STOP-606-2",
+        "E-606-skip",
+        "BK-606"
+      ]
+    },
+    {
+      "description": "The same driver and customer had three earlier completed trips where the second stop was recorded as skipped and the corresponding booking was listed as NO_SHOW.",
+      "evidenceRefs": [
+        "TRIP-601",
+        "E-601-skip",
+        "BK-601",
+        "TRIP-603",
+        "E-603-skip",
+        "BK-603",
+        "TRIP-605",
+        "E-605-skip",
+        "BK-605"
+      ]
+    },
+    {
+      "description": "Available GPS coverage was insufficient for continuous-route conclusions, but the reliable samples at the recorded skip times were 2,748 meters from the respective second stops.",
+      "evidenceRefs": [
+        "GPS-606-skip",
+        "GPS-601-skip",
+        "GPS-603-skip",
+        "GPS-605-skip"
+      ]
+    }
+  ],
+  "summary": "Trip records confirm that driver D-601 skipped the second pickup stop on TRIP-606, while the associated booking was recorded as NO_SHOW. Three earlier trips for the same customer and driver show the same skipped-stop/no-show pattern. Incident INC-606 was escalated for human review; escalation action 99eadc90-95e2-4737-8687-aa52d3d3915f is EXECUTED.",
+  "categories": [
+    "INCORRECT_TRIP_COMPLETION",
+    "MULTI_STOP_CONFLICT",
+    "SERVICE_COMPLAINT"
+  ],
+  "nextStatus": "ESCALATED",
+  "policyRefs": [],
+  "unverifiedClaims": [
+    {
+      "description": "Driver D-601 said the second stop was skipped because the driver was running behind schedule.",
+      "evidenceRefs": [
+        "M606"
+      ]
+    },
+    {
+      "description": "The customer reported that a worker was waiting and was missed. The skipped-stop record supports that the stop was not served, but the worker's presence at the stop is not independently verified.",
+      "evidenceRefs": [
+        "INC-606",
+        "E-606-skip"
+      ]
+    }
+  ],
+  "executedActionIds": [
+    "99eadc90-95e2-4737-8687-aa52d3d3915f"
+  ],
+  "proposedActionIds": [],
+  "missingInformation": [
+    "Independent evidence confirming that worker P-606 was present at STOP-606-2 at the scheduled pickup time.",
+    "Applicable policy and authorized remedy or corrective action for the recurring skipped-stop/no-show pattern."
+  ]
+}

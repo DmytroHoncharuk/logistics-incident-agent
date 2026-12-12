@@ -1,0 +1,565 @@
+{
+  "id": "INC-301",
+  "reporterId": "P-301",
+  "reporterRole": "WORKER",
+  "driverOrderId": "TRIP-301",
+  "description": "The driver said he would not go any further because of traffic. I had to make my own way to the destination.",
+  "status": "ESCALATED",
+  "categories": [
+    "INCORRECT_TRIP_COMPLETION",
+    "SERVICE_COMPLAINT"
+  ],
+  "context": null,
+  "resolution": {
+    "facts": [
+      {
+        "description": "TRIP-301 was scheduled to end at STOP-301-2 at 2026-12-12T15:24:00Z.",
+        "evidenceRefs": [
+          "TRIP-301",
+          "STOP-301-2"
+        ]
+      },
+      {
+        "description": "Driver-app records marked the passenger dropped off and the trip completed at 2026-12-12T15:09:00Z.",
+        "evidenceRefs": [
+          "E-302-drop",
+          "E-302"
+        ]
+      },
+      {
+        "description": "The contemporaneous GPS sample was approximately 2,002 meters from STOP-301-2, with no sample observed inside its geofence. GPS coverage was partial.",
+        "evidenceRefs": [
+          "GPS-301-end",
+          "STOP-301-2"
+        ]
+      },
+      {
+        "description": "Order BK-301 has successful charge PAY-301.",
+        "evidenceRefs": [
+          "BK-301",
+          "PAY-301"
+        ]
+      },
+      {
+        "description": "Escalation action 46ea50b9-87bf-454f-bbc5-40832d58c5ca was executed successfully.",
+        "evidenceRefs": [
+          "46ea50b9-87bf-454f-bbc5-40832d58c5ca"
+        ]
+      }
+    ],
+    "summary": "Human review was initiated. Trip TRIP-301 was marked dropped off and completed at 15:09Z, but the contemporaneous GPS sample was approximately 2,002 meters from the scheduled destination. The worker and driver dispute whether the early exit was agreed, and no applicable refund policy was available.",
+    "categories": [
+      "INCORRECT_TRIP_COMPLETION",
+      "SERVICE_COMPLAINT"
+    ],
+    "nextStatus": "ESCALATED",
+    "policyRefs": [],
+    "unverifiedClaims": [
+      {
+        "description": "The worker says the driver refused to continue because of traffic, requiring the worker to make their own way to the destination.",
+        "evidenceRefs": [
+          "M301"
+        ]
+      },
+      {
+        "description": "The driver says the worker agreed to exit early because of traffic.",
+        "evidenceRefs": [
+          "M302"
+        ]
+      }
+    ],
+    "executedActionIds": [
+      "46ea50b9-87bf-454f-bbc5-40832d58c5ca"
+    ],
+    "proposedActionIds": [],
+    "missingInformation": [
+      "Independent evidence establishing whether the worker consented to the early exit.",
+      "An applicable refund or compensation policy for adjudicating the successful charge."
+    ]
+  },
+  "createdAt": "2026-12-12T15:29:00.000Z",
+  "updatedAt": "2026-12-12T16:01:50.672Z",
+  "resolvedAt": null,
+  "driverOrder": {
+    "id": "TRIP-301",
+    "driverId": "D-301",
+    "vehicleId": "V-D-301",
+    "status": "COMPLETED",
+    "scheduledStartAt": "2026-12-12T14:49:00.000Z",
+    "scheduledEndAt": "2026-12-12T15:24:00.000Z",
+    "createdAt": "2026-12-12T05:49:00.000Z",
+    "updatedAt": "2026-12-12T15:49:51.401Z"
+  },
+  "messages": [
+    {
+      "id": "M301",
+      "incidentId": "INC-301",
+      "driverOrderId": "TRIP-301",
+      "actionRequestId": null,
+      "senderId": "P-301",
+      "senderRole": "WORKER",
+      "recipientId": "SUPPORT",
+      "recipientRole": "SUPPORT",
+      "content": "The driver said he would not go any further because of traffic. I had to make my own way to the destination.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": null,
+      "createdAt": "2026-12-12T15:29:00.000Z"
+    },
+    {
+      "id": "M302",
+      "incidentId": "INC-301",
+      "driverOrderId": "TRIP-301",
+      "actionRequestId": null,
+      "senderId": "D-301",
+      "senderRole": "DRIVER",
+      "recipientId": "SUPPORT",
+      "recipientRole": "SUPPORT",
+      "content": "There was traffic ahead, and the passenger agreed to get out early.",
+      "kind": "TEXT",
+      "confirmation": null,
+      "idempotencyKey": null,
+      "createdAt": "2026-12-12T15:34:00.000Z"
+    }
+  ],
+  "actionRequests": [
+    {
+      "id": "46ea50b9-87bf-454f-bbc5-40832d58c5ca",
+      "incidentId": "INC-301",
+      "type": "ESCALATE_INCIDENT",
+      "status": "EXECUTED",
+      "payload": {
+        "reason": "Human review is required because the trip was recorded as dropped off/completed at a location approximately 2,002 meters from the scheduled destination, while the worker and driver dispute whether the worker agreed to exit early. No applicable refund policy or compensation rule is present, so the successful charge cannot be adjudicated automatically.",
+        "findings": [
+          "TRIP-301 was scheduled from 2026-12-12T14:49:00Z to 2026-12-12T15:24:00Z with destination STOP-301-2.",
+          "Driver-app events E-302-drop and E-302 marked the passenger dropped off and trip completed at 2026-12-12T15:09:00Z.",
+          "GPS analysis places the contemporaneous end sample approximately 2,002 meters from STOP-301-2 and records no observation within the destination geofence; coverage is partial.",
+          "Worker message M301 says the driver refused to continue because of traffic and the worker made their own way to the destination.",
+          "Driver message M302 says the worker agreed to exit early; this conflicts with the worker's account.",
+          "Payment PAY-301 is a successful USD charge on order BK-301, but the available record contains no applicable refund policy."
+        ],
+        "escalated": true,
+        "evidenceRefs": [
+          "TRIP-301",
+          "STOP-301-2",
+          "E-302-drop",
+          "E-302",
+          "GPS-301-end",
+          "M301",
+          "M302",
+          "PAY-301",
+          "BK-301"
+        ]
+      },
+      "requiredRecipients": [],
+      "confirmations": [],
+      "result": {
+        "reason": "Human review is required because the trip was recorded as dropped off/completed at a location approximately 2,002 meters from the scheduled destination, while the worker and driver dispute whether the worker agreed to exit early. No applicable refund policy or compensation rule is present, so the successful charge cannot be adjudicated automatically.",
+        "findings": [
+          "TRIP-301 was scheduled from 2026-12-12T14:49:00Z to 2026-12-12T15:24:00Z with destination STOP-301-2.",
+          "Driver-app events E-302-drop and E-302 marked the passenger dropped off and trip completed at 2026-12-12T15:09:00Z.",
+          "GPS analysis places the contemporaneous end sample approximately 2,002 meters from STOP-301-2 and records no observation within the destination geofence; coverage is partial.",
+          "Worker message M301 says the driver refused to continue because of traffic and the worker made their own way to the destination.",
+          "Driver message M302 says the worker agreed to exit early; this conflicts with the worker's account.",
+          "Payment PAY-301 is a successful USD charge on order BK-301, but the available record contains no applicable refund policy."
+        ],
+        "escalated": true,
+        "evidenceRefs": [
+          "TRIP-301",
+          "STOP-301-2",
+          "E-302-drop",
+          "E-302",
+          "GPS-301-end",
+          "M301",
+          "M302",
+          "PAY-301",
+          "BK-301"
+        ]
+      },
+      "idempotencyKey": "[redacted]",
+      "createdAt": "2026-12-12T16:01:43.993Z",
+      "expiresAt": null,
+      "executedAt": "2026-12-12T16:01:43.992Z"
+    }
+  ],
+  "runs": [
+    {
+      "id": "da6e1170-2ca9-489f-8a3d-7c10034c086a",
+      "incidentId": "INC-301",
+      "status": "COMPLETED",
+      "trigger": "MANUAL_RETRY",
+      "model": "gpt-5.6-sol",
+      "inputTokens": 15632,
+      "outputTokens": 1204,
+      "result": {
+        "facts": [
+          {
+            "description": "TRIP-301 was scheduled to end at STOP-301-2 at 2026-12-12T15:24:00Z.",
+            "evidenceRefs": [
+              "TRIP-301",
+              "STOP-301-2"
+            ]
+          },
+          {
+            "description": "Driver-app records marked the passenger dropped off and the trip completed at 2026-12-12T15:09:00Z.",
+            "evidenceRefs": [
+              "E-302-drop",
+              "E-302"
+            ]
+          },
+          {
+            "description": "The contemporaneous GPS sample was approximately 2,002 meters from STOP-301-2, with no sample observed inside its geofence. GPS coverage was partial.",
+            "evidenceRefs": [
+              "GPS-301-end",
+              "STOP-301-2"
+            ]
+          },
+          {
+            "description": "Order BK-301 has successful charge PAY-301.",
+            "evidenceRefs": [
+              "BK-301",
+              "PAY-301"
+            ]
+          },
+          {
+            "description": "Escalation action 46ea50b9-87bf-454f-bbc5-40832d58c5ca was executed successfully.",
+            "evidenceRefs": [
+              "46ea50b9-87bf-454f-bbc5-40832d58c5ca"
+            ]
+          }
+        ],
+        "summary": "Human review was initiated. Trip TRIP-301 was marked dropped off and completed at 15:09Z, but the contemporaneous GPS sample was approximately 2,002 meters from the scheduled destination. The worker and driver dispute whether the early exit was agreed, and no applicable refund policy was available.",
+        "categories": [
+          "INCORRECT_TRIP_COMPLETION",
+          "SERVICE_COMPLAINT"
+        ],
+        "nextStatus": "ESCALATED",
+        "policyRefs": [],
+        "unverifiedClaims": [
+          {
+            "description": "The worker says the driver refused to continue because of traffic, requiring the worker to make their own way to the destination.",
+            "evidenceRefs": [
+              "M301"
+            ]
+          },
+          {
+            "description": "The driver says the worker agreed to exit early because of traffic.",
+            "evidenceRefs": [
+              "M302"
+            ]
+          }
+        ],
+        "executedActionIds": [
+          "46ea50b9-87bf-454f-bbc5-40832d58c5ca"
+        ],
+        "proposedActionIds": [],
+        "missingInformation": [
+          "Independent evidence establishing whether the worker consented to the early exit.",
+          "An applicable refund or compensation policy for adjudicating the successful charge."
+        ]
+      },
+      "error": null,
+      "startedAt": "2026-12-12T16:01:38.302Z",
+      "completedAt": "2026-12-12T16:01:50.670Z",
+      "toolExecutions": [
+        {
+          "id": "86bad283-804d-4cc4-899f-6fdaf144b0ae",
+          "agentRunId": "da6e1170-2ca9-489f-8a3d-7c10034c086a",
+          "toolCallId": "call_2c0367086731478b8479a9d4d6bfd631",
+          "toolName": "get_trip_context",
+          "input": {
+            "driverOrderId": "TRIP-301"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "id": "TRIP-301",
+              "gps": {
+                "targets": [
+                  {
+                    "targetId": "STOP-301-1",
+                    "eventDistances": [
+                      {
+                        "eventId": "E-301-pickup",
+                        "reliable": true,
+                        "sampleId": "GPS-301-start",
+                        "eventTime": "2026-12-12T14:49:00.000Z",
+                        "sampleTime": "2026-12-12T14:49:00.000Z",
+                        "distanceMeters": 0,
+                        "timeOffsetSeconds": 0
+                      }
+                    ],
+                    "lastObservedAt": "2026-12-12T14:49:00.000Z",
+                    "firstObservedAt": "2026-12-12T14:49:00.000Z",
+                    "nearestSampleId": "GPS-301-start",
+                    "presenceEvidence": "SINGLE_SAMPLE",
+                    "nearestDistanceMeters": 0,
+                    "samplesWithinGeofence": 1,
+                    "observedWithinGeofence": true,
+                    "observedPresenceDurationSeconds": null
+                  },
+                  {
+                    "targetId": "STOP-301-2",
+                    "eventDistances": [
+                      {
+                        "eventId": "E-302-drop",
+                        "reliable": true,
+                        "sampleId": "GPS-301-end",
+                        "eventTime": "2026-12-12T15:09:00.000Z",
+                        "sampleTime": "2026-12-12T15:09:00.000Z",
+                        "distanceMeters": 2002,
+                        "timeOffsetSeconds": 0
+                      }
+                    ],
+                    "lastObservedAt": null,
+                    "firstObservedAt": null,
+                    "nearestSampleId": "GPS-301-end",
+                    "presenceEvidence": "NONE",
+                    "nearestDistanceMeters": 2002,
+                    "samplesWithinGeofence": 0,
+                    "observedWithinGeofence": false,
+                    "observedPresenceDurationSeconds": null
+                  }
+                ],
+                "coverage": "PARTIAL",
+                "limitations": [
+                  "GPS samples do not prove continuous presence, passenger presence or conversation content. Observed durations are estimates between consecutive samples.",
+                  "GPS does not continuously cover the relevant observation period."
+                ],
+                "sampleCount": 2,
+                "lastRecordedAt": "2026-12-12T15:09:00.000Z",
+                "firstRecordedAt": "2026-12-12T14:49:00.000Z",
+                "maximumGapSeconds": 1200,
+                "observationPeriod": {
+                  "endAt": "2026-12-12T15:24:00.000Z",
+                  "startAt": "2026-12-12T14:49:00.000Z",
+                  "boundaryCovered": false,
+                  "durationSeconds": 2100
+                },
+                "usableSampleCount": 2,
+                "totalObservedDistanceMeters": 1883
+              },
+              "items": [
+                {
+                  "id": "ITEM-301",
+                  "order": {
+                    "id": "BK-301",
+                    "status": "COMPLETED",
+                    "payments": [
+                      {
+                        "id": "PAY-301",
+                        "type": "CHARGE",
+                        "amount": 4000,
+                        "status": "SUCCEEDED",
+                        "orderId": "BK-301",
+                        "currency": "USD",
+                        "createdAt": "2026-12-12T15:10:00.000Z",
+                        "idempotencyKey": "[redacted]",
+                        "originalPaymentId": null
+                      }
+                    ],
+                    "customerId": "C-DEMO"
+                  },
+                  "status": "DROPPED_OFF",
+                  "orderId": "BK-301",
+                  "workerId": "P-301",
+                  "pickupStopId": "STOP-301-1",
+                  "driverOrderId": "TRIP-301",
+                  "dropoffStopId": "STOP-301-2",
+                  "activeWorkerCount": 1,
+                  "plannedWorkerCount": 1
+                }
+              ],
+              "stops": [
+                {
+                  "id": "STOP-301-1",
+                  "address": "[redacted]",
+                  "latitude": 50.4501,
+                  "sequence": 1,
+                  "longitude": 30.55,
+                  "scheduledAt": "2026-12-12T14:49:00.000Z",
+                  "driverOrderId": "TRIP-301"
+                },
+                {
+                  "id": "STOP-301-2",
+                  "address": "[redacted]",
+                  "latitude": 50.4681,
+                  "sequence": 2,
+                  "longitude": 30.5234,
+                  "scheduledAt": "2026-12-12T15:24:00.000Z",
+                  "driverOrderId": "TRIP-301"
+                }
+              ],
+              "driver": {
+                "id": "D-301",
+                "status": "ACTIVE"
+              },
+              "events": [
+                {
+                  "id": "E-301",
+                  "type": "TRIP_STARTED",
+                  "itemId": null,
+                  "source": "DRIVER_APP",
+                  "stopId": null,
+                  "actorId": "D-301",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T14:49:00.000Z",
+                  "driverOrderId": "TRIP-301"
+                },
+                {
+                  "id": "E-301-pickup",
+                  "type": "PASSENGER_PICKED_UP",
+                  "itemId": "ITEM-301",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-301-1",
+                  "actorId": "D-301",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T14:49:00.000Z",
+                  "driverOrderId": "TRIP-301"
+                },
+                {
+                  "id": "E-302-drop",
+                  "type": "PASSENGER_DROPPED_OFF",
+                  "itemId": "ITEM-301",
+                  "source": "DRIVER_APP",
+                  "stopId": "STOP-301-2",
+                  "actorId": "D-301",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T15:09:00.000Z",
+                  "driverOrderId": "TRIP-301"
+                },
+                {
+                  "id": "E-302",
+                  "type": "TRIP_COMPLETED",
+                  "itemId": null,
+                  "source": "DRIVER_APP",
+                  "stopId": null,
+                  "actorId": "D-301",
+                  "metadata": "[redacted]",
+                  "actorType": "DRIVER",
+                  "occurredAt": "2026-12-12T15:09:00.000Z",
+                  "driverOrderId": "TRIP-301"
+                }
+              ],
+              "status": "COMPLETED",
+              "vehicle": {
+                "id": "V-D-301",
+                "capacity": 6,
+                "plateNumber": "[redacted]"
+              },
+              "schedule": {
+                "endAt": "2026-12-12T15:24:00.000Z",
+                "startAt": "2026-12-12T14:49:00.000Z"
+              }
+            }
+          },
+          "durationMs": 17,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T16:01:39.561Z"
+        },
+        {
+          "id": "a6c9b630-8162-43fc-b8ef-8b32c2cf0834",
+          "agentRunId": "da6e1170-2ca9-489f-8a3d-7c10034c086a",
+          "toolCallId": "call_1b7f308804d541be9b1f5cd94c0ecc1a",
+          "toolName": "escalate_incident",
+          "input": {
+            "reason": "Human review is required because the trip was recorded as dropped off/completed at a location approximately 2,002 meters from the scheduled destination, while the worker and driver dispute whether the worker agreed to exit early. No applicable refund policy or compensation rule is present, so the successful charge cannot be adjudicated automatically.",
+            "findings": [
+              "TRIP-301 was scheduled from 2026-12-12T14:49:00Z to 2026-12-12T15:24:00Z with destination STOP-301-2.",
+              "Driver-app events E-302-drop and E-302 marked the passenger dropped off and trip completed at 2026-12-12T15:09:00Z.",
+              "GPS analysis places the contemporaneous end sample approximately 2,002 meters from STOP-301-2 and records no observation within the destination geofence; coverage is partial.",
+              "Worker message M301 says the driver refused to continue because of traffic and the worker made their own way to the destination.",
+              "Driver message M302 says the worker agreed to exit early; this conflicts with the worker's account.",
+              "Payment PAY-301 is a successful USD charge on order BK-301, but the available record contains no applicable refund policy."
+            ],
+            "incidentId": "INC-301",
+            "evidenceRefs": [
+              "TRIP-301",
+              "STOP-301-2",
+              "E-302-drop",
+              "E-302",
+              "GPS-301-end",
+              "M301",
+              "M302",
+              "PAY-301",
+              "BK-301"
+            ],
+            "idempotencyKey": "[redacted]"
+          },
+          "output": {
+            "ok": true,
+            "data": {
+              "actionRequest": {
+                "id": "46ea50b9-87bf-454f-bbc5-40832d58c5ca",
+                "type": "ESCALATE_INCIDENT",
+                "result": {
+                  "reason": "Human review is required because the trip was recorded as dropped off/completed at a location approximately 2,002 meters from the scheduled destination, while the worker and driver dispute whether the worker agreed to exit early. No applicable refund policy or compensation rule is present, so the successful charge cannot be adjudicated automatically.",
+                  "findings": [
+                    "TRIP-301 was scheduled from 2026-12-12T14:49:00Z to 2026-12-12T15:24:00Z with destination STOP-301-2.",
+                    "Driver-app events E-302-drop and E-302 marked the passenger dropped off and trip completed at 2026-12-12T15:09:00Z.",
+                    "GPS analysis places the contemporaneous end sample approximately 2,002 meters from STOP-301-2 and records no observation within the destination geofence; coverage is partial.",
+                    "Worker message M301 says the driver refused to continue because of traffic and the worker made their own way to the destination.",
+                    "Driver message M302 says the worker agreed to exit early; this conflicts with the worker's account.",
+                    "Payment PAY-301 is a successful USD charge on order BK-301, but the available record contains no applicable refund policy."
+                  ],
+                  "escalated": true,
+                  "evidenceRefs": [
+                    "TRIP-301",
+                    "STOP-301-2",
+                    "E-302-drop",
+                    "E-302",
+                    "GPS-301-end",
+                    "M301",
+                    "M302",
+                    "PAY-301",
+                    "BK-301"
+                  ]
+                },
+                "status": "EXECUTED",
+                "payload": {
+                  "reason": "Human review is required because the trip was recorded as dropped off/completed at a location approximately 2,002 meters from the scheduled destination, while the worker and driver dispute whether the worker agreed to exit early. No applicable refund policy or compensation rule is present, so the successful charge cannot be adjudicated automatically.",
+                  "findings": [
+                    "TRIP-301 was scheduled from 2026-12-12T14:49:00Z to 2026-12-12T15:24:00Z with destination STOP-301-2.",
+                    "Driver-app events E-302-drop and E-302 marked the passenger dropped off and trip completed at 2026-12-12T15:09:00Z.",
+                    "GPS analysis places the contemporaneous end sample approximately 2,002 meters from STOP-301-2 and records no observation within the destination geofence; coverage is partial.",
+                    "Worker message M301 says the driver refused to continue because of traffic and the worker made their own way to the destination.",
+                    "Driver message M302 says the worker agreed to exit early; this conflicts with the worker's account.",
+                    "Payment PAY-301 is a successful USD charge on order BK-301, but the available record contains no applicable refund policy."
+                  ],
+                  "escalated": true,
+                  "evidenceRefs": [
+                    "TRIP-301",
+                    "STOP-301-2",
+                    "E-302-drop",
+                    "E-302",
+                    "GPS-301-end",
+                    "M301",
+                    "M302",
+                    "PAY-301",
+                    "BK-301"
+                  ]
+                },
+                "createdAt": "2026-12-12T16:01:43.993Z",
+                "expiresAt": null,
+                "executedAt": "2026-12-12T16:01:43.992Z",
+                "incidentId": "INC-301",
+                "confirmations": [],
+                "idempotencyKey": "[redacted]",
+                "requiredRecipients": []
+              },
+              "idempotentReplay": false
+            }
+          },
+          "durationMs": 11,
+          "status": "SUCCEEDED",
+          "error": null,
+          "createdAt": "2026-12-12T16:01:43.987Z"
+        }
+      ]
+    }
+  ]
+}

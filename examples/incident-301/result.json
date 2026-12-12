@@ -1,0 +1,67 @@
+{
+  "facts": [
+    {
+      "description": "TRIP-301 was scheduled to end at STOP-301-2 at 2026-12-12T15:24:00Z.",
+      "evidenceRefs": [
+        "TRIP-301",
+        "STOP-301-2"
+      ]
+    },
+    {
+      "description": "Driver-app records marked the passenger dropped off and the trip completed at 2026-12-12T15:09:00Z.",
+      "evidenceRefs": [
+        "E-302-drop",
+        "E-302"
+      ]
+    },
+    {
+      "description": "The contemporaneous GPS sample was approximately 2,002 meters from STOP-301-2, with no sample observed inside its geofence. GPS coverage was partial.",
+      "evidenceRefs": [
+        "GPS-301-end",
+        "STOP-301-2"
+      ]
+    },
+    {
+      "description": "Order BK-301 has successful charge PAY-301.",
+      "evidenceRefs": [
+        "BK-301",
+        "PAY-301"
+      ]
+    },
+    {
+      "description": "Escalation action 46ea50b9-87bf-454f-bbc5-40832d58c5ca was executed successfully.",
+      "evidenceRefs": [
+        "46ea50b9-87bf-454f-bbc5-40832d58c5ca"
+      ]
+    }
+  ],
+  "summary": "Human review was initiated. Trip TRIP-301 was marked dropped off and completed at 15:09Z, but the contemporaneous GPS sample was approximately 2,002 meters from the scheduled destination. The worker and driver dispute whether the early exit was agreed, and no applicable refund policy was available.",
+  "categories": [
+    "INCORRECT_TRIP_COMPLETION",
+    "SERVICE_COMPLAINT"
+  ],
+  "nextStatus": "ESCALATED",
+  "policyRefs": [],
+  "unverifiedClaims": [
+    {
+      "description": "The worker says the driver refused to continue because of traffic, requiring the worker to make their own way to the destination.",
+      "evidenceRefs": [
+        "M301"
+      ]
+    },
+    {
+      "description": "The driver says the worker agreed to exit early because of traffic.",
+      "evidenceRefs": [
+        "M302"
+      ]
+    }
+  ],
+  "executedActionIds": [
+    "46ea50b9-87bf-454f-bbc5-40832d58c5ca"
+  ],
+  "proposedActionIds": [],
+  "missingInformation": [
+    "Independent evidence establishing whether the worker consented to the early exit.",
+    "An applicable refund or compensation policy for adjudicating the successful charge."
+  ]
+}
