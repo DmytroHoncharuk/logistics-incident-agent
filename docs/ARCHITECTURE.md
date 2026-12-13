@@ -8,10 +8,16 @@ flowchart LR
     Controller --> Workflow[IncidentExecutionService]
     Workflow --> Agent[AgentService]
     Agent <--> OpenAI[OpenAI Responses API via AI SDK]
-    Agent --> Tools[LogisticsToolsService]
+    Agent --> TripTools[TripToolsService]
+    Agent --> IncidentTools[IncidentToolsService]
+    Agent --> MessagingTools[MessagingToolsService]
+    TripTools --> Logistics[LogisticsService]
+    IncidentTools --> Incidents[IncidentService]
+    MessagingTools --> Messaging[MessagingService]
     Workflow --> DB[(PostgreSQL)]
-    Tools --> Services[Logistics, incidents and messaging services]
-    Services --> DB
+    Logistics --> DB
+    Incidents --> DB
+    Messaging --> DB
 ```
 
 ## Request lifecycle
@@ -24,6 +30,8 @@ flowchart LR
 - The API returns the persisted incident detail after the run. Waiting consumes no model calls. The prototype has no background action-expiry sweep or crash recovery for an abandoned in-progress run. A failed run can leave previously committed tool writes. [API and output reference](OUTPUT_REFERENCE.md)
 
 ## Tools
+
+Trip, incident, and messaging tools each delegate to the corresponding backend service. The agent registers all three groups and applies the same scoping and auditing to every tool.
 
 The [tool input schemas](../src/ai-tools/tool-input.schemas.ts) define the inputs and limits for tools exposed to the agent. The incident HTTP endpoints reuse the [incident search schema](../src/incidents/incident-search.schema.ts) and [message input schema](../src/messaging/message.schemas.ts). The logistics service validates stored trip actions against the [trip action envelope schema](../src/logistics/trip.schemas.ts).
 

@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { LogisticsToolsService } from '../src/ai-tools/logistics-tools.service';
+import { MessagingToolsService } from '../src/ai-tools/messaging-tools.service';
 import { IncidentService } from '../src/incidents/incident.service';
 import { LogisticsService } from '../src/logistics/logistics.service';
 import { MessagingService } from '../src/messaging/messaging.service';
@@ -15,7 +15,7 @@ describeWithDatabase(
     let incidents: IncidentService;
     let logistics: LogisticsService;
     let messaging: MessagingService;
-    let tools: LogisticsToolsService['tools'];
+    let tools: MessagingToolsService['tools'];
     let incidentId: string;
     let tripId: string;
     let driverId: string;
@@ -41,7 +41,7 @@ describeWithDatabase(
       incidents = new IncidentService(prisma);
       messaging = new MessagingService(prisma);
       logistics = new LogisticsService(prisma, incidents, messaging);
-      tools = new LogisticsToolsService(logistics, incidents, messaging).tools;
+      tools = new MessagingToolsService(messaging).tools;
     });
 
     beforeEach(async () => {

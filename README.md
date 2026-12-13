@@ -83,6 +83,7 @@ One agent combines investigation, coordination, and discovery instructions becau
 - **Request-driven execution** keeps local deployment simple and lets an incident wait without an active model call. Active runs hold the HTTP request open, and an abandoned run has no automatic recovery.
 - **Backend-owned actions** make approvals and mutations auditable. Supporting a new operation requires defining its tool and validation rules.
 - **In-memory option tokens** keep unselected proposals lightweight. A process restart clears those tokens. Selected proposals and approvals persist in PostgreSQL.
+- **System prompt in TypeScript** keeps prompt and tool changes in the same review and release for the MVP. If prompt changes need their own release cycle, move the prompt text to a separately versioned artifact, record its version on each agent run, and evaluate new versions against the incident scenarios before rollout. [Current system prompt](src/agent/agent.prompt.ts)
 
 ## Measured optimizations
 

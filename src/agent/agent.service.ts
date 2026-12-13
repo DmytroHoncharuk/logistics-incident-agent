@@ -4,7 +4,9 @@ import { createOpenAI } from '@ai-sdk/openai';
 import { generateText, Output, stepCountIs, type Tool } from 'ai';
 import type { Prisma } from '@prisma/client';
 import { createHash } from 'node:crypto';
-import { LogisticsToolsService } from '../ai-tools/logistics-tools.service';
+import { IncidentToolsService } from '../ai-tools/incident-tools.service';
+import { MessagingToolsService } from '../ai-tools/messaging-tools.service';
+import { TripToolsService } from '../ai-tools/trip-tools.service';
 import type { IncidentService } from '../incidents/incident.service';
 import { tripActionEnvelopeSchema } from '../logistics/trip.schemas';
 import { PrismaService } from '../prisma/prisma.service';
@@ -13,7 +15,10 @@ import { AGENT_ID, agentResultSchema, systemPrompt } from './agent.prompt';
 type IncidentContext = Awaited<ReturnType<IncidentService['getAgentContext']>>;
 type ToolResult =
   { ok: true } | { ok: false; error: { code: string; message: string } };
-type ToolName = keyof LogisticsToolsService['tools'];
+type ToolName =
+  | keyof TripToolsService['tools']
+  | keyof IncidentToolsService['tools']
+  | keyof MessagingToolsService['tools'];
 
 const MAX_STEPS = 15;
 const MAX_TOOL_CALLS = 25;
@@ -35,7 +40,9 @@ function logJson(value: unknown): Prisma.InputJsonValue {
 export class AgentService {
   constructor(
     private readonly config: ConfigService,
-    private readonly logisticsTools: LogisticsToolsService,
+    private readonly tripTools: TripToolsService,
+    private readonly incidentTools: IncidentToolsService,
+    private readonly messagingTools: MessagingToolsService,
     private readonly prisma: PrismaService,
   ) {}
 
@@ -162,7 +169,11 @@ export class AgentService {
       },
     });
 
-    const tools = this.logisticsTools.tools;
+    const tools = {
+      ...this.tripTools.tools,
+      ...this.incidentTools.tools,
+      ...this.messagingTools.tools,
+    };
     const result = await generateText({
       model: provider.responses(model),
       system: systemPrompt,

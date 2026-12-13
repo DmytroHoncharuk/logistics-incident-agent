@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { AgentService } from './agent/agent.service';
-import { LogisticsToolsService } from './ai-tools/logistics-tools.service';
+import { IncidentToolsService } from './ai-tools/incident-tools.service';
+import { MessagingToolsService } from './ai-tools/messaging-tools.service';
+import { TripToolsService } from './ai-tools/trip-tools.service';
 import { AppController } from './app.controller';
 import { IncidentExecutionService } from './incidents/incident-execution.service';
 import { IncidentService } from './incidents/incident.service';
@@ -19,7 +21,9 @@ import { PrismaModule } from './prisma/prisma.module';
     IncidentService,
     LogisticsService,
     MessagingService,
-    LogisticsToolsService,
+    TripToolsService,
+    IncidentToolsService,
+    MessagingToolsService,
   ],
 })
 export class AppModule {}
