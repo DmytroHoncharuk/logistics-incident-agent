@@ -26,13 +26,13 @@ npm run start:dev
 
 In PowerShell, use `Copy-Item .env.example .env`. Set `OPENAI_API_KEY` in `.env` before starting the API for live replays. `OPENAI_MODEL` defaults to `gpt-5-mini` and `PORT` to `3000`. If you already have a disposable PostgreSQL instance, set `DATABASE_URL` and skip the Compose command.
 
-Check `GET /` at the configured origin. With the API running on the default port, open [Swagger UI](http://localhost:3000/docs) or [OpenAPI JSON](http://localhost:3000/docs-json).
+Check `GET /` at the configured origin. With the API running on the default port, open [Swagger UI](http://localhost:3000/docs).
 
 ## Verify the demo
 
 Run `npm test -- --runInBand` for unit tests and `npm run test:e2e` for PostgreSQL-backed integration tests. The automated suites use no live model credentials.
 
-For manual verification, use a clean demo schema and run each seeded incident through `POST /incidents/:id/run` with an empty body. Inspect persisted status, actions, messages, and run traces with `GET /incidents/:id`. Start `INC-201` and `INC-401` promptly after a clean seed. The [manual verification guide](docs/TESTING.md#manual-verification) gives the reset procedure, exact requests and participant replies, and database checks.
+For manual verification, use a clean demo schema and run each seeded incident through `POST /incidents/:id/run` with an empty body. Inspect persisted status, actions, messages, and run traces with `GET /incidents/:id`. Start `INC-201` and `INC-401` promptly after a clean seed. The [manual verification guide](docs/TESTING.md) gives the reset procedure, exact requests and participant replies, and database checks.
 
 | Walkthrough | Scenario | Expected baseline outcome |
 | --- | --- | --- |
