@@ -1,12 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createOpenAI } from '@ai-sdk/openai';
-import { generateText, Output, stepCountIs, Tool } from 'ai';
-import { Prisma } from '@prisma/client';
+import { generateText, Output, stepCountIs, type Tool } from 'ai';
+import type { Prisma } from '@prisma/client';
 import { createHash } from 'node:crypto';
 import { LogisticsToolsService } from '../ai-tools/logistics-tools.service';
-import { tripActionEnvelopeSchema } from '../domain/action.schemas';
-import { IncidentService } from '../incidents/incident.service';
+import type { IncidentService } from '../incidents/incident.service';
+import { tripActionEnvelopeSchema } from '../logistics/trip.schemas';
 import { PrismaService } from '../prisma/prisma.service';
 import { AGENT_ID, agentResultSchema, systemPrompt } from './agent.prompt';
 

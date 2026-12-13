@@ -18,10 +18,11 @@ import {
   Prisma,
 } from '@prisma/client';
 import { z } from 'zod';
-import { toolInputSchemas } from '../domain/action.schemas';
-import { DomainError } from '../domain/domain-error';
+import { DomainError } from '../common/domain-error';
+import { sendMessageSchema } from '../messaging/message.schemas';
 import { PrismaService } from '../prisma/prisma.service';
 import { IncidentExecutionService } from './incident-execution.service';
+import { incidentSearchSchema } from './incident-search.schema';
 import { IncidentService } from './incident.service';
 
 const createSchema = z.strictObject({
@@ -33,7 +34,7 @@ const createSchema = z.strictObject({
   context: z.record(z.string(), z.json()).optional(),
 });
 
-const messageSchema = toolInputSchemas.sendMessage
+const messageSchema = sendMessageSchema
   .omit({ incidentId: true })
   .strict()
   .refine((message) => !['AGENT', 'SYSTEM'].includes(message.senderRole), {
@@ -72,7 +73,7 @@ export class IncidentsController {
   @ApiQuery({ name: 'limit', required: false, type: Number })
   @ApiQuery({ name: 'status', required: false, enum: IncidentStatus })
   list(@Query('limit') limit?: string, @Query('status') status?: string) {
-    const filters = parse(toolInputSchemas.searchIncidents, {
+    const filters = parse(incidentSearchSchema, {
       limit: limit === undefined ? undefined : Number(limit),
       statuses: status === undefined ? undefined : [status],
     });

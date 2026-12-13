@@ -9,10 +9,10 @@ import {
 import { createHash } from 'node:crypto';
 import { AgentService } from '../agent/agent.service';
 import { AGENT_ID } from '../agent/agent.prompt';
-import { DomainError } from '../domain/domain-error';
+import { DomainError } from '../common/domain-error';
 import {
   MessagingService,
-  SendMessageInput,
+  type SendMessageInput,
 } from '../messaging/messaging.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { IncidentService } from './incident.service';

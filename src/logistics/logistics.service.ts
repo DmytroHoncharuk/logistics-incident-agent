@@ -6,28 +6,34 @@ import {
   ParticipantRole,
   Prisma,
 } from '@prisma/client';
-import { z, ZodError } from 'zod';
-import { tripActionEnvelopeSchema, tripContextSectionSchema } from '../domain/action.schemas';
-import { DomainError } from '../domain/domain-error';
+import { ZodError } from 'zod';
 import { AGENT_ID } from '../agent/agent.prompt';
-import {
+import { DomainError } from '../common/domain-error';
+import { IncidentService } from '../incidents/incident.service';
+import type { RequiredConfirmation } from '../messaging/confirmation.types';
+import { MessagingService } from '../messaging/messaging.service';
+import { PrismaService } from '../prisma/prisma.service';
+import { distanceMeters } from './geo';
+import type {
   GeoPoint,
   GpsAnalysis,
   GpsRelevantEvent,
   GpsSample,
   GpsTarget,
-  RequiredConfirmation,
+} from './gps.types';
+import type {
   ResolutionConstraints,
   ResolutionOption,
   ResolutionOptionRequest,
   ResolutionOptionsResult,
-  TripActionPayload,
   TripSearchFilters,
-} from '../domain/domain.types';
-import { distanceMeters } from '../domain/geo';
-import { IncidentService } from '../incidents/incident.service';
-import { MessagingService } from '../messaging/messaging.service';
-import { PrismaService } from '../prisma/prisma.service';
+} from './logistics.types';
+import {
+  tripActionEnvelopeSchema,
+  type ActionEnvelope,
+  type TripActionPayload,
+  type TripContextSection,
+} from './trip.schemas';
 
 const GPS_MAX_ACCURACY_METERS = 100;
 const GEOFENCE_METERS = 100;
@@ -52,10 +58,7 @@ type ResolutionTrip = Prisma.DriverOrderGetPayload<{
   };
 }>;
 
-interface StoredConstraints {
-  latestArrivalAt?: string;
-  minimumTransferMinutes?: number;
-}
+type StoredConstraints = ActionEnvelope['constraints'];
 
 interface PendingOption {
   incidentId: string;
@@ -67,17 +70,6 @@ interface PendingOption {
   requiredRecipients: RequiredConfirmation[];
   summary: string;
   tripBaseline: string;
-}
-
-interface ActionEnvelope {
-  version: 1;
-  optionId: string;
-  incidentId: string;
-  action: TripActionPayload;
-  constraints: StoredConstraints;
-  requiredRecipients: RequiredConfirmation[];
-  selectedAt: string;
-  tripBaseline?: string;
 }
 
 @Injectable()
@@ -93,7 +85,7 @@ export class LogisticsService {
   async getTripContext(reference: {
     driverOrderId?: string;
     orderId?: string;
-    include?: z.infer<typeof tripContextSectionSchema>[];
+    include?: TripContextSection[];
     scope?: Prisma.DriverOrderWhereInput;
     paymentScope?: Prisma.PaymentWhereInput;
   }) {
@@ -102,7 +94,7 @@ export class LogisticsService {
     }
     const { include } = reference;
     const full = include === undefined;
-    const wants = (section: z.infer<typeof tripContextSectionSchema>) =>
+    const wants = (section: TripContextSection) =>
       full || include.includes(section);
     const gps = wants('gps');
     const schedule = wants('schedule') || gps;

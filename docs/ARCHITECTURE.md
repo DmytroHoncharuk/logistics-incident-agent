@@ -25,7 +25,7 @@ flowchart LR
 
 ## Tools
 
-These tools are internal to the agent. The [tool schemas](../src/domain/action.schemas.ts) define their inputs and limits.
+The [tool input schemas](../src/ai-tools/tool-input.schemas.ts) define the inputs and limits for tools exposed to the agent. The incident HTTP endpoints reuse the [incident search schema](../src/incidents/incident-search.schema.ts) and [message input schema](../src/messaging/message.schemas.ts). The logistics service validates stored trip actions against the [trip action envelope schema](../src/logistics/trip.schemas.ts).
 
 | Tool | Contract |
 | --- | --- |

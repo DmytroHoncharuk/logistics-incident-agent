@@ -2,15 +2,12 @@ import { Injectable } from '@nestjs/common';
 import {
   ActionStatus,
   ActionType,
-  IncidentCategory,
+  type IncidentCategory,
   IncidentStatus,
   Prisma,
 } from '@prisma/client';
-import { DomainError } from '../domain/domain-error';
-import {
-  IncidentSearchFilters,
-  RequiredConfirmation,
-} from '../domain/domain.types';
+import { DomainError } from '../common/domain-error';
+import type { RequiredConfirmation } from '../messaging/confirmation.types';
 import { PrismaService } from '../prisma/prisma.service';
 
 const ALLOWED_TRANSITIONS: Record<IncidentStatus, IncidentStatus[]> = {
@@ -36,6 +33,17 @@ const ALLOWED_TRANSITIONS: Record<IncidentStatus, IncidentStatus[]> = {
 };
 
 const REFUND_CURRENCIES = new Set(Intl.supportedValuesOf('currency'));
+
+interface IncidentSearchFilters {
+  scope?: Prisma.IncidentWhereInput;
+  participantId?: string;
+  driverId?: string;
+  statuses?: IncidentStatus[];
+  categories?: IncidentCategory[];
+  from?: Date;
+  to?: Date;
+  limit: number;
+}
 
 export interface CreateActionRequestInput {
   incidentId: string;
@@ -137,9 +145,7 @@ export class IncidentService {
     return incident;
   }
 
-  async searchIncidents(
-    filters: IncidentSearchFilters & { scope?: Prisma.IncidentWhereInput },
-  ) {
+  async searchIncidents(filters: IncidentSearchFilters) {
     return this.prisma.incident.findMany({
       where: {
         AND: [
@@ -295,8 +301,7 @@ export class IncidentService {
             ? ActionStatus.EXECUTED
             : ActionStatus.PENDING_CONFIRMATION,
           payload: input.payload,
-          requiredRecipients:
-            input.requiredRecipients as unknown as Prisma.InputJsonValue,
+          requiredRecipients: input.requiredRecipients,
           confirmations: input.immediatelyExecuted ? [] : undefined,
           result: input.result,
           idempotencyKey: input.idempotencyKey,

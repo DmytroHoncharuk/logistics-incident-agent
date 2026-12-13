@@ -3,11 +3,11 @@ import { Prisma } from '@prisma/client';
 import { tool } from 'ai';
 import { createHash } from 'node:crypto';
 import { ZodError } from 'zod';
-import { toolInputSchemas } from '../domain/action.schemas';
-import { DomainError } from '../domain/domain-error';
+import { DomainError } from '../common/domain-error';
 import { IncidentService } from '../incidents/incident.service';
 import { LogisticsService } from '../logistics/logistics.service';
 import { MessagingService } from '../messaging/messaging.service';
+import { toolInputSchemas } from './tool-input.schemas';
 
 interface ToolErrorResult {
   ok: false;

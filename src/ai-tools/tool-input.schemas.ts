@@ -1,103 +1,13 @@
-import {
-  ConfirmationDecision,
-  DriverOrderStatus,
-  IncidentCategory,
-  IncidentStatus,
-  MessageKind,
-  ParticipantRole,
-} from '@prisma/client';
+import { DriverOrderStatus, MessageKind } from '@prisma/client';
 import { z } from 'zod';
-
-export const participantSchema = z.object({
-  id: z.string().min(1),
-  role: z.nativeEnum(ParticipantRole),
-});
-
-const isoDateTime = z.string().datetime({ offset: true });
-const coordinate = z.number().finite();
-
-export const rescheduleTripSchema = z.object({
-  type: z.literal('RESCHEDULE_TRIP'),
-  driverOrderId: z.string().min(1),
-  newStartAt: isoDateTime,
-});
-
-export const reassignDriverSchema = z.object({
-  type: z.literal('REASSIGN_DRIVER'),
-  driverOrderId: z.string().min(1),
-  newDriverId: z.string().min(1),
-  newVehicleId: z.string().min(1).optional(),
-});
-
-export const updateRouteSchema = z.object({
-  type: z.literal('UPDATE_ROUTE'),
-  driverOrderId: z.string().min(1),
-  stops: z
-    .array(
-      z.object({
-        sequence: z.number().int().positive(),
-        id: z.string().min(1).optional(),
-        latitude: coordinate.min(-90).max(90),
-        longitude: coordinate.min(-180).max(180),
-        scheduledAt: isoDateTime,
-        address: z.string().min(1).optional(),
-      }),
-    )
-    .min(2),
-  completedStopIds: z.array(z.string().min(1)),
-});
-
-export const tripActionSchema = z.discriminatedUnion('type', [
-  rescheduleTripSchema,
-  reassignDriverSchema,
-  updateRouteSchema,
-]);
-
-export const resolutionConstraintsSchema = z.object({
-  latestArrivalAt: isoDateTime.optional(),
-  minimumTransferMinutes: z.number().int().min(0).max(120).optional(),
-});
-
-export const tripActionEnvelopeSchema = z.object({
-  version: z.literal(1),
-  optionId: z.string().min(1),
-  incidentId: z.string().min(1),
-  action: tripActionSchema,
-  constraints: resolutionConstraintsSchema,
-  requiredRecipients: z.array(participantSchema),
-  selectedAt: isoDateTime,
-  tripBaseline: z.string().optional(),
-});
-
-export const dateRangeFields = {
-  from: isoDateTime.optional(),
-  to: isoDateTime.optional(),
-};
-
-export const tripContextSectionSchema = z.enum([
-  'schedule',
-  'driver',
-  'vehicle',
-  'items',
-  'stops',
-  'events',
-  'gps',
-  'payments',
-]);
-
-const sendMessageSchema = z.object({
-  incidentId: z.string().min(1).optional(),
-  driverOrderId: z.string().min(1).optional(),
-  actionRequestId: z.string().min(1).optional(),
-  senderId: z.string().min(1),
-  senderRole: z.nativeEnum(ParticipantRole),
-  recipientId: z.string().min(1),
-  recipientRole: z.nativeEnum(ParticipantRole),
-  content: z.string().min(1).max(4000),
-  kind: z.nativeEnum(MessageKind).default(MessageKind.TEXT),
-  confirmation: z.nativeEnum(ConfirmationDecision).optional(),
-  idempotencyKey: z.string().min(8).max(200).optional(),
-});
+import { dateRangeFields, isoDateTime } from '../common/date-time.schema';
+import { incidentSearchSchema } from '../incidents/incident-search.schema';
+import {
+  resolutionConstraintsSchema,
+  tripActionTypeSchema,
+  tripContextSectionSchema,
+} from '../logistics/trip.schemas';
+import { sendMessageSchema } from '../messaging/message.schemas';
 
 export const toolInputSchemas = {
   getTripContext: z
@@ -129,21 +39,12 @@ export const toolInputSchemas = {
     ...dateRangeFields,
     limit: z.number().int().min(1).max(100).default(20),
   }),
-  searchIncidents: z.object({
-    participantId: z.string().min(1).optional(),
-    driverId: z.string().min(1).optional(),
-    statuses: z.array(z.nativeEnum(IncidentStatus)).optional(),
-    categories: z.array(z.nativeEnum(IncidentCategory)).optional(),
-    ...dateRangeFields,
-    limit: z.number().int().min(1).max(50).default(20),
-  }),
+  searchIncidents: incidentSearchSchema,
   getResolutionOptions: z
     .object({
       incidentId: z.string().min(1),
       driverOrderId: z.string().min(1),
-      actionTypes: z
-        .array(z.enum(['RESCHEDULE_TRIP', 'REASSIGN_DRIVER', 'UPDATE_ROUTE']))
-        .optional(),
+      actionTypes: z.array(tripActionTypeSchema).optional(),
       routeRequest: z.object({ returnToStopId: z.string().min(1) }).optional(),
       constraints: resolutionConstraintsSchema.optional(),
       selectedOptionToken: z.string().min(20).optional(),

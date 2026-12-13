@@ -6,13 +6,13 @@ import {
   ParticipantRole,
   Prisma,
 } from '@prisma/client';
-import { DomainError } from '../domain/domain-error';
-import {
+import { DomainError } from '../common/domain-error';
+import { PrismaService } from '../prisma/prisma.service';
+import type {
   ConfirmationState,
   RecordedConfirmation,
   RequiredConfirmation,
-} from '../domain/domain.types';
-import { PrismaService } from '../prisma/prisma.service';
+} from './confirmation.types';
 
 export interface MessageSearchFilters {
   scope?: Prisma.MessageWhereInput;
